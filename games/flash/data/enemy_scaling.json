@@ -10,50 +10,50 @@
     "id": "stages_11_20",
     "from_stage": 11,
     "to_stage": 20,
-    "hp_mult": 3,
-    "damage_mult": 1.6
+    "hp_mult": 10,
+    "damage_mult": 4
   },
   {
     "id": "stages_21_30",
     "from_stage": 21,
     "to_stage": 30,
-    "hp_mult": 12,
-    "damage_mult": 3
+    "hp_mult": 20,
+    "damage_mult": 5
   },
   {
     "id": "stages_31_40",
     "from_stage": 31,
     "to_stage": 40,
-    "hp_mult": 35,
-    "damage_mult": 4.5
+    "hp_mult": 80,
+    "damage_mult": 14
   },
   {
     "id": "stages_41_50",
     "from_stage": 41,
     "to_stage": 50,
-    "hp_mult": 90,
-    "damage_mult": 6.5
+    "hp_mult": 375,
+    "damage_mult": 35
   },
   {
     "id": "stages_51_75",
     "from_stage": 51,
     "to_stage": 75,
-    "hp_mult": 200,
-    "damage_mult": 9
+    "hp_mult": 1600,
+    "damage_mult": 80
   },
   {
     "id": "stages_76_100",
     "from_stage": 76,
     "to_stage": 100,
-    "hp_mult": 500,
-    "damage_mult": 13
+    "hp_mult": 17500,
+    "damage_mult": 200
   },
   {
     "id": "endless",
     "from_stage": 101,
     "to_stage": null,
-    "hp_mult": 500,
-    "damage_mult": 13,
+    "hp_mult": 17500,
+    "damage_mult": 200,
     "growth_per_stage": 0.05,
     "notes": "keeps increasing; growth rate guessed. Plan wants a smooth curve, not jumps"
   }

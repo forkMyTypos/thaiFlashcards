@@ -1,0 +1,2023 @@
+[
+  {
+    "id": "plaa_thuu",
+    "name": "Grilled mackerel",
+    "th": "ปลาทู",
+    "rom": "plaa thuu",
+    "en": "mackerel",
+    "icon": "🐟",
+    "carry": 1,
+    "weight": 2,
+    "desc": "+1 carried heal (2 for a fast answer)"
+  },
+  {
+    "id": "moo_ping",
+    "name": "Grilled pork skewers",
+    "th": "หมูปิ้ง",
+    "rom": "mǔu bpîng",
+    "en": "grilled pork",
+    "icon": "🍢",
+    "heal": 0.1,
+    "weight": 4,
+    "desc": "Heals 10%"
+  },
+  {
+    "id": "kluay_tod",
+    "name": "Fried banana",
+    "th": "กล้วยทอด",
+    "rom": "glûay thâwt",
+    "en": "fried banana",
+    "icon": "🍌",
+    "heal": 0.1,
+    "weight": 4,
+    "desc": "Heals 10%"
+  },
+  {
+    "id": "khao_niao_mamuang",
+    "name": "Mango sticky rice",
+    "th": "ข้าวเหนียวมะม่วง",
+    "rom": "khâao nǐao má-mûang",
+    "en": "mango sticky rice",
+    "icon": "🥭",
+    "heal": 0.5,
+    "weight": 1,
+    "desc": "Heals 50%"
+  },
+  {
+    "id": "som_tam",
+    "name": "Papaya salad",
+    "th": "ส้มตำ",
+    "rom": "sôm-dtam",
+    "en": "papaya salad",
+    "icon": "🥗",
+    "buff": [
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.2
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.06
+      }
+    ],
+    "rounds": 2,
+    "weight": 0,
+    "spicy": true,
+    "desc": "Spicy! +20% fire, +6% damage · 2 rounds"
+  },
+  {
+    "id": "pad_kaphrao",
+    "name": "Holy basil stir-fry",
+    "th": "ผัดกะเพรา",
+    "rom": "phàt gà-phrao",
+    "en": "holy basil stir-fry",
+    "icon": "🌿",
+    "buff": [
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.15
+      }
+    ],
+    "rounds": 2,
+    "weight": 0,
+    "desc": "+15% attack speed · 2 rounds"
+  },
+  {
+    "id": "chaa_thai",
+    "name": "Thai iced tea",
+    "th": "ชาไทย",
+    "rom": "chaa thai",
+    "en": "Thai tea",
+    "icon": "🧋",
+    "buff": [
+      {
+        "stat": "movement_speed",
+        "op": "add_pct",
+        "value": 0.2
+      },
+      {
+        "stat": "pickup_range",
+        "op": "add_pct",
+        "value": 0.4
+      }
+    ],
+    "rounds": 2,
+    "weight": 2,
+    "desc": "Faster, longer reach for pickups · 2 rounds"
+  },
+  {
+    "id": "tom_yum",
+    "name": "Tom yum",
+    "th": "ต้มยำกุ้ง",
+    "rom": "dtôm yam gûng",
+    "en": "tom yum (spicy prawn soup)",
+    "icon": "🍲",
+    "buff": [
+      {
+        "stat": "freeze_resist",
+        "op": "add",
+        "value": 1
+      }
+    ],
+    "rounds": 2,
+    "weight": 0,
+    "desc": "So hot he can't be frozen · 2 rounds"
+  },
+  {
+    "id": "maphrao",
+    "name": "Coconut",
+    "th": "มะพร้าว",
+    "rom": "má-phráao",
+    "en": "coconut",
+    "icon": "🥥",
+    "buff": [
+      {
+        "stat": "fire_resist",
+        "op": "add",
+        "value": 0.5
+      }
+    ],
+    "rounds": 2,
+    "weight": 1,
+    "where": [
+      "beach",
+      "jungle"
+    ],
+    "desc": "Cools him: fire resistance · 2 rounds"
+  },
+  {
+    "id": "thurian",
+    "name": "Durian",
+    "th": "ทุเรียน",
+    "rom": "thú-rian",
+    "en": "durian",
+    "icon": "🟢",
+    "flee": 10,
+    "weight": 0.6,
+    "desc": "The smell: skellies flee for 10 s"
+  },
+  {
+    "id": "phat_thai",
+    "name": "Pad Thai",
+    "th": "ผัดไทย",
+    "rom": "phàt thai",
+    "en": "pad Thai",
+    "icon": "🍜",
+    "weight": 3,
+    "buff": [
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.12
+      }
+    ],
+    "rounds": 2,
+    "desc": "+12% attack speed · 2 rounds"
+  },
+  {
+    "id": "phat_sii_iu",
+    "name": "Soy sauce noodles",
+    "th": "ผัดซีอิ๊ว",
+    "rom": "phàt sii-íu",
+    "en": "soy sauce noodles",
+    "icon": "🍜",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.1
+      },
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "desc": "+10% attack speed, +5% max HP · 2 rounds"
+  },
+  {
+    "id": "raat_naa",
+    "name": "Gravy noodles",
+    "th": "ราดหน้า",
+    "rom": "râat nâa",
+    "en": "gravy noodles",
+    "icon": "🍜",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "defence",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.08
+      }
+    ],
+    "rounds": 2,
+    "desc": "+4% defence, +8% attack speed · 2 rounds"
+  },
+  {
+    "id": "guay_tiao_ruea",
+    "name": "Boat noodles",
+    "th": "ก๋วยเตี๋ยวเรือ",
+    "rom": "gǔay-dtǐao ruea",
+    "en": "boat noodles",
+    "icon": "🍜",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.15
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.04
+      }
+    ],
+    "rounds": 2,
+    "desc": "+15% attack speed, +4% damage · 2 rounds"
+  },
+  {
+    "id": "khao_soi",
+    "name": "Khao soi",
+    "th": "ข้าวซอย",
+    "rom": "khâao sawy",
+    "en": "khao soi",
+    "icon": "🍛",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.1
+      },
+      {
+        "stat": "hp_regen",
+        "op": "add",
+        "value": 2
+      }
+    ],
+    "rounds": 2,
+    "desc": "+10% attack speed, +2 HP a second · 2 rounds"
+  },
+  {
+    "id": "phat_khii_mao",
+    "name": "Drunken noodles",
+    "th": "ผัดขี้เมา",
+    "rom": "phàt khîi mao",
+    "en": "drunken noodles",
+    "icon": "🌶",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.2
+      },
+      {
+        "stat": "ignite_chance",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "desc": "Spicy! +20% fire, +4% chance to set alight, +5% damage · 2 rounds"
+  },
+  {
+    "id": "yen_dtaa_foo",
+    "name": "Pink noodle soup",
+    "th": "เย็นตาโฟ",
+    "rom": "yen-dtaa-foo",
+    "en": "pink noodle soup",
+    "icon": "🍜",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "luck",
+        "op": "add",
+        "value": 3
+      },
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.08
+      }
+    ],
+    "rounds": 2,
+    "desc": "+3 luck, +8% attack speed · 2 rounds"
+  },
+  {
+    "id": "ba_mii",
+    "name": "Egg noodles",
+    "th": "บะหมี่",
+    "rom": "bà-mìi",
+    "en": "egg noodles",
+    "icon": "🍜",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.1
+      }
+    ],
+    "rounds": 2,
+    "desc": "+10% attack speed · 2 rounds"
+  },
+  {
+    "id": "khanom_jiin",
+    "name": "Rice noodles with curry",
+    "th": "ขนมจีนน้ำยา",
+    "rom": "khà-nǒm jiin nám-yaa",
+    "en": "rice noodles with curry",
+    "icon": "🍛",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.08
+      },
+      {
+        "stat": "hp_regen",
+        "op": "add",
+        "value": 1.5
+      }
+    ],
+    "rounds": 2,
+    "desc": "+8% attack speed, +1.5 HP a second · 2 rounds"
+  },
+  {
+    "id": "guay_jap",
+    "name": "Rolled noodle soup",
+    "th": "ก๋วยจั๊บ",
+    "rom": "gǔay-jáp",
+    "en": "rolled noodle soup",
+    "icon": "🍜",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "defence",
+        "op": "add",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "desc": "+5% defence · 2 rounds"
+  },
+  {
+    "id": "yam_maa_maa",
+    "name": "Spicy instant noodle salad",
+    "th": "ยำมาม่า",
+    "rom": "yam maa-mâa",
+    "en": "spicy instant noodle salad",
+    "icon": "🌶",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.12
+      },
+      {
+        "stat": "ignite_chance",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "desc": "Spicy! +12% fire, +4% chance to set alight, +5% damage · 2 rounds"
+  },
+  {
+    "id": "guay_tiao_tom_yam",
+    "name": "Tom yum noodles",
+    "th": "ก๋วยเตี๋ยวต้มยำ",
+    "rom": "gǔay-dtǐao dtôm yam",
+    "en": "tom yum noodles",
+    "icon": "🌶",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.15
+      },
+      {
+        "stat": "ignite_chance",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "desc": "Spicy! +15% fire, +4% chance to set alight, +5% damage · 2 rounds"
+  },
+  {
+    "id": "khao_man_gai",
+    "name": "Hainanese chicken rice",
+    "th": "ข้าวมันไก่",
+    "rom": "khâao man gài",
+    "en": "hainanese chicken rice",
+    "icon": "🍚",
+    "weight": 3,
+    "buff": [
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 0.12
+      }
+    ],
+    "rounds": 2,
+    "desc": "+12% max HP · 2 rounds"
+  },
+  {
+    "id": "khao_phat",
+    "name": "Fried rice",
+    "th": "ข้าวผัด",
+    "rom": "khâao phàt",
+    "en": "fried rice",
+    "icon": "🍚",
+    "weight": 3,
+    "buff": [
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 0.1
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.04
+      }
+    ],
+    "rounds": 2,
+    "desc": "+10% max HP, +4% damage · 2 rounds"
+  },
+  {
+    "id": "khao_khaa_muu",
+    "name": "Stewed pork leg on rice",
+    "th": "ข้าวขาหมู",
+    "rom": "khâao khǎa mǔu",
+    "en": "stewed pork leg on rice",
+    "icon": "🍚",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 0.15
+      },
+      {
+        "stat": "movement_speed",
+        "op": "add_pct",
+        "value": -0.05
+      }
+    ],
+    "rounds": 2,
+    "desc": "+15% max HP, −5% speed · 2 rounds"
+  },
+  {
+    "id": "khao_mok_gai",
+    "name": "Thai chicken biryani",
+    "th": "ข้าวหมกไก่",
+    "rom": "khâao mòk gài",
+    "en": "thai chicken biryani",
+    "icon": "🍛",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 0.1
+      },
+      {
+        "stat": "xp_gain",
+        "op": "add_pct",
+        "value": 0.1
+      }
+    ],
+    "rounds": 2,
+    "desc": "+10% max HP, +10% XP · 2 rounds"
+  },
+  {
+    "id": "johk",
+    "name": "Rice porridge",
+    "th": "โจ๊ก",
+    "rom": "jóok",
+    "en": "rice porridge",
+    "icon": "🥣",
+    "weight": 2,
+    "heal": 0.25,
+    "desc": "Heals 25%"
+  },
+  {
+    "id": "khao_dtom",
+    "name": "Rice soup",
+    "th": "ข้าวต้ม",
+    "rom": "khâao dtôm",
+    "en": "rice soup",
+    "icon": "🥣",
+    "weight": 2,
+    "heal": 0.2,
+    "desc": "Heals 20%"
+  },
+  {
+    "id": "khao_niao",
+    "name": "Sticky rice",
+    "th": "ข้าวเหนียว",
+    "rom": "khâao nǐao",
+    "en": "sticky rice",
+    "icon": "🍙",
+    "weight": 2,
+    "carry": 1,
+    "desc": "+1 carried heal"
+  },
+  {
+    "id": "khao_muu_daeng",
+    "name": "Red pork on rice",
+    "th": "ข้าวหมูแดง",
+    "rom": "khâao mǔu daeng",
+    "en": "red pork on rice",
+    "icon": "🍚",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 0.1
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "desc": "+10% max HP, +5% damage · 2 rounds"
+  },
+  {
+    "id": "khao_khluk_gapi",
+    "name": "Shrimp paste rice",
+    "th": "ข้าวคลุกกะปิ",
+    "rom": "khâao khlúk gà-bpì",
+    "en": "shrimp paste rice",
+    "icon": "🍚",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "luck",
+        "op": "add",
+        "value": 4
+      },
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 0.06
+      }
+    ],
+    "rounds": 2,
+    "desc": "+4 luck, +6% max HP · 2 rounds"
+  },
+  {
+    "id": "khao_yam",
+    "name": "Southern rice salad",
+    "th": "ข้าวยำ",
+    "rom": "khâao yam",
+    "en": "southern rice salad",
+    "icon": "🥗",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "hp_regen",
+        "op": "add",
+        "value": 2
+      },
+      {
+        "stat": "pickup_range",
+        "op": "add_pct",
+        "value": 0.2
+      }
+    ],
+    "rounds": 2,
+    "where": [
+      "beach",
+      "jungle"
+    ],
+    "desc": "+2 HP a second, +20% pickup reach · 2 rounds"
+  },
+  {
+    "id": "khao_laam",
+    "name": "Bamboo sticky rice",
+    "th": "ข้าวหลาม",
+    "rom": "khâao lǎam",
+    "en": "bamboo sticky rice",
+    "icon": "🎋",
+    "weight": 1,
+    "carry": 1,
+    "heal": 0.1,
+    "where": [
+      "jungle",
+      "temple"
+    ],
+    "desc": "Heals 10%, +1 carried heal"
+  },
+  {
+    "id": "khao_jii",
+    "name": "Grilled sticky rice",
+    "th": "ข้าวจี่",
+    "rom": "khâao jìi",
+    "en": "grilled sticky rice",
+    "icon": "🍢",
+    "weight": 1.5,
+    "heal": 0.15,
+    "desc": "Heals 15%"
+  },
+  {
+    "id": "gaeng_khiao_waan",
+    "name": "Green curry",
+    "th": "แกงเขียวหวาน",
+    "rom": "gaeng khǐao wǎan",
+    "en": "green curry",
+    "icon": "🍛",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.1
+      },
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.1
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "desc": "Spicy! +10% damage, +10% fire · 2 rounds"
+  },
+  {
+    "id": "gaeng_phet",
+    "name": "Red curry",
+    "th": "แกงเผ็ด",
+    "rom": "gaeng phèt",
+    "en": "red curry",
+    "icon": "🍛",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.18
+      },
+      {
+        "stat": "ignite_chance",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "desc": "Spicy! +18% fire, +4% chance to set alight, +5% damage · 2 rounds"
+  },
+  {
+    "id": "gaeng_matsaman",
+    "name": "Massaman curry",
+    "th": "แกงมัสมั่น",
+    "rom": "gaeng mát-sà-màn",
+    "en": "massaman curry",
+    "icon": "🍛",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 0.12
+      },
+      {
+        "stat": "hp_regen",
+        "op": "add",
+        "value": 2
+      }
+    ],
+    "rounds": 2,
+    "desc": "+12% max HP, +2 HP a second · 2 rounds"
+  },
+  {
+    "id": "phanaeng",
+    "name": "Panang curry",
+    "th": "พะแนง",
+    "rom": "phá-naeng",
+    "en": "panang curry",
+    "icon": "🍛",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.1
+      },
+      {
+        "stat": "crit_damage",
+        "op": "add",
+        "value": 0.15
+      }
+    ],
+    "rounds": 2,
+    "desc": "+10% damage, +15% crit damage · 2 rounds"
+  },
+  {
+    "id": "gaeng_som",
+    "name": "Sour orange curry",
+    "th": "แกงส้ม",
+    "rom": "gaeng sôm",
+    "en": "sour orange curry",
+    "icon": "🍲",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "shock_chance",
+        "op": "add",
+        "value": 0.05
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "desc": "Spicy! +5% shock chance, +5% damage · 2 rounds"
+  },
+  {
+    "id": "gaeng_hang_lay",
+    "name": "Northern pork curry",
+    "th": "แกงฮังเล",
+    "rom": "gaeng hang-lay",
+    "en": "northern pork curry",
+    "icon": "🍛",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "defence",
+        "op": "add",
+        "value": 0.05
+      },
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 0.08
+      }
+    ],
+    "rounds": 2,
+    "desc": "+5% defence, +8% max HP · 2 rounds"
+  },
+  {
+    "id": "gaeng_bpaa",
+    "name": "Jungle curry",
+    "th": "แกงป่า",
+    "rom": "gaeng bpàa",
+    "en": "jungle curry",
+    "icon": "🌶",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.25
+      },
+      {
+        "stat": "ignite_chance",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "where": [
+      "jungle"
+    ],
+    "desc": "Spicy! +25% fire, +4% chance to set alight, +5% damage · 2 rounds"
+  },
+  {
+    "id": "tom_khaa_gai",
+    "name": "Coconut chicken soup",
+    "th": "ต้มข่าไก่",
+    "rom": "dtôm khàa gài",
+    "en": "coconut chicken soup",
+    "icon": "🍲",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "hp_regen",
+        "op": "add",
+        "value": 3
+      }
+    ],
+    "rounds": 2,
+    "desc": "+3 HP a second · 2 rounds"
+  },
+  {
+    "id": "tom_saep",
+    "name": "Spicy sour pork soup",
+    "th": "ต้มแซ่บ",
+    "rom": "dtôm sâep",
+    "en": "spicy sour pork soup",
+    "icon": "🌶",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.15
+      },
+      {
+        "stat": "ignite_chance",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "desc": "Spicy! +15% fire, +4% chance to set alight, +5% damage · 2 rounds"
+  },
+  {
+    "id": "gaeng_juet",
+    "name": "Clear soup",
+    "th": "แกงจืด",
+    "rom": "gaeng jùet",
+    "en": "clear soup",
+    "icon": "🍲",
+    "weight": 2,
+    "heal": 0.2,
+    "desc": "Heals 20%"
+  },
+  {
+    "id": "gai_yaang",
+    "name": "Grilled chicken",
+    "th": "ไก่ย่าง",
+    "rom": "gài yâang",
+    "en": "grilled chicken",
+    "icon": "🍗",
+    "weight": 3,
+    "buff": [
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.1
+      },
+      {
+        "stat": "knockback",
+        "op": "add_pct",
+        "value": 0.2
+      }
+    ],
+    "rounds": 2,
+    "desc": "+10% damage, +20% knockback · 2 rounds"
+  },
+  {
+    "id": "khaw_muu_yaang",
+    "name": "Grilled pork neck",
+    "th": "คอหมูย่าง",
+    "rom": "khaw mǔu yâang",
+    "en": "grilled pork neck",
+    "icon": "🥩",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.12
+      }
+    ],
+    "rounds": 2,
+    "desc": "+12% damage · 2 rounds"
+  },
+  {
+    "id": "larb",
+    "name": "Larb (spicy minced meat salad)",
+    "th": "ลาบ",
+    "rom": "lâap",
+    "en": "larb (spicy minced meat salad)",
+    "icon": "🌶",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "crit_chance",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.1
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "desc": "Spicy! +4% crit chance, +10% fire · 2 rounds"
+  },
+  {
+    "id": "nam_tok",
+    "name": "Waterfall beef salad",
+    "th": "น้ำตก",
+    "rom": "nám-dtòk",
+    "en": "waterfall beef salad",
+    "icon": "🌶",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "crit_chance",
+        "op": "add",
+        "value": 0.05
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "desc": "Spicy! +5% crit chance, +5% damage · 2 rounds"
+  },
+  {
+    "id": "sai_grawk_isaan",
+    "name": "Isaan sausage",
+    "th": "ไส้กรอกอีสาน",
+    "rom": "sâi-gràwk ii-sǎan",
+    "en": "isaan sausage",
+    "icon": "🌭",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.08
+      },
+      {
+        "stat": "luck",
+        "op": "add",
+        "value": 2
+      }
+    ],
+    "rounds": 2,
+    "desc": "+8% damage, +2 luck · 2 rounds"
+  },
+  {
+    "id": "sai_ua",
+    "name": "Northern herb sausage",
+    "th": "ไส้อั่ว",
+    "rom": "sâi-ùa",
+    "en": "northern herb sausage",
+    "icon": "🌭",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.15
+      }
+    ],
+    "rounds": 2,
+    "where": [
+      "jungle",
+      "temple"
+    ],
+    "desc": "+15% fire · 2 rounds"
+  },
+  {
+    "id": "hawy_thawt",
+    "name": "Crispy oyster omelette",
+    "th": "หอยทอด",
+    "rom": "hǎwy thâwt",
+    "en": "crispy oyster omelette",
+    "icon": "🍳",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "crit_chance",
+        "op": "add",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "where": [
+      "beach",
+      "night_market",
+      "backstreets"
+    ],
+    "desc": "+5% crit chance · 2 rounds"
+  },
+  {
+    "id": "thawt_man_bplaa",
+    "name": "Fish cakes",
+    "th": "ทอดมันปลา",
+    "rom": "thâwt man bplaa",
+    "en": "fish cakes",
+    "icon": "🍥",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "crit_chance",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "crit_damage",
+        "op": "add",
+        "value": 0.1
+      }
+    ],
+    "rounds": 2,
+    "desc": "+4% crit chance, +10% crit damage · 2 rounds"
+  },
+  {
+    "id": "khai_jiao",
+    "name": "Thai omelette",
+    "th": "ไข่เจียว",
+    "rom": "khài jiao",
+    "en": "thai omelette",
+    "icon": "🍳",
+    "weight": 3,
+    "heal": 0.15,
+    "buff": [
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "desc": "Heals 15%, +5% max HP · 2 rounds"
+  },
+  {
+    "id": "khai_phaloo",
+    "name": "Five-spice eggs",
+    "th": "ไข่พะโล้",
+    "rom": "khài phá-lóo",
+    "en": "five-spice eggs",
+    "icon": "🥚",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "defence",
+        "op": "add",
+        "value": 0.06
+      }
+    ],
+    "rounds": 2,
+    "desc": "+6% defence · 2 rounds"
+  },
+  {
+    "id": "bplaa_phao",
+    "name": "Salt-grilled fish",
+    "th": "ปลาเผา",
+    "rom": "bplaa phǎo",
+    "en": "salt-grilled fish",
+    "icon": "🐟",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "pickup_range",
+        "op": "add_pct",
+        "value": 0.3
+      },
+      {
+        "stat": "luck",
+        "op": "add",
+        "value": 2
+      }
+    ],
+    "rounds": 2,
+    "where": [
+      "beach",
+      "night_market"
+    ],
+    "desc": "+30% pickup reach, +2 luck · 2 rounds"
+  },
+  {
+    "id": "bplaa_raat_phrik",
+    "name": "Fish with chilli sauce",
+    "th": "ปลาราดพริก",
+    "rom": "bplaa râat phrík",
+    "en": "fish with chilli sauce",
+    "icon": "🌶",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.15
+      },
+      {
+        "stat": "ignite_chance",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "desc": "Spicy! +15% fire, +4% chance to set alight, +5% damage · 2 rounds"
+  },
+  {
+    "id": "gung_op_wunsen",
+    "name": "Prawns with glass noodles",
+    "th": "กุ้งอบวุ้นเส้น",
+    "rom": "gûng òp wún-sên",
+    "en": "prawns with glass noodles",
+    "icon": "🦐",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "luck",
+        "op": "add",
+        "value": 4
+      },
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.06
+      }
+    ],
+    "rounds": 2,
+    "desc": "+4 luck, +6% attack speed · 2 rounds"
+  },
+  {
+    "id": "bpuu_phat_phong_garii",
+    "name": "Crab curry stir-fry",
+    "th": "ปูผัดผงกะหรี่",
+    "rom": "bpuu phàt phǒng gà-rìi",
+    "en": "crab curry stir-fry",
+    "icon": "🦀",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "defence",
+        "op": "add",
+        "value": 0.06
+      },
+      {
+        "stat": "thorns",
+        "op": "add",
+        "value": 4
+      }
+    ],
+    "rounds": 2,
+    "where": [
+      "beach"
+    ],
+    "desc": "+6% defence, +4 thorns · 2 rounds"
+  },
+  {
+    "id": "muu_krawp",
+    "name": "Crispy pork belly",
+    "th": "หมูกรอบ",
+    "rom": "mǔu gràwp",
+    "en": "crispy pork belly",
+    "icon": "🥓",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "crit_damage",
+        "op": "add",
+        "value": 0.2
+      }
+    ],
+    "rounds": 2,
+    "desc": "+20% crit damage · 2 rounds"
+  },
+  {
+    "id": "muu_grathaa",
+    "name": "Thai barbecue",
+    "th": "หมูกระทะ",
+    "rom": "mǔu grà-thá",
+    "en": "thai barbecue",
+    "icon": "🔥",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.08
+      },
+      {
+        "stat": "area",
+        "op": "add_pct",
+        "value": 0.08
+      }
+    ],
+    "rounds": 2,
+    "where": [
+      "night_market",
+      "rooftops",
+      "backstreets"
+    ],
+    "desc": "+8% damage, +8% area · 2 rounds"
+  },
+  {
+    "id": "sukii",
+    "name": "Thai sukiyaki",
+    "th": "สุกี้",
+    "rom": "sù-gîi",
+    "en": "thai sukiyaki",
+    "icon": "🍲",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "hp_regen",
+        "op": "add",
+        "value": 2
+      },
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "desc": "+2 HP a second, +5% max HP · 2 rounds"
+  },
+  {
+    "id": "sa_te",
+    "name": "Satay",
+    "th": "สะเต๊ะ",
+    "rom": "sà-té",
+    "en": "satay",
+    "icon": "🍢",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.06
+      },
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.06
+      }
+    ],
+    "rounds": 2,
+    "desc": "+6% damage, +6% attack speed · 2 rounds"
+  },
+  {
+    "id": "gai_thawt",
+    "name": "Fried chicken",
+    "th": "ไก่ทอด",
+    "rom": "gài thâwt",
+    "en": "fried chicken",
+    "icon": "🍗",
+    "weight": 3,
+    "buff": [
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.08
+      },
+      {
+        "stat": "crit_chance",
+        "op": "add",
+        "value": 0.02
+      }
+    ],
+    "rounds": 2,
+    "desc": "+8% damage, +2% crit chance · 2 rounds"
+  },
+  {
+    "id": "phat_phak_bung",
+    "name": "Morning glory stir-fry",
+    "th": "ผัดผักบุ้ง",
+    "rom": "phàt phàk bûng",
+    "en": "morning glory stir-fry",
+    "icon": "🥬",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "movement_speed",
+        "op": "add_pct",
+        "value": 0.12
+      },
+      {
+        "stat": "hp_regen",
+        "op": "add",
+        "value": 1
+      }
+    ],
+    "rounds": 2,
+    "desc": "+12% speed, +1 HP a second · 2 rounds"
+  },
+  {
+    "id": "gai_phat_met_mamuang",
+    "name": "Cashew chicken",
+    "th": "ไก่ผัดเม็ดมะม่วง",
+    "rom": "gài phàt mét má-mûang",
+    "en": "cashew chicken",
+    "icon": "🥜",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.06
+      },
+      {
+        "stat": "defence",
+        "op": "add",
+        "value": 0.03
+      }
+    ],
+    "rounds": 2,
+    "desc": "+6% damage, +3% defence · 2 rounds"
+  },
+  {
+    "id": "yam_wun_sen",
+    "name": "Glass noodle salad",
+    "th": "ยำวุ้นเส้น",
+    "rom": "yam wún-sên",
+    "en": "glass noodle salad",
+    "icon": "🌶",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.08
+      },
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.08
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "desc": "Spicy! +8% attack speed, +8% fire · 2 rounds"
+  },
+  {
+    "id": "yam_bplaa_duk_fuu",
+    "name": "Crispy catfish salad",
+    "th": "ยำปลาดุกฟู",
+    "rom": "yam bplaa dùk fuu",
+    "en": "crispy catfish salad",
+    "icon": "🐟",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "crit_chance",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "area",
+        "op": "add_pct",
+        "value": 0.06
+      }
+    ],
+    "rounds": 2,
+    "desc": "+4% crit chance, +6% area · 2 rounds"
+  },
+  {
+    "id": "miang_kham",
+    "name": "Leaf-wrapped bites",
+    "th": "เมี่ยงคำ",
+    "rom": "mîang kham",
+    "en": "leaf-wrapped bites",
+    "icon": "🌿",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "cooldown_reduction",
+        "op": "add",
+        "value": 0.05
+      },
+      {
+        "stat": "luck",
+        "op": "add",
+        "value": 2
+      }
+    ],
+    "rounds": 2,
+    "desc": "−5% spell cooldowns, +2 luck · 2 rounds"
+  },
+  {
+    "id": "bpaw_bpia_thawt",
+    "name": "Spring rolls",
+    "th": "ปอเปี๊ยะทอด",
+    "rom": "bpaw-bpía thâwt",
+    "en": "spring rolls",
+    "icon": "🥟",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "crit_chance",
+        "op": "add",
+        "value": 0.03
+      },
+      {
+        "stat": "projectile_speed",
+        "op": "add_pct",
+        "value": 0.1
+      }
+    ],
+    "rounds": 2,
+    "desc": "+3% crit chance, +10% projectile speed · 2 rounds"
+  },
+  {
+    "id": "nam_phrik_awng",
+    "name": "Northern chilli dip",
+    "th": "น้ำพริกอ่อง",
+    "rom": "nám phrík àwng",
+    "en": "northern chilli dip",
+    "icon": "🌶",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.12
+      },
+      {
+        "stat": "ignite_chance",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "where": [
+      "jungle",
+      "temple"
+    ],
+    "desc": "Spicy! +12% fire, +4% chance to set alight, +5% damage · 2 rounds"
+  },
+  {
+    "id": "som_tam_bpuu_bplaa_raa",
+    "name": "Papaya salad with pickled crab",
+    "th": "ส้มตำปูปลาร้า",
+    "rom": "sôm-dtam bpuu bplaa-ráa",
+    "en": "papaya salad with pickled crab",
+    "icon": "🦀",
+    "weight": 0.6,
+    "flee": 6,
+    "buff": [
+      {
+        "stat": "burn_power",
+        "op": "add_pct",
+        "value": 0.1
+      },
+      {
+        "stat": "ignite_chance",
+        "op": "add",
+        "value": 0.04
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "spicy": true,
+    "desc": "Spicy! skellies flee for 6 s, +10% fire, +4% chance to set alight, +5% damage · 2 rounds"
+  },
+  {
+    "id": "roti",
+    "name": "Banana roti",
+    "th": "โรตี",
+    "rom": "roo-dtii",
+    "en": "banana roti",
+    "icon": "🥞",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "xp_gain",
+        "op": "add_pct",
+        "value": 0.15
+      }
+    ],
+    "rounds": 2,
+    "where": [
+      "night_market",
+      "backstreets",
+      "beach"
+    ],
+    "desc": "+15% XP · 2 rounds"
+  },
+  {
+    "id": "khanom_khrok",
+    "name": "Coconut pancakes",
+    "th": "ขนมครก",
+    "rom": "khà-nǒm khrók",
+    "en": "coconut pancakes",
+    "icon": "🥮",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "xp_gain",
+        "op": "add_pct",
+        "value": 0.12
+      },
+      {
+        "stat": "luck",
+        "op": "add",
+        "value": 2
+      }
+    ],
+    "rounds": 2,
+    "desc": "+12% XP, +2 luck · 2 rounds"
+  },
+  {
+    "id": "khanom_bueang",
+    "name": "Thai crispy crepes",
+    "th": "ขนมเบื้อง",
+    "rom": "khà-nǒm bûeang",
+    "en": "thai crispy crepes",
+    "icon": "🌮",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "xp_gain",
+        "op": "add_pct",
+        "value": 0.1
+      },
+      {
+        "stat": "crit_chance",
+        "op": "add",
+        "value": 0.02
+      }
+    ],
+    "rounds": 2,
+    "desc": "+10% XP, +2% crit chance · 2 rounds"
+  },
+  {
+    "id": "bua_laawy",
+    "name": "Rice balls in coconut milk",
+    "th": "บัวลอย",
+    "rom": "bua laawy",
+    "en": "rice balls in coconut milk",
+    "icon": "🍡",
+    "weight": 1.5,
+    "heal": 0.15,
+    "buff": [
+      {
+        "stat": "xp_gain",
+        "op": "add_pct",
+        "value": 0.08
+      }
+    ],
+    "rounds": 2,
+    "desc": "Heals 15%, +8% XP · 2 rounds"
+  },
+  {
+    "id": "thap_thim_grawp",
+    "name": "Red rubies",
+    "th": "ทับทิมกรอบ",
+    "rom": "tháp-thim gràwp",
+    "en": "red rubies",
+    "icon": "🍧",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "chill_chance",
+        "op": "add",
+        "value": 0.06
+      },
+      {
+        "stat": "xp_gain",
+        "op": "add_pct",
+        "value": 0.08
+      }
+    ],
+    "rounds": 2,
+    "desc": "+6% chill chance, +8% XP · 2 rounds"
+  },
+  {
+    "id": "luuk_chup",
+    "name": "Mini fruit sweets",
+    "th": "ลูกชุบ",
+    "rom": "lûuk chúp",
+    "en": "mini fruit sweets",
+    "icon": "🍒",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "luck",
+        "op": "add",
+        "value": 6
+      }
+    ],
+    "rounds": 2,
+    "desc": "+6 luck · 2 rounds"
+  },
+  {
+    "id": "fawy_thawng",
+    "name": "Golden threads",
+    "th": "ฝอยทอง",
+    "rom": "fǎawy thawng",
+    "en": "golden threads",
+    "icon": "✨",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "gold_gain",
+        "op": "add_pct",
+        "value": 0.25
+      }
+    ],
+    "rounds": 2,
+    "desc": "+25% gold · 2 rounds"
+  },
+  {
+    "id": "khanom_chan",
+    "name": "Layered jelly cake",
+    "th": "ขนมชั้น",
+    "rom": "khà-nǒm chán",
+    "en": "layered jelly cake",
+    "icon": "🍰",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "duration",
+        "op": "add_pct",
+        "value": 0.15
+      },
+      {
+        "stat": "xp_gain",
+        "op": "add_pct",
+        "value": 0.06
+      }
+    ],
+    "rounds": 2,
+    "desc": "+15% spell duration, +6% XP · 2 rounds"
+  },
+  {
+    "id": "sang_khaa_yaa",
+    "name": "Thai custard",
+    "th": "สังขยา",
+    "rom": "sǎng-khà-yǎa",
+    "en": "thai custard",
+    "icon": "🍮",
+    "weight": 1,
+    "heal": 0.2,
+    "buff": [
+      {
+        "stat": "xp_gain",
+        "op": "add_pct",
+        "value": 0.06
+      }
+    ],
+    "rounds": 2,
+    "desc": "Heals 20%, +6% XP · 2 rounds"
+  },
+  {
+    "id": "bpaa_thawng_goo",
+    "name": "Thai doughnut sticks",
+    "th": "ปาท่องโก๋",
+    "rom": "bpaa-thâwng-gǒo",
+    "en": "thai doughnut sticks",
+    "icon": "🥨",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "movement_speed",
+        "op": "add_pct",
+        "value": 0.1
+      },
+      {
+        "stat": "xp_gain",
+        "op": "add_pct",
+        "value": 0.06
+      }
+    ],
+    "rounds": 2,
+    "desc": "+10% speed, +6% XP · 2 rounds"
+  },
+  {
+    "id": "gluay_buat_chii",
+    "name": "Bananas in coconut milk",
+    "th": "กล้วยบวชชี",
+    "rom": "glûay bùat chii",
+    "en": "bananas in coconut milk",
+    "icon": "🍌",
+    "weight": 1.5,
+    "heal": 0.2,
+    "desc": "Heals 20%"
+  },
+  {
+    "id": "ai_dtim_gathi",
+    "name": "Coconut ice cream",
+    "th": "ไอติมกะทิ",
+    "rom": "ai-dtim gà-thí",
+    "en": "coconut ice cream",
+    "icon": "🍨",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "chill_chance",
+        "op": "add",
+        "value": 0.08
+      }
+    ],
+    "rounds": 2,
+    "where": [
+      "beach",
+      "night_market",
+      "backstreets"
+    ],
+    "desc": "+8% chill chance · 2 rounds"
+  },
+  {
+    "id": "khanom_tokyo",
+    "name": "Tokyo pancake rolls",
+    "th": "ขนมโตเกียว",
+    "rom": "khà-nǒm dtoo-giao",
+    "en": "tokyo pancake rolls",
+    "icon": "🌯",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "xp_gain",
+        "op": "add_pct",
+        "value": 0.1
+      }
+    ],
+    "rounds": 2,
+    "where": [
+      "night_market",
+      "backstreets"
+    ],
+    "desc": "+10% XP · 2 rounds"
+  },
+  {
+    "id": "chaa_manaao",
+    "name": "Iced lemon tea",
+    "th": "ชามะนาว",
+    "rom": "chaa má-naao",
+    "en": "iced lemon tea",
+    "icon": "🍹",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "movement_speed",
+        "op": "add_pct",
+        "value": 0.15
+      },
+      {
+        "stat": "cooldown_reduction",
+        "op": "add",
+        "value": 0.04
+      }
+    ],
+    "rounds": 2,
+    "desc": "+15% speed, −4% spell cooldowns · 2 rounds"
+  },
+  {
+    "id": "oo_liang",
+    "name": "Thai iced coffee",
+    "th": "โอเลี้ยง",
+    "rom": "oo-líang",
+    "en": "thai iced coffee",
+    "icon": "☕",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "attack_speed",
+        "op": "add_pct",
+        "value": 0.12
+      },
+      {
+        "stat": "movement_speed",
+        "op": "add_pct",
+        "value": 0.08
+      }
+    ],
+    "rounds": 2,
+    "desc": "+12% attack speed, +8% speed · 2 rounds"
+  },
+  {
+    "id": "nam_manaao",
+    "name": "Limeade",
+    "th": "น้ำมะนาว",
+    "rom": "nám má-naao",
+    "en": "limeade",
+    "icon": "🍋",
+    "weight": 2,
+    "buff": [
+      {
+        "stat": "pickup_range",
+        "op": "add_pct",
+        "value": 0.4
+      }
+    ],
+    "rounds": 2,
+    "desc": "+40% pickup reach · 2 rounds"
+  },
+  {
+    "id": "nam_takhrai",
+    "name": "Lemongrass tea",
+    "th": "น้ำตะไคร้",
+    "rom": "nám dtà-khrái",
+    "en": "lemongrass tea",
+    "icon": "🍵",
+    "weight": 1,
+    "buff": [
+      {
+        "stat": "hp_regen",
+        "op": "add",
+        "value": 2
+      },
+      {
+        "stat": "movement_speed",
+        "op": "add_pct",
+        "value": 0.06
+      }
+    ],
+    "rounds": 2,
+    "desc": "+2 HP a second, +6% speed · 2 rounds"
+  },
+  {
+    "id": "chaa_khiao",
+    "name": "Thai green milk tea",
+    "th": "ชาเขียว",
+    "rom": "chaa khǐao",
+    "en": "thai green milk tea",
+    "icon": "🧋",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "pickup_range",
+        "op": "add_pct",
+        "value": 0.3
+      },
+      {
+        "stat": "xp_gain",
+        "op": "add_pct",
+        "value": 0.05
+      }
+    ],
+    "rounds": 2,
+    "desc": "+30% pickup reach, +5% XP · 2 rounds"
+  },
+  {
+    "id": "mang_khut",
+    "name": "Mangosteen",
+    "th": "มังคุด",
+    "rom": "mang-khút",
+    "en": "mangosteen",
+    "icon": "🍇",
+    "weight": 2,
+    "heal": 0.12,
+    "desc": "Heals 12%"
+  },
+  {
+    "id": "ngaw",
+    "name": "Rambutan",
+    "th": "เงาะ",
+    "rom": "ngáw",
+    "en": "rambutan",
+    "icon": "🍒",
+    "weight": 2,
+    "heal": 0.1,
+    "buff": [
+      {
+        "stat": "thorns",
+        "op": "add",
+        "value": 3
+      }
+    ],
+    "rounds": 2,
+    "desc": "Heals 10%, +3 thorns · 2 rounds"
+  },
+  {
+    "id": "lam_yai",
+    "name": "Longan",
+    "th": "ลำไย",
+    "rom": "lam-yai",
+    "en": "longan",
+    "icon": "🟤",
+    "weight": 2,
+    "heal": 0.1,
+    "desc": "Heals 10%"
+  },
+  {
+    "id": "dtaeng_moo",
+    "name": "Watermelon",
+    "th": "แตงโม",
+    "rom": "dtaeng-moo",
+    "en": "watermelon",
+    "icon": "🍉",
+    "weight": 2,
+    "heal": 0.2,
+    "where": [
+      "beach",
+      "night_market",
+      "backstreets"
+    ],
+    "desc": "Heals 20%"
+  },
+  {
+    "id": "sap_bpa_rot",
+    "name": "Pineapple",
+    "th": "สับปะรด",
+    "rom": "sàp-bpà-rót",
+    "en": "pineapple",
+    "icon": "🍍",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "crit_chance",
+        "op": "add",
+        "value": 0.03
+      },
+      {
+        "stat": "hp_regen",
+        "op": "add",
+        "value": 1
+      }
+    ],
+    "rounds": 2,
+    "desc": "+3% crit chance, +1 HP a second · 2 rounds"
+  },
+  {
+    "id": "ma_muang",
+    "name": "Ripe mango",
+    "th": "มะม่วงสุก",
+    "rom": "má-mûang sùk",
+    "en": "ripe mango",
+    "icon": "🥭",
+    "weight": 2,
+    "heal": 0.15,
+    "desc": "Heals 15%"
+  },
+  {
+    "id": "farang",
+    "name": "Guava with chilli salt",
+    "th": "ฝรั่ง",
+    "rom": "fà-ràng",
+    "en": "guava with chilli salt",
+    "icon": "🍐",
+    "weight": 1.5,
+    "buff": [
+      {
+        "stat": "crit_chance",
+        "op": "add",
+        "value": 0.03
+      }
+    ],
+    "rounds": 2,
+    "desc": "+3% crit chance · 2 rounds"
+  }
+]

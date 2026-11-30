@@ -36,14 +36,95 @@
       "colour": "#e0b040"
     },
     "boss": "skeleton_king",
-    "boss_hp": 1
+    "boss_hp": 1,
+    "art": {
+      "floor": "tiles_temple",
+      "middle": 5,
+      "clear": 210,
+      "props": [
+        {
+          "id": "torch",
+          "w": 3,
+          "at": "edge",
+          "min": 4,
+          "max": 6
+        },
+        {
+          "id": "pillar_broken",
+          "w": 3,
+          "at": "edge"
+        },
+        {
+          "id": "pillar_short",
+          "w": 3,
+          "at": "any"
+        },
+        {
+          "id": "pillar_stump",
+          "w": 2,
+          "at": "any"
+        },
+        {
+          "id": "wall_ruin",
+          "w": 2,
+          "at": "edge",
+          "max": 3
+        },
+        {
+          "id": "banyan",
+          "w": 1.5,
+          "at": "edge",
+          "max": 2
+        },
+        {
+          "id": "frangipani",
+          "w": 1.5,
+          "at": "edge",
+          "max": 2
+        },
+        {
+          "id": "pillar_fallen",
+          "w": 2,
+          "at": "middle",
+          "max": 2
+        },
+        {
+          "id": "bell",
+          "w": 1.5,
+          "at": "middle",
+          "max": 1
+        },
+        {
+          "id": "chofa_broken",
+          "w": 1,
+          "at": "middle",
+          "max": 1
+        },
+        {
+          "id": "lotus_pot",
+          "w": 2,
+          "at": "any",
+          "max": 4
+        },
+        {
+          "id": "rubble",
+          "w": 3,
+          "at": "any"
+        },
+        {
+          "id": "roof_tiles",
+          "w": 2,
+          "at": "any"
+        }
+      ]
+    }
   },
   {
     "id": "night_market",
     "name": "Night market",
     "icon": "🏮",
     "thai": "ตลาดกลางคืน",
-    "order": 2,
+    "order": 3,
     "description": "Stalls, lanterns and wet tarmac. Somebody keeps letting off firecrackers.",
     "floor": {
       "base": "#1f1b2e",
@@ -76,14 +157,64 @@
     },
     "boss": "bone_golem",
     "boss_hp": 0.45,
-    "boss_name": "Tuk-Tuk Golem"
+    "boss_name": "Tuk-Tuk Golem",
+    "art": {
+      "floor": "tiles_night_market",
+      "middle": 4,
+      "clear": 210,
+      "props": [
+        {
+          "id": "market_stall",
+          "w": 3,
+          "at": "edge",
+          "max": 5
+        },
+        {
+          "id": "lantern_pole",
+          "w": 3,
+          "at": "edge",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "id": "market_parasol",
+          "w": 2,
+          "at": "any",
+          "max": 3
+        },
+        {
+          "id": "stool_stack",
+          "w": 2,
+          "at": "any",
+          "max": 4
+        },
+        {
+          "id": "fruit_crates",
+          "w": 2,
+          "at": "any",
+          "max": 4
+        },
+        {
+          "id": "trash_bin",
+          "w": 1.5,
+          "at": "edge",
+          "max": 3
+        },
+        {
+          "id": "trash_bags",
+          "w": 1,
+          "at": "any",
+          "max": 3
+        }
+      ]
+    }
   },
   {
     "id": "beach",
     "name": "Beach",
     "icon": "🏖️",
     "thai": "ชายหาด",
-    "order": 3,
+    "order": 4,
     "description": "Sand at sunset, palms, the sea on one side. Every so often a big wave comes right up the beach.",
     "floor": {
       "base": "#5c4d3c",
@@ -118,14 +249,69 @@
     },
     "boss": "bone_dragon",
     "boss_hp": 0.65,
-    "boss_name": "Bone Naga"
+    "boss_name": "Bone Naga",
+    "art": {
+      "floor": "tiles_beach",
+      "middle": 3,
+      "clear": 220,
+      "props": [
+        {
+          "id": "palm",
+          "w": 3,
+          "at": "edge",
+          "max": 5
+        },
+        {
+          "id": "beach_parasol",
+          "w": 2,
+          "at": "any",
+          "max": 3
+        },
+        {
+          "id": "deck_chair",
+          "w": 2,
+          "at": "any",
+          "max": 3
+        },
+        {
+          "id": "rock_beach",
+          "w": 2,
+          "at": "any"
+        },
+        {
+          "id": "sandcastle",
+          "w": 1.5,
+          "at": "middle",
+          "max": 2
+        },
+        {
+          "id": "longtail_boat",
+          "w": 1,
+          "at": "edge",
+          "max": 1
+        },
+        {
+          "id": "coconut_pile",
+          "w": 1.5,
+          "at": "any",
+          "max": 3
+        },
+        {
+          "id": "torch",
+          "w": 1.5,
+          "at": "edge",
+          "min": 2,
+          "max": 4
+        }
+      ]
+    }
   },
   {
     "id": "jungle",
     "name": "Jungle",
     "icon": "🌴",
     "thai": "ป่า",
-    "order": 4,
+    "order": 5,
     "description": "Thick green, vines and roots. Mind the coconuts.",
     "floor": {
       "base": "#1e3322",
@@ -159,14 +345,75 @@
     },
     "boss": "bone_golem",
     "boss_hp": 0.45,
-    "boss_name": "Bone Elephant"
+    "boss_name": "Bone Elephant",
+    "art": {
+      "floor": "tiles_jungle",
+      "middle": 5,
+      "clear": 210,
+      "props": [
+        {
+          "id": "wild_banana",
+          "w": 3,
+          "at": "edge",
+          "max": 4
+        },
+        {
+          "id": "bamboo",
+          "w": 2.5,
+          "at": "edge",
+          "max": 4
+        },
+        {
+          "id": "banyan",
+          "w": 1.5,
+          "at": "edge",
+          "max": 2
+        },
+        {
+          "id": "fern",
+          "w": 3,
+          "at": "any"
+        },
+        {
+          "id": "boulder",
+          "w": 2,
+          "at": "any",
+          "max": 4
+        },
+        {
+          "id": "stump",
+          "w": 2,
+          "at": "any",
+          "max": 4
+        },
+        {
+          "id": "vine_log",
+          "w": 1.5,
+          "at": "middle",
+          "max": 2
+        },
+        {
+          "id": "pillar_fallen",
+          "w": 1,
+          "at": "middle",
+          "max": 1
+        },
+        {
+          "id": "torch",
+          "w": 1,
+          "at": "edge",
+          "min": 2,
+          "max": 3
+        }
+      ]
+    }
   },
   {
     "id": "rooftops",
     "name": "Bangkok rooftops",
     "icon": "🌃",
     "thai": "ดาดฟ้า",
-    "order": 5,
+    "order": 6,
     "description": "Concrete, neon and aerials, high over the city. The storm season never really ends up here.",
     "floor": {
       "base": "#1a1f2b",
@@ -200,6 +447,155 @@
     },
     "boss": "lich",
     "boss_hp": 0.9,
-    "boss_name": "Neon Lich"
+    "boss_name": "Neon Lich",
+    "art": {
+      "floor": "tiles_rooftops",
+      "middle": 4,
+      "clear": 210,
+      "props": [
+        {
+          "id": "ac_unit",
+          "w": 3,
+          "at": "any",
+          "max": 6
+        },
+        {
+          "id": "water_tank",
+          "w": 2,
+          "at": "edge",
+          "max": 3
+        },
+        {
+          "id": "antenna",
+          "w": 2,
+          "at": "edge",
+          "max": 3
+        },
+        {
+          "id": "neon_sign",
+          "w": 2,
+          "at": "edge",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "vent_pipe",
+          "w": 2.5,
+          "at": "any",
+          "max": 5
+        },
+        {
+          "id": "satellite_dish",
+          "w": 1.5,
+          "at": "any",
+          "max": 3
+        },
+        {
+          "id": "trash_bags",
+          "w": 1,
+          "at": "any",
+          "max": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "backstreets",
+    "name": "Bangkok backstreets",
+    "icon": "🛵",
+    "thai": "ซอย",
+    "order": 2,
+    "description": "A soi at night: power lines, parked motorbikes, plastic chairs and a Flash N Dash on the corner. Motorbike taxis come through without slowing down.",
+    "floor": {
+      "base": "#4a4038",
+      "tile": "#5a5048",
+      "accent": "#e8c060",
+      "pattern": "concrete"
+    },
+    "props": [
+      "power_pole",
+      "parked_moto"
+    ],
+    "light": "#ffd27a",
+    "mix": {
+      "skeleton_motorbike": 2,
+      "skeleton_vendor": 1.5,
+      "skeleton_grunt": 1
+    },
+    "ranged": 1,
+    "hazard": {
+      "kind": "sweep",
+      "name": "Motorbike taxi",
+      "icon": "🛵",
+      "every": 22,
+      "warn": 1.5,
+      "radius": 50,
+      "speed": 600,
+      "push": 200,
+      "flash_damage": 0.06,
+      "enemy_damage": 0.5,
+      "element": "none",
+      "colour": "#e07a2a"
+    },
+    "boss": "bone_golem",
+    "boss_hp": 0.45,
+    "boss_name": "Soi Golem",
+    "art": {
+      "floor": "tiles_backstreets",
+      "middle": 4,
+      "clear": 210,
+      "props": [
+        {
+          "id": "power_pole",
+          "w": 3,
+          "at": "edge",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "id": "flash_n_dash",
+          "w": 1.5,
+          "at": "edge",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "parked_moto",
+          "w": 2.5,
+          "at": "any",
+          "max": 4
+        },
+        {
+          "id": "plastic_chairs",
+          "w": 2,
+          "at": "any",
+          "max": 3
+        },
+        {
+          "id": "market_stall",
+          "w": 1.5,
+          "at": "edge",
+          "max": 2
+        },
+        {
+          "id": "trash_bags",
+          "w": 2,
+          "at": "any",
+          "max": 4
+        },
+        {
+          "id": "lotus_pot",
+          "w": 2,
+          "at": "any",
+          "max": 4
+        },
+        {
+          "id": "lantern_pole",
+          "w": 1,
+          "at": "edge",
+          "max": 2
+        }
+      ]
+    }
   }
 ]

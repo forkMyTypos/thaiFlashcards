@@ -1,0 +1,650 @@
+{
+ "frames": {
+  "banyan/1": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 184,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 184,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 184,
+    "h": 176
+   }
+  },
+  "pillar_broken/1": {
+   "frame": {
+    "x": 186,
+    "y": 0,
+    "w": 40,
+    "h": 118
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 118
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 118
+   }
+  },
+  "frangipani/1": {
+   "frame": {
+    "x": 228,
+    "y": 0,
+    "w": 104,
+    "h": 110
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 104,
+    "h": 110
+   },
+   "sourceSize": {
+    "w": 104,
+    "h": 110
+   }
+  },
+  "pillar_short/1": {
+   "frame": {
+    "x": 334,
+    "y": 0,
+    "w": 40,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 84
+   }
+  },
+  "torch/1": {
+   "frame": {
+    "x": 376,
+    "y": 0,
+    "w": 22,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 76
+   }
+  },
+  "torch/2": {
+   "frame": {
+    "x": 400,
+    "y": 0,
+    "w": 22,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 76
+   }
+  },
+  "torch/3": {
+   "frame": {
+    "x": 424,
+    "y": 0,
+    "w": 22,
+    "h": 76
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 22,
+    "h": 76
+   },
+   "sourceSize": {
+    "w": 22,
+    "h": 76
+   }
+  },
+  "wall_ruin/1": {
+   "frame": {
+    "x": 448,
+    "y": 0,
+    "w": 112,
+    "h": 62
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 112,
+    "h": 62
+   },
+   "sourceSize": {
+    "w": 112,
+    "h": 62
+   }
+  },
+  "chofa_broken/1": {
+   "frame": {
+    "x": 562,
+    "y": 0,
+    "w": 40,
+    "h": 56
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 56
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 56
+   }
+  },
+  "bell/1": {
+   "frame": {
+    "x": 604,
+    "y": 0,
+    "w": 38,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 38,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 38,
+    "h": 52
+   }
+  },
+  "lotus_pot/1": {
+   "frame": {
+    "x": 644,
+    "y": 0,
+    "w": 40,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 52
+   }
+  },
+  "pillar_stump/1": {
+   "frame": {
+    "x": 686,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 40,
+    "h": 40
+   },
+   "sourceSize": {
+    "w": 40,
+    "h": 40
+   }
+  },
+  "pillar_fallen/1": {
+   "frame": {
+    "x": 728,
+    "y": 0,
+    "w": 124,
+    "h": 30
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 30
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 30
+   }
+  },
+  "roof_tiles/1": {
+   "frame": {
+    "x": 854,
+    "y": 0,
+    "w": 50,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 50,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 50,
+    "h": 28
+   }
+  },
+  "rubble/1": {
+   "frame": {
+    "x": 906,
+    "y": 0,
+    "w": 44,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 44,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 44,
+    "h": 22
+   }
+  }
+ },
+ "meta": {
+  "app": "flash_the_cat wip-temple export.py",
+  "image": "props_temple.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1024,
+   "h": 176
+  },
+  "scale": "1",
+  "sprites": {
+   "pillar_broken": {
+    "kind": "solid",
+    "frames": [
+     "pillar_broken/1"
+    ],
+    "fps": 0,
+    "size": [
+     40,
+     118
+    ],
+    "feet": [
+     20,
+     117
+    ],
+    "split": 105,
+    "shadow": [
+     7,
+     -1,
+     23,
+     6
+    ],
+    "foot": [
+     17,
+     6
+    ]
+   },
+   "pillar_short": {
+    "kind": "solid",
+    "frames": [
+     "pillar_short/1"
+    ],
+    "fps": 0,
+    "size": [
+     40,
+     84
+    ],
+    "feet": [
+     20,
+     83
+    ],
+    "split": 71,
+    "shadow": [
+     7,
+     -1,
+     23,
+     6
+    ],
+    "foot": [
+     17,
+     6
+    ]
+   },
+   "pillar_stump": {
+    "kind": "solid",
+    "frames": [
+     "pillar_stump/1"
+    ],
+    "fps": 0,
+    "size": [
+     40,
+     40
+    ],
+    "feet": [
+     20,
+     39
+    ],
+    "split": null,
+    "shadow": [
+     5,
+     -1,
+     22,
+     5
+    ],
+    "foot": [
+     17,
+     6
+    ]
+   },
+   "pillar_fallen": {
+    "kind": "solid",
+    "frames": [
+     "pillar_fallen/1"
+    ],
+    "fps": 0,
+    "size": [
+     124,
+     30
+    ],
+    "feet": [
+     61,
+     27
+    ],
+    "split": null,
+    "shadow": [
+     4,
+     0,
+     58,
+     5
+    ],
+    "foot": [
+     56,
+     5
+    ]
+   },
+   "wall_ruin": {
+    "kind": "solid",
+    "frames": [
+     "wall_ruin/1"
+    ],
+    "fps": 0,
+    "size": [
+     112,
+     62
+    ],
+    "feet": [
+     56,
+     60
+    ],
+    "split": 46,
+    "shadow": [
+     4,
+     0,
+     56,
+     6
+    ],
+    "foot": [
+     52,
+     6
+    ]
+   },
+   "bell": {
+    "kind": "solid",
+    "frames": [
+     "bell/1"
+    ],
+    "fps": 0,
+    "size": [
+     38,
+     52
+    ],
+    "feet": [
+     19,
+     45
+    ],
+    "split": 32,
+    "shadow": [
+     6,
+     0,
+     17,
+     4
+    ],
+    "foot": [
+     14,
+     5
+    ]
+   },
+   "chofa_broken": {
+    "kind": "solid",
+    "frames": [
+     "chofa_broken/1"
+    ],
+    "fps": 0,
+    "size": [
+     40,
+     56
+    ],
+    "feet": [
+     17,
+     53
+    ],
+    "split": 43,
+    "shadow": [
+     5,
+     0,
+     16,
+     4
+    ],
+    "foot": [
+     12,
+     4
+    ]
+   },
+   "roof_tiles": {
+    "kind": "low",
+    "frames": [
+     "roof_tiles/1"
+    ],
+    "fps": 0,
+    "size": [
+     50,
+     28
+    ],
+    "feet": [
+     25,
+     26
+    ],
+    "split": null,
+    "shadow": [
+     3,
+     0,
+     23,
+     4
+    ],
+    "foot": null
+   },
+   "lotus_pot": {
+    "kind": "solid",
+    "frames": [
+     "lotus_pot/1"
+    ],
+    "fps": 0,
+    "size": [
+     40,
+     52
+    ],
+    "feet": [
+     20,
+     50
+    ],
+    "split": 42,
+    "shadow": [
+     5,
+     0,
+     17,
+     4
+    ],
+    "foot": [
+     14,
+     5
+    ]
+   },
+   "torch": {
+    "kind": "solid",
+    "frames": [
+     "torch/1",
+     "torch/2",
+     "torch/3"
+    ],
+    "fps": 8,
+    "size": [
+     22,
+     76
+    ],
+    "feet": [
+     11,
+     75
+    ],
+    "split": null,
+    "shadow": [
+     4,
+     0,
+     9,
+     3
+    ],
+    "foot": [
+     7,
+     4
+    ]
+   },
+   "banyan": {
+    "kind": "solid",
+    "frames": [
+     "banyan/1"
+    ],
+    "fps": 0,
+    "size": [
+     184,
+     176
+    ],
+    "feet": [
+     90,
+     173
+    ],
+    "split": 103,
+    "shadow": [
+     12,
+     -2,
+     62,
+     12
+    ],
+    "foot": [
+     28,
+     8
+    ]
+   },
+   "frangipani": {
+    "kind": "solid",
+    "frames": [
+     "frangipani/1"
+    ],
+    "fps": 0,
+    "size": [
+     104,
+     110
+    ],
+    "feet": [
+     52,
+     108
+    ],
+    "split": 84,
+    "shadow": [
+     10,
+     -1,
+     30,
+     6
+    ],
+    "foot": [
+     9,
+     5
+    ]
+   },
+   "rubble": {
+    "kind": "low",
+    "frames": [
+     "rubble/1"
+    ],
+    "fps": 0,
+    "size": [
+     44,
+     22
+    ],
+    "feet": [
+     22,
+     20
+    ],
+    "split": null,
+    "shadow": [
+     2,
+     0,
+     20,
+     3
+    ],
+    "foot": null
+   }
+  }
+ }
+}

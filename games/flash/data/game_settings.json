@@ -17,7 +17,8 @@
       "enemies_per_spawn": 1,
       "max_active": 40,
       "spawn_radius": 400,
-      "max_active_cap": 1000
+      "max_active_cap": 1000,
+      "group_spread": 110
     },
     "notes": "Starting values from the plan; they ramp per level."
   },
@@ -169,8 +170,8 @@
   {
     "id": "tuning",
     "values": {
-      "enemy_hp": 0.4,
-      "enemy_damage": 0.2,
+      "enemy_hp": 0.55,
+      "enemy_damage": 0.11,
       "spawn_rate": 3,
       "enemy_speed": 1,
       "flash_hp": 1,
@@ -201,9 +202,9 @@
       "target_high": 0.65,
       "min_intensity": 1,
       "max_intensity": 5,
-      "ramp_up": 0.03,
+      "ramp_up": 0.04,
       "ramp_down": 0.25,
-      "cap_per_round": 0.35,
+      "cap_per_round": 0.5,
       "warmup_seconds": 15,
       "final_surge_seconds": 10,
       "final_surge_mult": 1.6,
@@ -416,5 +417,127 @@
       "hazard_enemy_damage": 1
     },
     "notes": "Round 3 step 5. The location follows the lesson: lessons 1-10 are the first row of Locations (by `order`), 11-20 the second, and so on (lessons_per_location); after the last one it starts again if loop is on. A run keeps its location until the next round starts. hazards switches every location's hazard off; hazards_from_round keeps the first round(s) calm; hazard_damage / hazard_enemy_damage scale what hazards do to Flash / to skeletons. enabled: false = the old dungeon floor everywhere, no hazards, the usual bosses."
+  },
+  {
+    "id": "boss",
+    "values": {
+      "first_stage": 10,
+      "every_stages": 10,
+      "hp_mult": 0.3,
+      "damage_mult": 1,
+      "bonus_picks": 2,
+      "spawn_while_alive": 0.25,
+      "enrage_after": 120,
+      "enrage_rate": 0.5
+    },
+    "notes": "Bosses come every every_stages stages from first_stage (the boss_schedule table says which). hp_mult / damage_mult scale every boss; bonus_picks = extra skill picks for beating one. spawn_while_alive (15 Nov): ordinary skeletons come at this share of the usual rate while a boss is alive (1 = as before). The boss arrives in the last seconds of a round, on top of the final surge, and Dan's runs ended there."
+  },
+  {
+    "id": "camera",
+    "values": {
+      "on": 1,
+      "zoom": 0,
+      "view_px": 760,
+      "follow": 0.12,
+      "lead": 0.35
+    },
+    "notes": "The camera that follows Flash (28 Nov). on: 0 = the old whole-arena view. zoom: 0 = auto, or a whole number. view_px: auto zoom goes up one step per this many screen pixels of height. follow: 0-1, how fast it catches up. lead: how far ahead of Flash it looks, in seconds of his movement. The player can also pick 1x/2x/3x in Options."
+  },
+  {
+    "id": "finds",
+    "values": {
+      "on": 1,
+      "life": 18,
+      "reach": 26,
+      "chests_per_round": 1,
+      "xp_every_rounds": 3,
+      "food_every_rounds": 4,
+      "lucky_every_rounds": 15,
+      "first_after": 6,
+      "last_before_end": 14,
+      "pull": 2,
+      "crowd_max": 20,
+      "brave_hp": 0.4,
+      "chest_gold": 40,
+      "xp_share": 0.7,
+      "tiers": {
+        "gold": 1,
+        "silver": 0.7,
+        "bronze": 0.4,
+        "miss": 0.15
+      },
+      "slow_motion": 0.2,
+      "card": 1,
+      "strong_gold": 3,
+      "strong_silver": 6,
+      "learning_gold": 5,
+      "learning_silver": 10,
+      "max_factor": 2.5
+    },
+    "notes": "Finds on the floor (Run Design doc). life: seconds before one fades. pull: how much Flash wants them. crowd_max: he won't go for one with more skellies than this round it. tiers: reward share for gold/silver/bronze/wrong. Question card: slow_motion while it's up; strong words get strong_gold/strong_silver seconds, words still being learned learning_gold/learning_silver; a new word has no timer. card 0 = claim finds without a question."
+  },
+  {
+    "id": "route",
+    "values": {
+      "on": 1,
+      "columns": 8,
+      "auto_pick": 10,
+      "loop_hp": 0.4,
+      "loop_damage": 0.25,
+      "loop_reward": 0.25,
+      "calm_spawn": 0.45,
+      "elites": 3,
+      "shares": {
+        "fight": 40,
+        "horde": 12,
+        "elite": 10,
+        "treasure": 10,
+        "food": 10,
+        "event": 13,
+        "nap": 5
+      },
+      "events": [
+        "tuktuk",
+        "songkran",
+        "gamble",
+        "monsoon",
+        "soi_dog"
+      ]
+    },
+    "notes": "The route map: columns rounds then the boss. auto_pick: seconds before Flash picks the next stop himself. Each loop of a map adds loop_hp / loop_damage to skellies and loop_reward to XP and gold. calm_spawn: spawn rate at food stalls and nap spots. elites: how many come at an Elite stop. on 0 = the old fixed rounds."
+  },
+  {
+    "id": "skellies",
+    "values": {
+      "element_share": 0.2,
+      "stun_max": 0.6
+    },
+    "notes": "The 12 Skellies. element_share: on a stop that leans an element, this share of skellies carry it. stun_max: the longest Flash can be stunned (gong, storm)."
+  },
+  {
+    "id": "caps",
+    "values": {
+      "on": 1,
+      "damage_knee": 3,
+      "damage_room": 5,
+      "attack_speed_knee": 2,
+      "attack_speed_room": 2,
+      "projectiles_knee": 3,
+      "projectiles_room": 4,
+      "crit_chance_max": 1,
+      "crit_damage_knee": 2.5,
+      "crit_damage_room": 2.5,
+      "pierce_knee": 4,
+      "pierce_room": 4,
+      "area_knee": 2,
+      "area_room": 2,
+      "defence_knee": 0.4,
+      "defence_room": 0.35,
+      "ignore_max": 0.3,
+      "chain_share": 0.25,
+      "chain_from": 20,
+      "chain_full": 40
+    },
+    "notes": "Balance pass 4 (30 Nov). Each of Flash's stats climbs as before up to its knee, then bends toward knee + room: every pick still helps, just less. Damage, attack speed and area are multipliers (3 = x3); projectiles and pierce are extras; crit_damage is the crit multiplier. defence: share of each hit taken away (0.75 most). chain_share scales chain reactions that hurt skellies by a share of their own max HP: full strength to stage chain_from, down to chain_share by stage chain_full. on 0 = no caps."
   }
 ]

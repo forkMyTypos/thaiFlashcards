@@ -1,0 +1,636 @@
+{
+ "frames": {
+  "skeleton_berserker/1": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "skeleton_armoured/1": {
+   "frame": {
+    "x": 73,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "skeleton_spear/1": {
+   "frame": {
+    "x": 146,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "skeleton_archer/1": {
+   "frame": {
+    "x": 219,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "skeleton_firecracker/1": {
+   "frame": {
+    "x": 292,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "skeleton_firecracker/2": {
+   "frame": {
+    "x": 365,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "skeleton_dancer/1": {
+   "frame": {
+    "x": 438,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "skeleton_vendor/1": {
+   "frame": {
+    "x": 0,
+    "y": 91,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "skeleton_motorbike/1": {
+   "frame": {
+    "x": 73,
+    "y": 91,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "skeleton_mage/1": {
+   "frame": {
+    "x": 146,
+    "y": 91,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "skeleton_mage/2": {
+   "frame": {
+    "x": 219,
+    "y": 91,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "skeleton_gong/1": {
+   "frame": {
+    "x": 292,
+    "y": 91,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "skeleton_buffalo/1": {
+   "frame": {
+    "x": 365,
+    "y": 91,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "hat_ngob/1": {
+   "frame": {
+    "x": 438,
+    "y": 91,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "hat_mongkhon/1": {
+   "frame": {
+    "x": 0,
+    "y": 182,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "hat_garland/1": {
+   "frame": {
+    "x": 73,
+    "y": 182,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "hat_wrap/1": {
+   "frame": {
+    "x": 146,
+    "y": 182,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "hat_fisher/1": {
+   "frame": {
+    "x": 219,
+    "y": 182,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  },
+  "hat_chada/1": {
+   "frame": {
+    "x": 292,
+    "y": 182,
+    "w": 71,
+    "h": 89
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 71,
+    "h": 89
+   },
+   "sourceSize": {
+    "w": 71,
+    "h": 89
+   }
+  }
+ },
+ "meta": {
+  "app": "flash_the_cat wip-route gear.py",
+  "image": "gear.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 512,
+   "h": 271
+  },
+  "scale": "1",
+  "sprites": {
+   "skeleton_berserker": {
+    "frames": [
+     "skeleton_berserker/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "skeleton_armoured": {
+    "frames": [
+     "skeleton_armoured/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "skeleton_spear": {
+    "frames": [
+     "skeleton_spear/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "skeleton_archer": {
+    "frames": [
+     "skeleton_archer/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "skeleton_firecracker": {
+    "frames": [
+     "skeleton_firecracker/1",
+     "skeleton_firecracker/2"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "skeleton_dancer": {
+    "frames": [
+     "skeleton_dancer/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "skeleton_vendor": {
+    "frames": [
+     "skeleton_vendor/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "skeleton_motorbike": {
+    "frames": [
+     "skeleton_motorbike/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "skeleton_mage": {
+    "frames": [
+     "skeleton_mage/1",
+     "skeleton_mage/2"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "skeleton_gong": {
+    "frames": [
+     "skeleton_gong/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "skeleton_buffalo": {
+    "frames": [
+     "skeleton_buffalo/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "hat_ngob": {
+    "frames": [
+     "hat_ngob/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "hat_mongkhon": {
+    "frames": [
+     "hat_mongkhon/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "hat_garland": {
+    "frames": [
+     "hat_garland/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "hat_wrap": {
+    "frames": [
+     "hat_wrap/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "hat_fisher": {
+    "frames": [
+     "hat_fisher/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   },
+   "hat_chada": {
+    "frames": [
+     "hat_chada/1"
+    ],
+    "size": [
+     71,
+     89
+    ],
+    "feet": [
+     36,
+     84
+    ],
+    "front": 1
+   }
+  }
+ }
+}

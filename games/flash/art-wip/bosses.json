@@ -1,0 +1,151 @@
+{
+ "frames": {
+  "skeleton_king": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 80
+   }
+  },
+  "lich": {
+   "frame": {
+    "x": 74,
+    "y": 0,
+    "w": 72,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 80
+   }
+  },
+  "bone_golem": {
+   "frame": {
+    "x": 148,
+    "y": 0,
+    "w": 72,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 80
+   }
+  },
+  "bone_dragon": {
+   "frame": {
+    "x": 222,
+    "y": 0,
+    "w": 72,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 80
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 80
+   }
+  }
+ },
+ "meta": {
+  "app": "wip-route bosses.py",
+  "image": "bosses.png",
+  "size": {
+   "w": 300,
+   "h": 80
+  },
+  "scale": "1",
+  "sprites": {
+   "skeleton_king": {
+    "frames": [
+     "skeleton_king"
+    ],
+    "size": [
+     72,
+     80
+    ],
+    "feet": [
+     36,
+     76
+    ],
+    "show_scale": 2
+   },
+   "lich": {
+    "frames": [
+     "lich"
+    ],
+    "size": [
+     72,
+     80
+    ],
+    "feet": [
+     36,
+     76
+    ],
+    "show_scale": 2
+   },
+   "bone_golem": {
+    "frames": [
+     "bone_golem"
+    ],
+    "size": [
+     72,
+     80
+    ],
+    "feet": [
+     36,
+     76
+    ],
+    "show_scale": 2
+   },
+   "bone_dragon": {
+    "frames": [
+     "bone_dragon"
+    ],
+    "size": [
+     72,
+     80
+    ],
+    "feet": [
+     36,
+     76
+    ],
+    "show_scale": 2
+   }
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "frames": {
+  "nap/1": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 50
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 50
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 50
+   }
+  },
+  "nap/2": {
+   "frame": {
+    "x": 62,
+    "y": 0,
+    "w": 60,
+    "h": 50
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 50
+   },
+   "sourceSize": {
+    "w": 60,
+    "h": 50
+   }
+  }
+ },
+ "meta": {
+  "app": "wip-route nap.py",
+  "image": "flash_nap.png",
+  "size": {
+   "w": 122,
+   "h": 50
+  },
+  "scale": "1",
+  "sprites": {
+   "nap": {
+    "frames": [
+     "nap/1",
+     "nap/2"
+    ],
+    "size": [
+     60,
+     50
+    ],
+    "feet": [
+     30,
+     46
+    ]
+   }
+  }
+ }
+}

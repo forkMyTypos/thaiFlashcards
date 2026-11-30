@@ -29,6 +29,21 @@
                          skeleton_berserker: 0xf08a6a, skeleton_mage: 0xb59aff, skeleton_elemental: 0xffa24a };
 
   const byId = list => { const m = {}; for (const r of list || []) m[r.id] = r; return m; };
+  // 🎲 the run seed (step 2): one number makes the whole run. mulberry32 is a small,
+  // fast generator; hashSeed mixes the seed with a name so each part of the run
+  // (the fight, the map, the finds...) gets its own stream and adding a draw to one
+  // never shifts another. Same seed = same map, same finds, same route.
+  function mulberry32(a) {
+    a = a >>> 0;
+    return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function hashSeed(seed, name) {
+    let h = (seed >>> 0) ^ 0x9E3779B9;
+    for (const ch of String(name || "")) { h = Math.imul(h ^ ch.charCodeAt(0), 0x85EBCA6B); h ^= h >>> 13; }
+    h = Math.imul(h ^ (h >>> 16), 0x7FEB352D); h ^= h >>> 15;
+    return h >>> 0;
+  }
+  const newSeed = () => (Math.floor(Math.random() * 0xFFFFFFFF) >>> 0) || 1;
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 
   // ------------------------------------------------------------ stat stacks
@@ -65,7 +80,7 @@
   const DATA_TYPES = ["weapons", "stats_base", "enemies", "enemy_equipment", "reward_effects", "game_settings",
                       "enemy_scaling", "spawn_curve", "enemy_mix", "elite_modifiers", "upgrades", "items",
                       "passives", "rarities", "mega_waves", "spells", "status_effects", "bosses", "boss_schedule", "shop_stock",
-                      "tags", "kits", "evolutions", "locations"];
+                      "tags", "kits", "evolutions", "locations", "foods"];
   // A short fingerprint of the game data, so balance charts can separate runs
   // played before and after a change.
   function dataHash(data) {
@@ -78,7 +93,11 @@
   function create(data, opts) {
     opts = opts || {};
     const DATA_HASH = dataHash(data);
-    const rnd = opts.random || Math.random;
+    // every random choice in the fight goes through rnd(); a run's seed reseeds it
+    // (opts.random still wins: the bot runner passes its own)
+    let RNG = opts.random || Math.random;
+    const rnd = () => RNG();
+    const rngFor = name => mulberry32(hashSeed(st.seed || 1, name));
     let W = Math.max(WMIN, Math.min(WMAX, Math.round(opts.width || 600)));
     // Flash's position. Every system aims at / measures from these, and they
     // follow Flash now that he moves (they were fixed at the centre before).
@@ -92,6 +111,55 @@
       waves: data.mega_waves || [],
       tags: data.tags || [], kits: data.kits || [], evos: (data.evolutions || []).filter(e => e.kind === "weapon" && e.min_level),
     };
+    // 💀 The 12 Skellies (step 5; Enemy Bestiary doc, "The 12 Skellies"). Five are the game's old
+    // types with a behaviour added; seven are new. A Gamebase "enemies" row overrides any of these
+    // fields; the fields here only fill what a row doesn't say, so Dan's edits always win.
+    //   behaviour: lunge | shield | reach | firecracker | dance | cart | ride | lantern | gong | charge
+    const SKELLIES = [
+      { id: "skeleton_grunt", sk_name: "Basic Skellie" },
+      { id: "skeleton_berserker", sk_name: "Muay Thai Skellie", behaviour: "lunge", lunge_range: 150, lunge_speed: 4, lunge_every: 2.6 },
+      { id: "skeleton_armoured", sk_name: "Shield Skellie", behaviour: "shield", front: 0.7 },
+      { id: "skeleton_archer", sk_name: "Archer Skellie" },
+      { id: "skeleton_mage", sk_name: "Lantern Bearer", behaviour: "lantern", size: 1.3, light_radius: 140, light_damage: 0.35 },
+      { id: "skeleton_spear", name: "Spear Skellie", base: "skeleton_basic", role: "melee", equipment_pool: ["rusty_sword"], armour_pool: [], xp: 6, gold: 1,
+        spawn_weight: 4, min_level: 5, behaviour: "reach", reach: 34, description: "Pokes Flash from two body-widths away." },
+      { id: "skeleton_firecracker", name: "Firecracker Skellie", base: "skeleton_basic", role: "melee", equipment_pool: ["bone_club"], armour_pool: [], xp: 6, gold: 1,
+        spawn_weight: 1.2, min_level: 7, behaviour: "firecracker", blast_radius: 70, blast_damage: 3, stat_modifiers: [{ stat: "movement_speed", op: "add_pct", value: 0.35 }],
+        description: "Runs at Flash and goes off, taking its neighbours with it." },
+      { id: "skeleton_dancer", name: "Dancing Skellie", base: "skeleton_basic", role: "support", equipment_pool: ["bone_club"], armour_pool: [], xp: 8, gold: 2,
+        spawn_weight: 1.5, min_level: 9, behaviour: "dance", dance_radius: 130, dance_speed: 1.35, description: "Its dance speeds up every skellie around it." },
+      { id: "skeleton_vendor", name: "Street Vendor Skellie", base: "skeleton_basic", role: "tank", equipment_pool: ["bone_club"], armour_pool: ["bone_armour"], xp: 14, gold: 5,
+        spawn_weight: 1, min_level: 12, behaviour: "cart", front: 0.75, food_drop: 0.5, stat_modifiers: [{ stat: "max_hp", op: "add_pct", value: 1 }, { stat: "movement_speed", op: "add_pct", value: -0.3 }],
+        description: "Pushes a food cart that blocks shots from the front. Drops a Thai dish." },
+      { id: "skeleton_motorbike", name: "Motorbike Skellie", base: "skeleton_basic", role: "melee", equipment_pool: ["rusty_sword"], armour_pool: [], xp: 16, gold: 5,
+        spawn_weight: 0.6, min_level: 14, behaviour: "ride", stat_modifiers: [{ stat: "movement_speed", op: "add_pct", value: 1.6 }, { stat: "max_hp", op: "add_pct", value: 0.8 }],
+        description: "A ghost motorbike taxi in an orange vest. Zooms in, running over other skellies." },
+      { id: "skeleton_gong", name: "Gong Carrier", base: "skeleton_basic", role: "tank", equipment_pool: ["skull_mace"], armour_pool: ["bone_armour"], xp: 30, gold: 10,
+        spawn_weight: 0.35, min_level: 18, behaviour: "gong", size: 1.4, stun: 0.5, boom_radius: 120, stat_modifiers: [{ stat: "max_hp", op: "add_pct", value: 3 }, { stat: "damage", op: "add_pct", value: 0.5 }, { stat: "movement_speed", op: "add_pct", value: -0.25 }],
+        description: "A gong strike stuns Flash for a moment. It booms when it dies." },
+      { id: "skeleton_buffalo", name: "Buffalo Skellie", base: "skeleton_basic", role: "tank", equipment_pool: ["skull_mace"], armour_pool: [], xp: 36, gold: 12,
+        spawn_weight: 0.3, min_level: 22, behaviour: "charge", size: 1.45, charge_every: 5, charge_speed: 5, stat_modifiers: [{ stat: "max_hp", op: "add_pct", value: 4 }, { stat: "damage", op: "add_pct", value: 1 }],
+        description: "Charges straight through the crowd, flattening skeletons." },
+    ];
+    {
+      const have = {}; for (const e of D.enemies) have[e.id] = e;
+      const out = D.enemies.map(e => Object.assign({}, e));
+      const byOut = {}; for (const e of out) byOut[e.id] = e;
+      for (const d of SKELLIES) {
+        const row = byOut[d.id];
+        if (row) { for (const k in d) if (row[k] === undefined) row[k] = d[k]; }
+        else { const n = Object.assign({ sk_new: true }, d); out.push(n); }
+      }
+      D.enemies = out;
+    }
+    // 🎳 Strike Ball (29 Nov, Dan: "a mega thin bowling ball, really knocks over everything, but a thin
+    // line"): a Gamebase "weapons" row with this id overrides it
+    if (!D.weapons.strike_ball) D.weapons.strike_ball = {
+      id: "strike_ball", name: "Strike Ball", damage: 40, cooldown: 3.2, range: 1400, behaviour: "lane_ball", targeting: "densest_line",
+      unlock_stage: 3, starting: false, rarity: "rare", projectile_count: 1, pierce: -1, knockback: 60, projectile_speed: 1500,
+      ball_radius: 13, lane_width: 30, windup: 0.35, side_kick: 0.75, tags: ["paws"],
+      description: "Flash rolls a huge, heavy bowling ball down a thin lane. It never slows down and nothing in its line stays standing. Strike!",
+      special_upgrades: ["a second ball", "a wider lane", "flaming ball"] };
     const set = (id, key, d) => { const r = D.settings[id]; return r && r.values && r.values[key] !== undefined ? r.values[key] : d; };
     const T = {   // global tuning knobs (game_settings row "tuning")
       // defaults = the values tuned in headless tests (1 Nov): no study -> dies in round 1-2
@@ -108,6 +176,7 @@
       initial: set("spawning", "initial_enemies", 5), maxCap: set("spawning", "max_active_cap", 1000),
       skipGold: set("choices", "skip_gold", 10),
     };
+    const SPN = { group_spread: set("spawning", "group_spread", 110) };
     const xpNext = L => S.xpBase + S.xpLin * L + S.xpSq * L * L;
     const MV = {   // smart movement (game_settings row "movement")
       enabled: set("movement", "enabled", true), speed: set("movement", "speed", 95),
@@ -124,6 +193,31 @@
       surgeMul: set("director", "final_surge_mult", 1.6), danger: set("director", "danger_hp", 0.3),
       dmgPow: set("director", "damage_power", 0.8), hpPow: set("director", "hp_power", 0.5),
     };
+
+    // 🧢 soft caps (30 Nov, balance pass 4): Flash's damage stats stop running away. Each one climbs
+    // as before up to its knee, then bends toward knee + room: every pick still helps, just less.
+    // Crit chance stops at crit_chance_max. Off unless game_settings row "caps" has on: 1.
+    const CAP = {
+      on: !!set("caps", "on", 0),
+      dmgK: set("caps", "damage_knee", 3), dmgR: set("caps", "damage_room", 5),
+      spdK: set("caps", "attack_speed_knee", 2), spdR: set("caps", "attack_speed_room", 2),
+      cntK: set("caps", "projectiles_knee", 3), cntR: set("caps", "projectiles_room", 4),
+      critMax: set("caps", "crit_chance_max", 1),
+      cdK: set("caps", "crit_damage_knee", 2.5), cdR: set("caps", "crit_damage_room", 2.5),
+      prcK: set("caps", "pierce_knee", 4), prcR: set("caps", "pierce_room", 4),
+      areaK: set("caps", "area_knee", 2), areaR: set("caps", "area_room", 2),
+      // chain reactions that hurt skellies by a share of their own max HP (shatter, firecracker, gong,
+      // storm and toxic deaths, superconduct): × chain_share, so tougher skellies stay tough in a crowd
+      chain: set("caps", "on", 0) ? set("caps", "chain_share", 1) : 1, chainFrom: set("caps", "chain_from", 20), chainFull: set("caps", "chain_full", 40),
+      // Flash's defence cuts every hit by (1 - defence): at 100% he took 1 damage a hit (immune from about
+      // round 13). It bends toward defence_knee + defence_room; ignore_damage_chance stops at ignore_max
+      defK: set("caps", "defence_knee", 0.4), defR: set("caps", "defence_room", 0.35), ignoreMax: set("caps", "ignore_max", 0.3),
+    };
+    const soft = (v, k, r) => !CAP.on || v <= k ? v : k + r * (1 - Math.exp(-(v - k) / r));
+    const capCrit = c => CAP.on ? Math.min(CAP.critMax, c) : c;
+    // chain reactions keep full strength through stage chain_from (the early game as pass 3 tuned it),
+    // then fade to chain_share by chain_full
+    const chainNow = () => { if (CAP.chain >= 1) return 1; const k = clamp((st.stage - CAP.chainFrom) / Math.max(1, CAP.chainFull - CAP.chainFrom), 0, 1); return 1 - k * (1 - CAP.chain); };
 
     // ---------------------------------------------------------- telemetry
     // Everything balancing needs, recorded as the run happens. The renderer
@@ -175,7 +269,7 @@
       intensity: 1, stressAvg: 0, danger: false, minHpRound: 1, moveOn: MV.enabled, directorOn: DR.enabled,
       spells: [], spellOwned: {}, zones: [], allies: [], delayed: [], tele: [], boss: null, bossDone: {}, bossesKilled: 0,
       shop: null, shield: 0, shieldMax: 0, shieldUntil: 0,
-      paws: [], pickups: [], fish: 0, autoEat: false, eatAt: 0, livesUsed: 0, safeUntil: 0,
+      paws: [], pickups: [], bodies: [], tumbling: [], lanes: [], skBumps: 0, fish: 0, autoEat: false, eatAt: 0, livesUsed: 0, safeUntil: 0,
       items: {}, taken: {}, kit: null, build: { counts: {}, tiers: {} },
     };
     const ev = e => { st.events.push(e); };
@@ -237,16 +331,16 @@
             cc = m("crit_chance"), cd = m("crit_damage"), kb = m("knockback"), ar = m("area"),
             pc = m("projectile_count"), pi = m("pierce"), bo = m("bounces");
       return {
-        damage: (def.damage + dm.A) * dm.mul * f.get("damage") * f.get("weapon_damage"),
-        cooldown: def.cooldown / Math.max(0.05, sp.mul * f.get("attack_speed")),
+        damage: (def.damage + dm.A) * soft(dm.mul * f.get("damage") * f.get("weapon_damage"), CAP.dmgK, CAP.dmgR),
+        cooldown: def.cooldown / Math.max(0.05, soft(sp.mul * f.get("attack_speed"), CAP.spdK, CAP.spdR)),
         range: def.range * rg.mul * f.get("attack_range") * f.get("weapon_range"),
         speed: (def.projectile_speed || 450) * ps.mul * f.get("projectile_speed"),
-        count: Math.max(1, (def.projectile_count || 1) + pc.A + f.get("projectile_count")),
-        pierce: def.pierce < 0 ? -1 : (def.pierce || 0) + pi.A + f.get("pierce"),
+        count: Math.max(1, (def.projectile_count || 1) + soft(pc.A + f.get("projectile_count"), CAP.cntK, CAP.cntR)),
+        pierce: def.pierce < 0 ? -1 : (def.pierce || 0) + soft(pi.A + f.get("pierce"), CAP.prcK, CAP.prcR),
         bounces: (def.bounces || 0) + bo.A + f.get("bounces"),
-        critC: f.get("crit_chance") + cc.A, critD: f.get("crit_damage") + cd.A,
+        critC: capCrit(f.get("crit_chance") + cc.A), critD: soft(f.get("crit_damage") + cd.A, CAP.cdK, CAP.cdR),
         kb: ((def.knockback || 0) + kb.A) * kb.mul * f.get("knockback"),
-        radius: (def.radius || 0) * ar.mul * f.get("area"),
+        radius: (def.radius || 0) * soft(ar.mul * f.get("area"), CAP.areaK, CAP.areaR),
         explodeChance: f.get("explode_chance") + (def.explode_chance || 0),
       };
     }
@@ -283,6 +377,10 @@
       if (!e.alive) return 0;
       const crit = rnd() < critC;
       let dmg = base * (crit ? critD : 1), def = e.def;
+      // 🛡 a shield or a food cart blocks shots that come from the front (from Flash's side);
+      // blasts, zones, chains and lobbed things get round it
+      if (e.front && !HO && D.weapons[src] && /projectile/.test(D.weapons[src].behaviour || "") && !/explosive|bouncing/.test(D.weapons[src].behaviour || "")) dmg *= 1 - e.front;
+      if (e.elem) { if (el === e.elem || (el === "lightning" && e.elem === "storm")) dmg *= 0.5; else if (el === ELEM_WEAK[e.elem]) dmg *= 1.5; }
       if (e.fx) {
         if (e.fx.mark > st.t) dmg *= 1 + (e.fx.markB || 0.4);                 // Death Mark
         if (e.fx.curse > st.t) def = Math.max(0, def - (e.fx.curseD || 0.2));  // Bone Curse
@@ -294,9 +392,11 @@
       const by = src || "other"; st.dmgBy[by] = (st.dmgBy[by] || 0) + dmg; st.rDmgBy[by] = (st.rDmgBy[by] || 0) + dmg;
       if (tel) { add(tel.dmg_by, src || "other", dmg); acc1.dealt += dmg; if (accR) accR.dealt += dmg; }
       if (kb > 0 && !e.held) {
-        const dx = e.x - CX, dy = e.y - CY, d = Math.hypot(dx, dy) || 1;
+        const ox = HO ? HO.x : CX, oy = HO ? HO.y : CY;
+        const dx = e.x - ox, dy = e.y - oy, d = Math.hypot(dx, dy) || 1;
         const k = kb * 6 / Math.max(0.6, e.size);
         e.kx += dx / d * k; e.ky += dy / d * k;
+        if (SK.on) tumble(e);
       }
       // a big hit on something big (a boss or a big elite) can flash the screen
       const big = crit && e.max >= 400 && dmg >= e.max * 0.08;
@@ -309,7 +409,12 @@
     }
     function explode(x, y, r, dmg, critC, critD, src, fx, power, c) {
       ev({ t: "explode", x, y, r, c });
-      query(x, y, r, e => { hitEnemy(e, dmg, critC, critD, 4, src); if (fx) for (const id of fx) applyStatus(e, id, power, src); });
+      const prev = HO; HO = { x, y, r };
+      query(x, y, r, (e, d2) => {
+        hitEnemy(e, dmg, critC, critD, 4, src); if (fx) for (const id of fx) applyStatus(e, id, power, src);
+        if (SK.on && e.alive && !e.held && !e.boss) blastPush(e, x, y, r, d2, 1);
+      });
+      HO = prev;
     }
     function kill(e, src, el, heavy) {
       if (!e.alive) return;
@@ -318,6 +423,7 @@
       st.combo = st.t - st.lastKillT < 1.2 ? st.combo + 1 : 1; st.lastKillT = st.t;
       if (st.combo > st.comboMax) st.comboMax = st.combo;
       if (e.fodder && st.wave) st.wave.killed++;
+      if (e.beh || e.elem) skellyDeath(e);
       if (e.chain > 0 && st.pops.length < 400 && rnd() < e.chain) st.pops.push({ x: e.x, y: e.y, r: e.chainR, dmg: e.max * 1.2 });
       const x = e.fx, frozen = !!x && (x.frozen || 0) > st.t, burning = !!x && !!x.burn && x.burn.until > st.t;
       if (x) {
@@ -329,8 +435,10 @@
         if (burning && tok("spread", 1)) spreadFire(e, x.burn, ELS.spread_on_death);
         // 🧊 a frozen skeleton shatters, and the shards hurt (and chill) the ones close by
         if (frozen && !e.boss && tok("combo", 1)) {
-          const dmg = e.max * ELS.shatter_damage + 6, sr = ELS.shatter_radius * Math.sqrt(e.size);
+          const dmg = e.max * ELS.shatter_damage * chainNow() + 6, sr = ELS.shatter_radius * Math.sqrt(e.size);
+          const prev = HO; HO = { x: e.x, y: e.y, r: sr };
           query(e.x, e.y, sr, o => { if (o !== e && !o.held) { chill(o, 1); hitEnemy(o, dmg, 0, 1, 2, "shatter", "shards"); } });
+          HO = prev;
         }
       }
       // how it went: the renderer gives each a funny death of its own
@@ -339,6 +447,7 @@
         : el === "lightning" ? "zap" : burning || el === "fire" || el === "overload" || el === "steam" || el === "rad" ? "ash"
         : heavy && rnd() < 0.6 ? "launch" : "pop";
       if (e.boss) bossDown(e);
+      const body = SK.on ? flingBody(e, src, how, heavy) : null;
       const f = st.flash.stats;
       // 🐟 a fish, now and then (always from a boss)
       if (!st.practice && !e.fodder) {
@@ -347,10 +456,13 @@
           st.pickups.push({ id: st.nextId++, k: "fish", x: e.x + (k - 1) * 18, y: e.y, until: st.t + FI.life, born: st.t });
       } else if (e.fodder && !st.practice && FI.horde > 0 && rnd() < FI.horde && st.pickups.length < FI.floor_max)
         st.pickups.push({ id: st.nextId++, k: "fish", x: e.x, y: e.y, until: st.t + FI.life, born: st.t });
-      const dx = e.x - CX, dy = e.y - CY, dd = Math.hypot(dx, dy) || 1;
-      ev({ t: "death", x: e.x, y: e.y, elite: e.elite, colour: e.colour, size: e.size, how, el, type: e.type, dx: dx / dd, dy: dy / dd });
+      const dx = body ? body.vx : e.x - CX, dy = body ? body.vy : e.y - CY, dd = Math.hypot(dx, dy) || 1;
+      ev({ t: "death", x: e.x, y: e.y, elite: e.elite, colour: e.colour, size: e.size, how, el, type: e.type, dx: dx / dd, dy: dy / dd,
+           body: body ? body.id : 0, chain: e.skChain || 0, heavy: !!heavy, id: e.id });
       if (st.practice) return;                       // learning mode: no XP, gold or level-ups
-      st.xp += e.xp * f.get("xp_gain") * T.xp;
+      if (e.mapElite && st.stop && st.stop.kind === "elite" && --st.elitesLeft <= 0)     // 👑 the last elite: a big chest
+        dropFind({ kind: "chest", big: true, x: clamp(e.x, B.x0 + 40, B.x1 - 40), y: clamp(e.y, B.y0 + 40, B.y1 - 40) });
+      st.xp += e.xp * f.get("xp_gain") * T.xp * (1 + RT.loopReward * (st.loop || 0));
       st.gold += Math.round(e.gold * f.get("gold_gain"));
       while (st.xp >= st.xpNext) {
         st.xp -= st.xpNext; st.level++; st.pending++; st.xpNext = xpNext(st.level);
@@ -386,10 +498,11 @@
           hitEnemy(o, p.damage, p.critC, p.critD, b === "melee_heavy" ? Math.max(p.kb, 20) : p.kb, w.id);
           ev({ t: "stab", x: o.x, y: o.y, w: w.id });
         }
-        if (b === "melee_heavy") query(t.x, t.y, 34, e => { if (e !== t) hitEnemy(e, p.damage * 0.5, 0, 1, p.kb, w.id); });
+        if (b === "melee_heavy") { HO = { x: t.x, y: t.y, r: 34 }; query(t.x, t.y, 34, e => { if (e !== t) hitEnemy(e, p.damage * 0.5, 0, 1, p.kb, w.id); }); HO = null; }
         return true;
       }
       if (b === "paw_bowl") return grabOne(w, p);
+      if (b === "lane_ball") return laneBall(w, p);
       // projectiles
       const n = Math.round(p.count);
       let aims;
@@ -520,7 +633,9 @@
           if (pr.hit.has(e.id)) return;
           pr.hit.add(e.id);
           if (e === pr.target) { e.incoming = Math.max(0, e.incoming - pr.dmg); pr.target = null; }
+          { const sp = Math.hypot(pr.vx, pr.vy) || 1; HOP.x = e.x - pr.vx / sp * 30; HOP.y = e.y - pr.vy / sp * 30; HOP.r = 0; HO = HOP; }
           hitEnemy(e, pr.dmg, pr.critC, pr.critD, pr.kb, pr.w);
+          HO = null;
           if (pr.fx) for (const id of pr.fx) applyStatus(e, id, pr.power, pr.w, pr.chance);
           if (pr.b === "explosive_projectile" || (pr.expl > 0 && rnd() < pr.expl)) {
             explode(pr.x, pr.y, pr.radius, pr.dmg * 0.6, pr.critC, pr.critD, pr.w, pr.fx, pr.power, pr.c);
@@ -574,7 +689,7 @@
     function mixFor(stage) {
       const row = D.mix.find(r => stage >= r.from_stage && (r.to_stage == null || stage <= r.to_stage)) || D.mix[D.mix.length - 1];
       let pool = D.enemies;
-      if (row && row.enemies && !row.enemies.includes("*")) pool = D.enemies.filter(e => row.enemies.includes(e.id));
+      if (row && row.enemies && !row.enemies.includes("*")) pool = D.enemies.filter(e => row.enemies.includes(e.id) || e.sk_new);
       pool = pool.filter(e => (e.min_level || 1) <= Math.max(stage, 1)) || pool;
       return { pool: pool.length ? pool : D.enemies, elite: row ? row.elite_chance || 0 : 0 };
     }
@@ -613,10 +728,11 @@
       if (isElite && D.elites.length) {
         mod = pickOne(D.elites); s.add(mod.effects, "elite"); size = mod.size_scale || 1.35;
       }
-      const hpMul = lerpStage(D.scaling, "hp_mult", st.stage) * T.enemy_hp * Math.pow(st.intensity, DR.hpPow);
-      const dmgMul = lerpStage(D.scaling, "damage_mult", st.stage) * T.enemy_damage;
-      // spawn just outside the visible arena
-      const side = (rnd() * 4) | 0, m = 30;
+      const loopK = st.loop || 0;              // 🗺 each loop of a map: tougher skellies
+      const hpMul = lerpStage(D.scaling, "hp_mult", st.stage) * T.enemy_hp * Math.pow(st.intensity, DR.hpPow) * (1 + RT.loopHp * loopK);
+      const dmgMul = lerpStage(D.scaling, "damage_mult", st.stage) * T.enemy_damage * (1 + RT.loopDmg * loopK);
+      // spawn just outside the arena (56: a whole skellie, so none stands half in view at the edge)
+      const side = (rnd() * 4) | 0, m = 56;
       let x, y;
       if (side === 0) { x = rnd() * W; y = -m; } else if (side === 1) { x = W + m; y = rnd() * H; }
       else if (side === 2) { x = rnd() * W; y = H + m; } else { x = -m; y = rnd() * H; }
@@ -635,9 +751,22 @@
         colour: TYPE_COLOURS[def.id] || ENEMY_COLOURS[role] || 0xe8e2d0, explodes: !!(mod && mod.on_death && mod.on_death.length),
       };
       e.hp = e.max;
+      if (def.behaviour) {                       // 💀 the 12 Skellies
+        e.beh = def.behaviour; e.bd = def;
+        const sz = def.size || 1; if (sz !== 1) { e.size *= sz; e.r = 11 * Math.sqrt(e.size); }
+        if (def.front) e.front = def.front;
+        if (def.reach) e.reachX = def.reach;
+        e.bt = 1 + rnd() * 2;                    // its own timer (lunges, charges)
+      }
+      // ⚡ an element (the route map's stop leans one way: about 1 in 5 carry it)
+      const elWant = st.stop && st.stop.el;
+      if (elWant && !e.boss && rnd() < SKEL.el_share) { e.elem = elWant; e.colour = ELEM_COLOUR[elWant]; }
       st.enemies.push(e);
       return e;
     }
+    const SKEL = { el_share: set("skellies", "element_share", 0.2), stun_cap: set("skellies", "stun_max", 0.6) };
+    const ELEM_COLOUR = { fire: 0xff9a5a, ice: 0x9adcff, storm: 0xc8a0ff, toxic: 0x9aff7a };
+    const ELEM_WEAK = { fire: "ice", ice: "fire", storm: "ice", toxic: "fire" };
 
     // ------------------------------------------------------- mega waves
     function waveFor(round) {
@@ -723,6 +852,8 @@
       } else if (st.enemies.length && st.enemies.length <= Math.max(8, w.total * 0.02)) {
         w.stragT = (w.stragT || 0) + dt;                   // the last few stop hanging back and charge
         if (w.stragT > 5 && !w.rushed) { w.rushed = true; for (const e of st.enemies) { e.ranged = false; e.speed *= 1.6; } ev({ t: "rush" }); }
+        // 30 Nov: one stuck where Flash can't reach would hold the round forever; after 25 s the last ones fall
+        if (w.stragT > 25) for (const e of st.enemies.slice()) if (e.alive && !e.boss) kill(e, "straggler", null, true);
       } else if (!st.enemies.length || (w.ambush && w.spawned >= w.total && st.enemies.length <= 3)) {
         ev({ t: "mega_end", name: r.name, total: w.total, time: w.t, ambush: w.ambush });
         st.wavesCleared++;
@@ -738,7 +869,9 @@
       for (const p of list) {
         if (n++ > 150) break;
         ev({ t: "pop", x: p.x, y: p.y, r: p.r });
+        HO = { x: p.x, y: p.y, r: p.r };
         query(p.x, p.y, p.r, e => { hitEnemy(e, p.dmg, 0, 1, 2, "chain"); });
+        HO = null;
       }
     }
 
@@ -748,8 +881,8 @@
       if (st.mode === "learn") dmg *= LEARN_DMG;          // 1 (normal) unless set
       const f = st.flash, s = f.stats;
       if (rnd() < Math.min(s.get("dodge"), S.dodgeCap)) { ev({ t: "dodge" }); return; }
-      if (rnd() < s.get("ignore_damage_chance")) { ev({ t: "dodge" }); return; }
-      let d = Math.max(S.minDamage, dmg * (1 - s.get("defence")));
+      if (rnd() < (CAP.on ? Math.min(CAP.ignoreMax, s.get("ignore_damage_chance")) : s.get("ignore_damage_chance"))) { ev({ t: "dodge" }); return; }
+      let d = Math.max(S.minDamage, dmg * (1 - soft(s.get("defence"), CAP.defK, CAP.defR)));
       if (st.shield > 0 && st.shieldUntil > st.t) {             // Magic Shield soaks it first
         const soak = Math.min(st.shield, d); st.shield -= soak; d -= soak;
         ev({ t: "shield_hit", left: st.shield });
@@ -810,7 +943,104 @@
       return true;
     }
 
+    // ---- props that stand in the way (the renderer's prop layout sends them: pillars, walls, trees).
+    // Each is an ellipse round the prop's feet; skeletons and Flash are pushed out of it and slide
+    // round it towards Flash.
+    let OBS = [];
+    function pushOut(o, r, dt, sp, tx, ty) {
+      for (const b of OBS) {
+        const ax = b.rx + r, ay = b.ry + r * 0.6, dx = o.x - b.x, dy = o.y - b.y;
+        if (dx > ax || dx < -ax || dy > ay || dy < -ay) continue;
+        const q = (dx / ax) ** 2 + (dy / ay) ** 2;
+        if (q >= 1) continue;
+        const k = 1 / Math.sqrt(q || 1e-4);
+        o.x = b.x + dx * k; o.y = b.y + dy * k;
+        if (sp) {            // slide round it, whichever way is shorter to the target
+          const nx = dx / ax, ny = dy / ay, nl = Math.hypot(nx, ny) || 1;
+          let txn = -ny / nl, tyn = nx / nl;
+          if (txn * (tx - o.x) + tyn * (ty - o.y) < 0) { txn = -txn; tyn = -tyn; }
+          o.x += txn * sp * dt * 0.7; o.y += tyn * sp * dt * 0.7;
+        }
+      }
+    }
+    let DANCE_K = 1.35, LANTERN_K = 0.35;
+    function auras() {
+      // 💃 dancers speed up the skellies round them; 🏮 lanterns make them hit harder
+      for (const e of st.enemies) {
+        if (!e.alive || (e.beh !== "dance" && e.beh !== "lantern")) continue;
+        const dance = e.beh === "dance", r = dance ? e.bd.dance_radius || 130 : e.bd.light_radius || 140;
+        if (dance) DANCE_K = e.bd.dance_speed || 1.35; else LANTERN_K = e.bd.light_damage || 0.35;
+        query(e.x, e.y, r, o => { if (dance) o.danceT = st.t + 0.3; else o.litT = st.t + 0.3; });
+      }
+    }
+    function skellyMove(e, dt) {
+      const b = e.beh, bd = e.bd;
+      e.bt -= dt;
+      if (b === "lunge") {                       // 🦵 Muay Thai: a flying-knee lunge to close the gap
+        if (e.lungeT > 0) { e.lungeT -= dt; return bd.lunge_speed || 4; }
+        if (e.bt <= 0 && Math.hypot(CX - e.x, CY - e.y) < (bd.lunge_range || 150)) { e.bt = bd.lunge_every || 2.6; e.lungeT = 0.3; ev({ t: "sk", k: "lunge", id: e.id, x: e.x, y: e.y }); return bd.lunge_speed || 4; }
+      } else if (b === "charge") {               // 🐃 Buffalo: charges in a straight line, flattening skellies
+        if (e.chargeT > 0) {
+          e.chargeT -= dt;
+          const sp = e.speed * (bd.charge_speed || 5);
+          e.x += e.cvx * sp * dt; e.y += e.cvy * sp * dt;
+          query(e.x, e.y, e.r + 12, o => { if (o === e || o.boss || o.held) return; o.kx += -e.cvy * 260 * (rnd() < 0.5 ? 1 : -1) + e.cvx * 120; o.ky += e.cvx * 260 * (rnd() < 0.5 ? 1 : -1) + e.cvy * 120; if (o.alive && !o.big) hitEnemy(o, o.max * 0.5, 0, 1, 0, "buffalo"); });
+          if (Math.hypot(CX - e.x, CY - e.y) < st.flash.r + e.r) { hurtFlash(e.dmg * 1.5, e); e.chargeT = 0; }
+          return 0;
+        }
+        if (e.bt <= 0) { const dx = CX - e.x, dy = CY - e.y, d = Math.hypot(dx, dy) || 1; if (d < 520) { e.bt = bd.charge_every || 5; e.chargeT = Math.min(1.4, d / (e.speed * (bd.charge_speed || 5)) + 0.25); e.cvx = dx / d; e.cvy = dy / d; ev({ t: "sk", k: "charge", id: e.id, x: e.x, y: e.y, dx: e.cvx, dy: e.cvy }); return 0; } }
+        if (e.bt > (bd.charge_every || 5) - 0.6) return 0.2;            // a snort and a scrape before it goes
+      } else if (b === "ride") {                 // 🛵 Motorbike: zooms in, knocking skellies aside
+        query(e.x, e.y, e.r + 8, o => { if (o === e || o.boss || o.held) return; const dx = o.x - e.x, dy = o.y - e.y, dd = Math.hypot(dx, dy) || 1; o.kx += dx / dd * 220; o.ky += dy / dd * 220; });
+      }
+      return 1;
+    }
+    function stunFlash(t, e) {
+      const f = st.flash; if (st.god || st.t < st.safeUntil) return;
+      if (rnd() < (f.stats.get("stun_resist") || 0)) return;
+      f.stunT = Math.min(SKEL.stun_cap, Math.max(f.stunT || 0, t));
+      ev({ t: "sk", k: "stun", x: f.x, y: f.y, by: e ? e.type : null });
+    }
+    // an elemental skellie's hit on Flash
+    function elemHit(e) {
+      const f = st.flash;
+      if (e.elem === "fire") f.dot = { dps: e.dmg * 0.35, until: st.t + 3, el: "fire" };
+      else if (e.elem === "toxic") f.dot = { dps: e.dmg * 0.25, until: st.t + 5, el: "toxic" };
+      else if (e.elem === "ice") f.slowAtkT = st.t + 1.5;
+      else if (e.elem === "storm") stunFlash(0.15, e);
+    }
+    // 🧨 a firecracker goes off: Flash if he's close, and its neighbours either way
+    function skellyBlast(e) {
+      const bd = e.bd || {}, r = bd.blast_radius || 70;
+      if (Math.hypot(CX - e.x, CY - e.y) < r + st.flash.r * 0.5) hurtFlash(e.dmg * (bd.blast_damage || 3), e);
+      const prev = HO; HO = { x: e.x, y: e.y, r };
+      query(e.x, e.y, r, o => { if (o !== e && o.alive) { hitEnemy(o, o.max * 0.8 * chainNow() + 10, 0, 1, 8, "firecracker"); if (SK.on && o.alive && !o.boss) blastPush(o, e.x, e.y, r, (o.x - e.x) ** 2 + (o.y - e.y) ** 2, 1); } });
+      HO = prev;
+      ev({ t: "explode", x: e.x, y: e.y, r, c: 0xff6a3a, enemy: true });
+      if (e.alive) { e.beh = "spent"; kill(e, "firecracker", "fire", true); }
+    }
+    function skellyDeath(e) {
+      const b = e.beh;
+      if (b === "firecracker") skellyBlast(e);
+      else if (b === "gong") {                    // 🔔 the gong booms: everything round it is knocked flat
+        const r = e.bd.boom_radius || 120, prev = HO; HO = { x: e.x, y: e.y, r };
+        query(e.x, e.y, r, o => { if (o !== e && o.alive) { hitEnemy(o, o.max * 0.4 * chainNow(), 0, 1, 14, "gong"); } });
+        HO = prev; ev({ t: "sk", k: "boom", x: e.x, y: e.y, r });
+      } else if (b === "cart" && rnd() < (e.bd.food_drop || 0.5) && st.finds && st.phase === "fight") {
+        const r = rngFor("vendor" + e.id), f = pickFood(r);       // 🍢 the vendor drops a dish
+        dropFind({ kind: "food", food: f.id, x: clamp(e.x, B.x0 + 30, B.x1 - 30), y: clamp(e.y, B.y0 + 30, B.y1 - 30) });
+      }
+      if (e.elem) {                                // elemental deaths help you
+        const el = e.elem;
+        if (el === "fire") query(e.x, e.y, 60, o => { if (o !== e && o.alive) applyStatus(o, "burn", 1, "embers"); });
+        else if (el === "ice") st.zones.push({ k: "slow", x: e.x, y: e.y, r: 60, mul: 0.5, until: st.t + 3, src: "frost", c: 0x9adcff });
+        else if (el === "storm") { const pts = [{ x: e.x, y: e.y }]; query(e.x, e.y, 120, o => { if (o !== e && o.alive && pts.length < 4) { pts.push({ x: o.x, y: o.y }); hitEnemy(o, o.max * 0.5 * chainNow(), 0, 1, 0, "storm_arc", "lightning"); } }); if (pts.length > 1) ev({ t: "arc", pts }); }
+        else if (el === "toxic") st.zones.push({ k: "rad", x: e.x, y: e.y, r: 55, dps: e.max * 0.3 * chainNow(), until: st.t + 3, src: "toxic_cloud", c: 0x9aff7a, tick: 0 });
+        ev({ t: "sk", k: "elem_death", el, x: e.x, y: e.y });
+      }
+    }
     function updateEnemies(dt) {
+      auras();
       const es = st.enemies;
       for (let i = 0; i < es.length; i++) {
         const e = es[i];
@@ -821,11 +1051,17 @@
         let move = 1;
         if (e.fx) { move = statusTick(e, dt); if (!e.alive) continue; }
         if (e.slowMul != null) { move *= e.slowMul; e.slowMul = null; }
+        if (st.enemySlow < 1 && !e.boss) move *= st.enemySlow;           // 💦 Songkran
         // knockback velocity
         e.x += e.kx * dt; e.y += e.ky * dt; e.kx *= 0.86; e.ky *= 0.86;
+        if (e.danceT > st.t) move *= DANCE_K;                          // 💃 a dancer nearby
+        if (e.beh) { move *= skellyMove(e, dt); if (!e.alive) continue; }
         const dx = CX - e.x, dy = CY - e.y, d = Math.hypot(dx, dy) || 1;
-        const reach = e.ranged ? e.range : st.flash.r + e.r + Math.min(e.range, 40) * 0.5;
-        if (d > reach) {
+        const reach = (e.ranged ? e.range : st.flash.r + e.r + Math.min(e.range, 40) * 0.5) + (e.reachX || 0);
+        if (st.fleeUntil > st.t && d < st.fleeR && !e.boss) {        // 🟢 durian: they can't stand the smell
+          e.attacking = false;
+          e.x -= dx / d * e.speed * 1.2 * dt * move; e.y -= dy / d * e.speed * 1.2 * dt * move;
+        } else if (d > reach) {
           e.attacking = false;
           e.x += dx / d * e.speed * dt * move; e.y += dy / d * e.speed * dt * move;
         } else {
@@ -833,8 +1069,10 @@
           e.atkT -= dt * (move > 0 ? Math.max(0.4, move) : 0);
           if (e.atkT <= 0) {
             e.atkT = 1 / e.atkSpd;
-            if (e.ranged) st.eproj.push({ x: e.x, y: e.y, vx: dx / d * RG.arrow, vy: dy / d * RG.arrow, dmg: e.dmg, alive: true, life: 4 * 240 / RG.arrow, src: e, colour: e.colour });
-            else hurtFlash(e.dmg, e);
+            const lit = e.litT > st.t ? 1 + LANTERN_K : 1;                // 🏮 a lantern's light: they hit harder
+            if (e.ranged) st.eproj.push({ x: e.x, y: e.y, vx: dx / d * RG.arrow, vy: dy / d * RG.arrow, dmg: e.dmg * lit, alive: true, life: 4 * 240 / RG.arrow, src: e, colour: e.colour });
+            else if (e.beh === "firecracker") { skellyBlast(e); continue; }
+            else { hurtFlash(e.dmg * lit, e); if (e.beh === "gong") stunFlash(e.bd.stun || 0.5, e); if (e.elem) elemHit(e); }
           }
         }
       }
@@ -853,6 +1091,7 @@
           if (ov > 0) { const k = ov * (big ? 0.5 : 0.35) / d; e.x += dx * k; e.y += dy * k; o.x -= dx * k; o.y -= dy * k; if (++n >= cap) return false; }
         });
       }
+      if (OBS.length) for (let i = 0; i < es.length; i++) { const e = es[i]; if (e.alive && !e.held && !e.boss) pushOut(e, e.r, dt, e.speed, CX, CY); }
       // enemy projectiles
       for (const p of st.eproj) {
         if (!p.alive) continue;
@@ -862,6 +1101,164 @@
         if (dx * dx + dy * dy < (st.flash.r + 5) ** 2) { p.alive = false; hurtFlash(p.dmg, p.src); }
       }
       st.eproj = st.eproj.filter(p => p.alive);
+    }
+
+
+    // ------------------------------------------------------------ 🎳 the Strike Ball
+    // A huge ball rolls from Flash down a thin lane, the whole way across the arena. It's far
+    // too heavy to slow down: everything in its lane is hit hard and thrown forward and to the
+    // side as a flying body (so the skittles carry the strike into the crowd beside the lane).
+    // It aims down the line with the most skellies in it. Bosses only take the damage.
+    function laneAim(len, width) {
+      let best = null, bn = -1;
+      for (let k = 0; k < 24; k++) {
+        const a = k / 24 * 6.2832 + rnd() * 0.05, ux = Math.cos(a), uy = Math.sin(a);
+        let n = 0;
+        for (let d = 40; d < len; d += 50) query(CX + ux * d, CY + uy * d, width, () => { n++; });
+        if (n > bn) { bn = n; best = [ux, uy]; }
+      }
+      return bn > 0 ? best : null;
+    }
+    function laneBall(w, p) {
+      const def = w.def, len = Math.hypot(W, H), count = Math.max(1, Math.round(p.count));
+      const width = (def.lane_width || 30) * Math.sqrt(p.area || 1);
+      const aim = laneAim(len, width); if (!aim) return false;
+      for (let i = 0; i < count; i++) {
+        // a second ball goes down the next best lane: a little turned from the first
+        const a = Math.atan2(aim[1], aim[0]) + (i ? (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.35 : 0);
+        const L = { id: st.nextId++, x: CX, y: CY, ux: Math.cos(a), uy: Math.sin(a), t: -(def.windup || 0.35) - i * 0.12, sp: p.speed,
+                    r: (def.ball_radius || 13) * Math.sqrt(p.area || 1), dmg: p.damage, critC: p.critC, critD: p.critD, kb: Math.max(40, p.kb),
+                    side: def.side_kick || 0.75, w: w.id, seen: new Set(), n: 0, gone: 0, len: len + 60, el: EL[w.id] || ELX[w.id] || null };
+        st.lanes.push(L);
+        ev({ t: "lane", k: "aim", id: L.id, x: L.x, y: L.y, ux: L.ux, uy: L.uy, len: L.len, r: L.r, wait: -L.t });
+      }
+      return true;
+    }
+    function updateLanes(dt) {
+      if (!st.lanes || !st.lanes.length) return;
+      for (const L of st.lanes) {
+        L.t += dt;
+        if (L.t < 0) { L.x = CX; L.y = CY; continue; }           // wind-up: it leaves from where Flash is
+        if (!L.rolling) { L.rolling = true; ev({ t: "lane", k: "go", id: L.id, x: L.x, y: L.y, ux: L.ux, uy: L.uy }); }
+        let move = L.sp * dt;
+        while (move > 0 && L.gone < L.len) {
+          const d = Math.min(12, move); move -= d; L.gone += d;
+          L.x += L.ux * d; L.y += L.uy * d;
+          query(L.x, L.y, L.r + 10, o => {
+            if (L.seen.has(o.id) || o.held) return;
+            L.seen.add(o.id);
+            if (o.boss) { hitEnemy(o, L.dmg, L.critC, L.critD, 0, L.w, L.el); return; }
+            L.n++;
+            const side = ((o.x - L.x) * -L.uy + (o.y - L.y) * L.ux) >= 0 ? 1 : -1, big = 1 / Math.max(0.6, o.size) * (o.elite ? 0.5 : 1);
+            o.kx += (L.ux * 0.75 - L.uy * side * L.side) * L.sp * 0.55 * big;
+            o.ky += (L.uy * 0.75 + L.ux * side * L.side) * L.sp * 0.55 * big;
+            o.pinned = st.t + 0.6;                               // a kill now is a pin flying
+            hitEnemy(o, L.dmg, L.critC, L.critD, 0, L.w, L.el);
+            if (o.alive) tumble(o);
+          });
+        }
+        if (L.gone >= L.len || L.x < -80 || L.x > W + 80 || L.y < -80 || L.y > H + 80) {
+          L.done = true;
+          ev({ t: "lane", k: "end", id: L.id, n: L.n, x: L.x, y: L.y });
+          if (tel) add(tel.kills_by, "strike_pins", L.n);
+        }
+      }
+      st.lanes = st.lanes.filter(L => !L.done);
+    }
+    // ------------------------------------------------------------ 🎳 skittles
+    function blastPush(e, x, y, r, d2, k) {
+      const d = Math.sqrt(d2) || 1, f = 1 - 0.6 * Math.min(1, d / (r + e.r));
+      const push = SK.blast_push * f * k / Math.max(0.6, e.size) * (e.elite ? 0.4 : 1);
+      const [ux, uy] = awayFromFlash(e, (e.x - x) / d, (e.y - y) / d);
+      e.kx += ux * push; e.ky += uy * push;
+      tumble(e);
+    }
+    // a blast throws things out of its middle, but mostly on into the crowd (away from Flash), not back at him
+    function awayFromFlash(e, ux, uy) {
+      const fx = e.x - CX, fy = e.y - CY, fd = Math.hypot(fx, fy) || 1, b = SK.into_crowd;
+      const x = ux + fx / fd * b, y = uy + fy / fd * b, l = Math.hypot(x, y) || 1;
+      return [x / l, y / l];
+    }
+    function tumble(e) {
+      if (e.tum || e.boss || e.held || !e.alive) return;
+      if (e.kx * e.kx + e.ky * e.ky < SK.tumble * SK.tumble || st.tumbling.length >= SK.tumbling_max) return;
+      e.tum = true; e.bh = new Set([e.id]); st.tumbling.push(e);
+    }
+    function flingBody(e, src, how, heavy) {
+      if (e.boss || st.bodies.length >= SK.bodies_max) return null;
+      if (!(how === "pop" || how === "pins" || (how === "launch" && rnd() < SK.launch_body))) return null;
+      const ks = Math.hypot(e.kx, e.ky);
+      let ux, uy, sp;
+      if (src === "skittles") {                       // bowled over: it carries on with what it was given
+        if (ks < 1) return null;
+        ux = e.kx / ks; uy = e.ky / ks; sp = ks * 0.9;
+      } else {
+        if (HO) {
+          const dx = e.x - HO.x, dy = e.y - HO.y, d = Math.hypot(dx, dy) || 1;
+          [ux, uy] = awayFromFlash(e, dx / d, dy / d);
+          sp = SK.fling * (HO.r ? 1 - 0.55 * Math.min(1, d / HO.r) : 0.75);
+        } else if (ks > 30) { ux = e.kx / ks; uy = e.ky / ks; sp = SK.fling * 0.6; }
+        else { const dx = e.x - CX, dy = e.y - CY, d = Math.hypot(dx, dy) || 1; ux = dx / d; uy = dy / d; sp = SK.fling * 0.5; }
+        if (heavy) sp *= 1.3;
+        sp = sp * (0.8 + rnd() * 0.4) / Math.sqrt(Math.max(0.6, e.size)) + ks * 0.4;
+        const j = (rnd() - 0.5) * 0.6, c = Math.cos(j), s = Math.sin(j), nx = ux * c - uy * s; uy = ux * s + uy * c; ux = nx;
+      }
+      if (sp < SK.stop * 1.5) return null;
+      const b = { id: st.nextId++, x: e.x, y: e.y, vx: ux * sp, vy: uy * sp, v0: sp, t: 0, dist: 0, size: e.size, r: e.r, colour: e.colour,
+                  type: e.type, elite: e.elite, hp: e.max, chain: e.skChain || 0, hit: e.bh || new Set(), spin: rnd() * 6.283 };
+      b.hit.add(e.id);
+      st.bodies.push(b);
+      return b;
+    }
+    // something moving fast runs into the crowd: each one it touches is knocked along and to the side
+    // (like a pin), may be hurt, may start tumbling itself; the bowler loses speed for each
+    function bowl(x, y, r, vx, vy, seen, dmg, chain, by) {
+      const sp = Math.hypot(vx, vy); if (sp < 1) return 0;
+      const ux = vx / sp, uy = vy / sp; let n = 0;
+      query(x, y, r, o => {
+        if (o.held || o.boss || seen.has(o.id)) return;
+        const rx = o.x - x, ry = o.y - y;
+        if (rx * ux + ry * uy < -2) return;                 // only the ones in front of it
+        seen.add(o.id); n++;
+        const side = (rx * -uy + ry * ux) >= 0 ? 1 : -1;
+        const push = sp * SK.transfer / Math.max(0.6, o.size) * (o.elite ? 0.45 : 1);
+        let kx = o.kx + (ux * 0.8 - uy * side * 0.6) * push, ky = o.ky + (uy * 0.8 + ux * side * 0.6) * push;
+        const ks = Math.hypot(kx, ky), cap = sp * 0.85;     // a bump never sends it faster than the bowler
+        if (ks > cap) { kx *= cap / ks; ky *= cap / ks; }
+        o.kx = kx; o.ky = ky;
+        o.pinned = st.t + 0.6; o.skChain = chain + 1;
+        if (dmg > 0) hitEnemy(o, dmg, 0, 1, 0, "skittles");
+        if (o.alive) { tumble(o); if (o.bh && by) o.bh.add(by); }   // and it won't bowl back the one that hit it
+        if (n >= 6) return false;
+      });
+      st.skBumps += n;
+      return n;
+    }
+    function updateSkittles(dt) {
+      if (!SK.on) return;
+      const tl = st.tumbling; st.tumbling = [];
+      for (const e of tl) {
+        if (!e.alive || e.held) { e.tum = false; e.bh = null; continue; }
+        if (e.kx * e.kx + e.ky * e.ky < SK.tumble * SK.tumble * 0.4) { e.tum = false; e.bh = null; continue; }
+        st.tumbling.push(e);
+        const n = bowl(e.x, e.y, e.r * 1.6, e.kx, e.ky, e.bh, 0, e.skChain || 0, e.id);
+        if (n) { const k = Math.pow(SK.keep, n); e.kx *= k; e.ky *= k; }
+      }
+      const bs = st.bodies, fr = Math.exp(-SK.friction * dt);
+      let j = 0;
+      for (let i = 0; i < bs.length; i++) {          // bodies made by bumps this step join the end and move too
+        const b = bs[i];
+        b.t += dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= fr; b.vy *= fr;
+        const sp = Math.hypot(b.vx, b.vy); b.dist += sp * dt;
+        if (sp > SK.bowl_min && b.t > dt * 1.5) {          // a new body first gets clear of where it died: the chain ripples out frame by frame
+          const n = bowl(b.x, b.y, b.r * 1.7, b.vx, b.vy, b.hit, b.hp * SK.bump * Math.pow(SK.decay, b.chain), b.chain, 0);
+          if (n) { const k = Math.pow(SK.keep, n); b.vx *= k; b.vy *= k; }
+        }
+        const out = b.x < -80 || b.x > W + 80 || b.y < -80 || b.y > H + 80;
+        if (b.t >= SK.life || sp < SK.stop || out) { if (!out) ev({ t: "body_end", id: b.id, x: b.x, y: b.y, size: b.size, colour: b.colour, type: b.type, elite: b.elite }); continue; }
+        bs[j++] = b;
+      }
+      bs.length = j;
     }
 
     function compact() {
@@ -902,7 +1299,13 @@
     const scaleFx = (fx, k) => k === 1 ? fx : (fx || []).map(e => (e.op === "add" || e.op === "add_pct") && typeof e.value === "number"
       ? Object.assign({}, e, { value: Math.round(e.value * k * 1000) / 1000 }) : e);
     const BS = { first: set("boss", "first_stage", 10), every: set("boss", "every_stages", 10), hp: set("boss", "hp_mult", 1),
-                 damage: set("boss", "damage_mult", 1), picks: set("boss", "bonus_picks", 2) };
+                 damage: set("boss", "damage_mult", 1), picks: set("boss", "bonus_picks", 2),
+                 // 15 Nov balance pass: x on ordinary spawning while a boss is alive (1 = as before). The boss comes in the
+                 // last seconds of a round, on top of the final surge, and the round then lasts as long as the boss does
+                 calm: set("boss", "spawn_while_alive", 1),
+                 // 30 Nov: no endless boss fights. After enrage_after seconds the boss hits enrage_rate harder every
+                 // 10 s (and moves faster), so a build that can't finish it loses instead of the round never ending
+                 enrageAfter: set("boss", "enrage_after", 120), enrageRate: set("boss", "enrage_rate", 0.5) };
     const FAVOUR = set("choices", "favour_current_build", 0.5);
 
     // ---- elements (Round 3 step 3, seed v21: Game settings → elements)
@@ -941,6 +1344,26 @@
     const fe_ = (k, d) => set("feel", k, d);
     const FEEL = { revive_hp: fe_("revive_hp", 0.5), revive_safe: fe_("revive_invulnerable", 2.5), revive_radius: fe_("revive_radius", 280),
                    revive_damage: fe_("revive_damage", 60), strike: fe_("strike_pins", 5) };
+    // 🎳 skittles (Dan, 28 Nov: "knock back large groups like skittles... it needs to be satisfying").
+    // Game settings → skittles. A dead skellie doesn't vanish: its body flies off away from the hit
+    // (out of a blast's middle, along an arrow's path, away from Flash's sword) and bowls over the ones
+    // it runs into. Ones knocked hard enough tumble too and bowl the next ones. Each bump costs speed,
+    // so a dense crowd soaks it up; bodies that die from a bump carry on with what speed is left.
+    const sk_ = (k, d) => set("skittles", k, d);
+    const SK = { on: sk_("on", 1),
+                 fling: sk_("death_fling", 480),          // how fast a body flies off (units/s, before size)
+                 blast_push: sk_("blast_push", 520),      // how hard a blast shoves the ones it doesn't kill
+                 tumble: sk_("tumble_speed", 230),        // knocked faster than this: it tumbles and bowls others
+                 transfer: sk_("transfer", 0.55),         // share of the speed a bump passes on
+                 keep: sk_("keep", 0.72),                 // speed kept after each bump
+                 bump: sk_("bump_damage", 0.2),           // a body's bump hurts for this share of its own max HP
+                 decay: sk_("chain_decay", 0.6),          // ... less each generation of the chain
+                 friction: sk_("friction", 2.2),          // bodies slow by this (per second, exponential)
+                 life: sk_("body_seconds", 0.9), stop: 60, bowl_min: 90,
+                 bodies_max: sk_("bodies_max", 300), tumbling_max: sk_("tumbling_max", 500), launch_body: 0.65,
+                 into_crowd: sk_("into_crowd", 0.9) };          // how much a blast's bodies lean away from Flash (0 = straight out of the blast)
+    let HO = null;                                        // where the hit being dealt came from (a blast's middle, an arrow's tail)
+    const HOP = { x: 0, y: 0, r: 0 };                     // reused for arrows and swings
 
     // ---- the build (Round 3 step 4, seed v22: data types tags, kits, evolutions)
     // "Choices that mean something": every weapon, spell and item carries a
@@ -1080,7 +1503,7 @@
         x.frozen = 0; x.burn = null; x.chill = 0;
         query(e.x, e.y, ELS.steam_radius, o => { n++; chill(o, 0); hitEnemy(o, ELS.steam_damage * pw, 0, 1, 3, "steam", "steam"); });
       } else if (k === "superconduct") {   // a frozen skeleton conducts: the bolt hits it far harder and it shatters
-        n = 1; hitEnemy(e, base * ELS.super_mult + e.max * 0.15, 0, 1, 6, src, "superconduct");
+        n = 1; hitEnemy(e, base * ELS.super_mult + e.max * 0.15 * chainNow(), 0, 1, 6, src, "superconduct");
         if (e.alive) x.frozen = 0;
       } else {                          // fire and lightning: it overloads and goes off
         query(e.x, e.y, ELS.overload_radius, o => { n++; hitEnemy(o, ELS.overload_damage * pw, 0, 1, 8, "overload", "overload");
@@ -1133,11 +1556,11 @@
     }
     function spp(s) {       // a spell's effective numbers right now
       const f = st.flash.stats, d = s.def, m = k => modSum(s.mods, k);
-      const lv = 1 + 0.15 * (s.level - 1), pw = m("damage").mul * lv * f.get("damage") * f.get("spell_damage");
+      const lv = 1 + 0.15 * (s.level - 1), pw = soft(m("damage").mul * f.get("damage") * f.get("spell_damage"), CAP.dmgK, CAP.dmgR) * lv;
       return {
         damage: (d.damage || 0) * pw, dps: (d.damage_per_second || 0) * pw, power: pw,
         cooldown: (d.cooldown || 5) * Math.max(0.35, 1 - m("cooldown_reduction").A - f.get("cooldown_reduction") - 0.04 * (s.level - 1)),
-        radius: (d.radius || 0) * m("area").mul * f.get("area"), range: d.range || 400,
+        radius: (d.radius || 0) * soft(m("area").mul * f.get("area"), CAP.areaK, CAP.areaR), range: d.range || 400,
         duration: (d.duration || 3) * m("duration").mul * f.get("duration"),
         count: Math.max(1, Math.round((d.projectile_count || 1) + m("projectile_count").A)),
         targets: Math.max(1, (d.targets || 1) + m("targets").A + Math.floor((s.level - 1) / 2)),
@@ -1145,14 +1568,16 @@
         summonDur: (d.summon_duration || 8) * m("summon_duration").mul * f.get("duration"),
         heal: ((d.heal || 0) + (d.heal_per_second || 0)) * m("healing_power").mul * f.get("healing_power"),
         shield: (d.shield || 0) * lv, chance: m("effect_chance").A,
-        critC: f.get("crit_chance"), critD: f.get("crit_damage"),
+        critC: capCrit(f.get("crit_chance")), critD: soft(f.get("crit_damage"), CAP.cdK, CAP.cdR),
       };
     }
     function countNear(x, y, r) { let n = 0; query(x, y, r, () => { n++; }); return n; }
     function castSpell(s) {
       const d = s.def, p = spp(s), b = d.behaviour, c = spellColour(d), src = s.id, f = st.flash;
       const fxs = d.applies_effects || [], hpFrac = f.hp / f.maxHp();
-      const hitAll = (x, y, r, dmg, kb) => query(x, y, r, e => { hitEnemy(e, dmg, p.critC, p.critD, kb || 0, src); for (const id of fxs) applyStatus(e, id, p.power, src, p.chance); });
+      const hitAll = (x, y, r, dmg, kb) => { const prev = HO; HO = { x, y, r };
+        query(x, y, r, e => { hitEnemy(e, dmg, p.critC, p.critD, kb || 0, src); for (const id of fxs) applyStatus(e, id, p.power, src, p.chance); });
+        HO = prev; };
       if (b === "projectile") {
         const ts = targets(d.targeting === "spread" ? "spread" : "smart", p.range, p.count);
         if (!ts.length) return false;
@@ -1361,6 +1786,7 @@
       for (const d of st.delayed) {
         if (st.t < d.at) { keep.push(d); continue; }
         if (d.nuke) { nukeGoesOff(d); continue; }
+        if (d.f) { d.f(); continue; }                     // a scheduled action (the route's elites)
         explode(d.x, d.y, d.r, d.dmg, 0, 1, d.src, d.fx, d.power, d.c);
       }
       st.delayed = keep;
@@ -1498,6 +1924,15 @@
     function updateBoss(dt) {
       const e = st.boss;
       if (!e || !e.alive) { st.boss = null; return; }
+      // 😡 enrage (30 Nov): a boss still standing after enrage_after seconds gets steadily deadlier
+      e.age = (e.age || 0) + dt;
+      if (BS.enrageAfter > 0 && e.age > BS.enrageAfter) {
+        const k = Math.floor((e.age - BS.enrageAfter) / 10) + 1;
+        if (k > (e.rage || 0)) {
+          if (!e.rage) { e.baseDmg = e.dmg; ev({ t: "boss_phase", phase: "😡 enraged", name: e.boss.name }); }
+          e.rage = k; e.dmg = e.baseDmg * Math.pow(1 + BS.enrageRate, k); e.speed *= 1.03;
+        }
+      }
       // phases: at each threshold the boss gets angrier
       const want = Math.min(e.phases, 1 + Math.floor((1 - e.hp / e.max) * e.phases));
       if (want > e.phase) { e.phase = want; e.speed *= 1.2; e.atkSpd *= 1.25; ev({ t: "boss_phase", phase: e.phase, name: e.boss.name }); }
@@ -1543,6 +1978,25 @@
       st.pending += BS.picks;
       if (tel) { const b = tel.bosses.filter(x => x.id === e.type && x.down == null).pop(); if (b) b.down = Math.round(st.fightT); }
       ev({ t: "boss_down", id: e.type, name: e.boss.name, x: e.x, y: e.y, picks: BS.picks });
+      if (st.stop && st.stop.kind === "boss") {
+        dropFind({ kind: "chest", big: true, x: clamp(e.x, B.x0 + 40, B.x1 - 40), y: clamp(e.y, B.y0 + 40, B.y1 - 40) });
+        placeBeaten();
+      }
+    }
+    // 🏆 a place's boss is down: that place is beaten. Every place beaten = the game is won (then loops go on, endless)
+    function placeBeaten() {
+      if (!st.map || st.map.beat) return; st.map.beat = true;      // once a map (a boss with a second phase is still one boss)
+      const id = st.loc || "_"; st.beaten = st.beaten || [];
+      const first = !st.beaten.includes(id); if (first) st.beaten.push(id);
+      const total = Math.max(1, LC.on ? LOCS.length : 1), n = st.beaten.filter(x => x === "_" || LOCBY[x]).length;
+      ev({ t: "place", k: "beaten", loc: st.loc, first, n, total, loop: st.map ? st.map.loop || 0 : 0 });
+      if (!st.won && n >= total) { st.won = true; ev({ t: "place", k: "won", n, total, round: st.round, kills: st.kills }); }
+    }
+    // the place after this one (by order), wrapping round to the first
+    function nextPlace() {
+      if (!LC.on || LOCS.length < 2) return null;
+      const i = LOCS.findIndex(l => l.id === st.loc);
+      return LOCS[(i + 1) % LOCS.length].id;
     }
 
     // ---- the shop, in the break between rounds
@@ -1811,7 +2265,9 @@
     }
 
     // -------------------------------------------------------------- flow
-    function startRun(weaponId, kitId) {
+    function startRun(weaponId, kitId, seed) {
+      st.seed = (seed >>> 0) || newSeed();
+      if (!opts.random) RNG = mulberry32(hashSeed(st.seed, "fight"));
       Object.assign(st, { phase: "fight", paused: false, t: 0, fightT: 0, roundT: 0, round: 1, stage: 1, level: 1,
         xp: 0, xpNext: xpNext(1), gold: 0, kills: 0, pending: 0, offer: null, weapons: [], owned: {}, tail: false,
         buffs: [], enemies: [], proj: [], eproj: [], spawnAcc: 0, warning: null, streak: 0, runStats: null,
@@ -1820,7 +2276,7 @@
         stressUsed: !!st.god, megaUsed: false,
         spells: [], spellOwned: {}, zones: [], allies: [], delayed: [], tele: [], boss: null, bossDone: {}, bossesKilled: 0,
         bossQueue: null, shop: null, shield: 0, shieldMax: 0, shieldUntil: 0, practice: false, log: [], startWeapon: weaponId || null,
-        paws: [], pickups: [], fish: 0, eatAt: 0, livesUsed: 0, safeUntil: 0,
+        paws: [], pickups: [], bodies: [], tumbling: [], lanes: [], skBumps: 0, fish: 0, eatAt: 0, livesUsed: 0, safeUntil: 0,
         items: {}, taken: {}, kit: null, build: { counts: {}, tiers: {} } });
       enterLocation(locWant, true);
       for (const k in ELX) delete ELX[k];
@@ -1840,25 +2296,32 @@
       } else addWeapon(weaponId || Object.values(D.weapons).find(w => w.starting).id);
       recalcBuild(true);
       telStart(st.weapons[0].id);
-      if (tel) { tel.kit = st.kit; tel.location = st.loc; }
-      for (let i = 0; i < S.initial; i++) spawnEnemy();
+      if (tel) { tel.kit = st.kit; tel.location = st.loc; tel.seed = st.seed; }
+      st.loop = 0; st.mapsDone = 0; st.stopId = null; st.nextStop = null; st.skipCol = false; st.visited = []; st.dogRounds = 0; st.gamble = null;
+      st.beaten = []; st.won = false;            // 🏆 places whose boss Flash beat this run; all of them = the game is won
+      st.map = RT.on ? genMap(st.seed, st.loc, 1, 0) : null;
+      if (st.map) st.nextStop = autoPickStart();
+      enterStop();
+      if (!st.stop || st.stop.kind !== "horde") for (let i = 0; i < S.initial; i++) spawnEnemy();
+      st.fleeUntil = 0; planFinds(); stopRound();
       ev({ t: "start" });
     }
     // ---- saving a run: only between rounds, when the arena is empty. What is
     // kept is the run's recipe (the starting weapon and every pick, upgrade
     // and purchase, in order) and its numbers; restoring replays the recipe.
     const RUN_KEEP = ["round", "stage", "level", "xp", "xpNext", "gold", "kills", "pending", "damageDone", "dmgBy", "comboMax",
-                      "wavesCleared", "fightT", "t", "bossesKilled", "mode", "fish", "livesUsed"];
+                      "wavesCleared", "fightT", "t", "bossesKilled", "mode", "fish", "livesUsed", "beaten", "won", "loop"];
     function exportRun() {
       if (st.phase !== "break" || st.practice || !st.flash || !st.log) return null;
       const n = {}; for (const k of RUN_KEEP) n[k] = st[k];
       n.bossDone = Object.assign({}, st.bossDone); n.hp = st.flash.hp / st.flash.maxHp(); n.picked = (st.picked || []).slice(-60);
-      return { v: 1, start: st.startWeapon || (st.weapons[0] && st.weapons[0].id), kit: st.kit || null, loc: st.loc || null, log: st.log.slice(), n, data: DATA_HASH, at: Date.now() };
+      if (st.map) n.route = { n: st.map.n, loop: st.map.loop || 0, stop: st.stopId, visited: (st.visited || []).slice(), next: st.nextStop || null };
+      return { v: 1, start: st.startWeapon || (st.weapons[0] && st.weapons[0].id), kit: st.kit || null, loc: st.loc || null, seed: st.seed, log: st.log.slice(), n, data: DATA_HASH, at: Date.now() };
     }
     function restoreRun(s) {
       if (!s || !s.start || !D.weapons[s.start] || !Array.isArray(s.log) || !s.n) return false;
       if (s.loc !== undefined) locWant = s.loc && LOCBY[s.loc] ? s.loc : null;      // a saved run comes back where it was
-      startRun(s.start, s.kit);
+      startRun(s.start, s.kit, s.seed);
       st.enemies = []; st.events = [];
       const log = st.log = [];
       const eff = (list, id) => { const x = (list || []).find(r => r.id === id); return x && x.effects && x.effects.length ? x.effects : null; };
@@ -1882,6 +2345,11 @@
       recalcBuild(true);
       for (const k of RUN_KEEP) if (s.n[k] !== undefined) st[k] = s.n[k];
       st.bossDone = Object.assign({}, s.n.bossDone || {}); st.picked = (s.n.picked || []).slice();
+      st.beaten = (s.n.beaten || []).slice(); st.won = !!s.n.won;
+      if (RT.on && s.n.route) {                  // back on the same map, at the same stop
+        const r = s.n.route; st.map = genMap(st.seed, st.loc, r.n || 1, r.loop || 0); st.loop = r.loop || 0;
+        st.stopId = r.stop; st.stop = stopOf(r.stop); st.visited = (r.visited || []).slice(); st.nextStop = r.next || null;
+      }
       st.flash.hp = st.flash.maxHp() * Math.max(0.05, Math.min(1, +s.n.hp || 1));
       st.phase = "break"; st.roundT = 0;
       st.offer = st.pending > 0 ? makeOffer() : null;
@@ -1898,6 +2366,15 @@
       st.enemies = []; st.proj = []; st.eproj = [];
       st.zones = []; st.allies = []; st.delayed = []; st.tele = []; st.boss = null; st.paws = [];
       if (st.haz) st.haz.list = [];
+      if (st.findOpen) claimFind("miss");                 // the round ended with a question up
+      if (st.stop && st.stop.kind === "food" && !st.practice) {     // 🍜 the food stall: pick 1 of 3 dishes
+        const r = rngFor("stall:" + st.round + ":" + (st.loop || 0)), ds = [];
+        for (let k = 0; k < 20 && ds.length < 3; k++) { const f = pickFood(r, true); if (!ds.includes(f.id)) ds.push(f.id); }
+        st.stall = { dishes: ds, done: false };
+        if (opts.autoFinds) stallPick(0, typeof opts.autoFinds === "function" ? opts.autoFinds({ kind: "food" }) : "silver");
+      }
+      if (st.gamble && st.gamble.open) settleGamble("miss");
+      st.finds = []; st.findPlan = [];
       // fish left on the floor are scooped up at the end of a round (if there's room)
       let scooped = 0;
       for (const p of st.pickups) if (st.fish < FI.carry) { st.fish++; scooped++; }
@@ -1912,15 +2389,21 @@
       st.round++; st.roundT = 0; st.phase = "fight"; st.spawnAcc = 0; st.minHpRound = 1; st.shop = null; st.rDmgBy = {};
       st.intensity = 1 + (st.intensity - 1) * 0.5;          // a breather at the start of each round
       // the lesson moved on to another location while this run was going: the new round is there
-      if (locWant !== (st.loc || null)) enterLocation(locWant);
+      // (with the route map on, the route decides: a run moves on to the next place by beating a boss)
+      if (!(RT.on && st.map) && locWant !== (st.loc || null)) enterLocation(locWant);
       if (st.haz) { st.haz.next = 0; st.haz.list = []; }
+      enterStop();
+      if (st.dogRounds > 0) st.dogRounds--;
       ev({ t: "round_start", round: st.round });
-      const mw = waveFor(st.round);
+      st.fleeUntil = 0; planFinds();
+      const routed = !!st.stop;
+      const mw = routed ? null : waveFor(st.round);
+      if (routed && stopRound()) { telRoundStart(); return; }
       if (mw) startWave(mw);
       else for (let i = 0; i < S.initial + st.round; i++) spawnEnemy();
       // an ambush, some time in this round (rows with ambush: true and a chance)
       st.ambushAt = 0; st.ambushRow = null;
-      if (!mw) {
+      if (!mw && (!routed || st.stop.kind === "fight")) {
         const am = D.waves.filter(w => w.ambush && st.round >= (w.from_round || 1) && rnd() < (w.chance || 0));
         if (am.length) { st.ambushRow = am.sort((a, b) => (b.total || 0) - (a.total || 0))[0]; st.ambushAt = S.roundLen * (0.25 + rnd() * 0.45); }
       }
@@ -1944,7 +2427,7 @@
     function startPractice() {
       if (st.phase !== "over" || !st.flash) return false;
       practiceTel = tel; tel = null; accR = null;
-      Object.assign(st, { phase: "fight", paused: false, practice: true, enemies: [], proj: [], eproj: [], zones: [], allies: [], paws: [], pickups: [],
+      Object.assign(st, { phase: "fight", paused: false, practice: true, enemies: [], proj: [], eproj: [], zones: [], allies: [], paws: [], pickups: [], bodies: [], tumbling: [],
         delayed: [], tele: [], pops: [], boss: null, bossQueue: null, wave: null, offer: null, shop: null, pending: 0, buffs: [],
         danger: false, intensity: 1, spawnAcc: PR.every - 1, warning: null, surge: false, combo: 0 });
       const f = st.flash; f.hp = f.maxHp(); f.hurtT = 0;
@@ -1956,7 +2439,7 @@
       st.practice = false; tel = practiceTel; practiceTel = null;
       if (tel && result) (tel.learn = tel.learn || []).push(result);
       for (const e of st.enemies) if (e.alive) ev({ t: "death", x: e.x, y: e.y, colour: e.colour, size: e.size, quiet: true });
-      Object.assign(st, { phase: "over", enemies: [], proj: [], eproj: [], zones: [], allies: [], delayed: [], tele: [], paws: [], pickups: [] });
+      Object.assign(st, { phase: "over", enemies: [], proj: [], eproj: [], zones: [], allies: [], delayed: [], tele: [], paws: [], pickups: [], bodies: [], tumbling: [] });
       ev({ t: "practice", on: false });
       return true;
     }
@@ -1974,18 +2457,19 @@
       const all = D.items.filter(it => it.effects && it.effects.length);
       const pool = all.filter(it => (want || []).includes(it.rarity || "common"));
       const from = pool.length ? pool : all;
-      return from.length ? from[Math.floor(Math.random() * from.length)] : null;
+      return from.length ? from[Math.floor(rnd() * from.length)] : null;
     }
-    function gameOver() {
+    function gameOver(win) {
       if (st.phase === "over") return;
-      st.phase = "over"; st.flash.hp = 0;
+      st.phase = "over"; if (!win) st.flash.hp = 0;
       st.paused = false;                       // "paused" only means something in a fight (the bench can end a paused run)
       st.runStats = { round: st.round, stage: st.stage, level: st.level, kills: st.kills, gold: st.gold,
                       time: st.fightT, weapons: st.weapons.map(w => `${w.def.name} Lv${w.level}`), damage: Math.round(st.damageDone),
-                      comboMax: st.comboMax, waves: st.wavesCleared };
+                      comboMax: st.comboMax, waves: st.wavesCleared, places: (st.beaten || []).length,
+                      placesTotal: LC.on ? LOCS.length : 1, won: !!win };
       telRoundEnd();
       if (tel) {
-        tel.status = "over";
+        tel.status = win ? "won" : "over";
         tel.final = { round: st.round, stage: st.stage, level: st.level, kills: st.kills, seconds: Math.round(st.fightT),
           cause: st.lastHitBy || "unknown", damage: Math.round(st.damageDone), combo_max: st.comboMax,
           waves: st.wavesCleared, gold: st.gold, weapons: st.weapons.map(w => ({ id: w.id, level: w.level })),
@@ -2019,6 +2503,7 @@
       }
       const shots = [];
       for (const p of st.eproj) { const dx = p.x - f.x, dy = p.y - f.y; if (dx * dx + dy * dy < 260 * 260) shots.push(p); if (shots.length > 60) break; }
+      const goal = findGoal();                           // 🎁 a find worth walking to
       let best = 16, bestS = Infinity;
       for (let k = 0; k <= 16; k++) {
         const a = k * Math.PI / 8, dx = k < 16 ? Math.cos(a) : 0, dy = k < 16 ? Math.sin(a) : 0;
@@ -2057,14 +2542,380 @@
           if (h.k === "strike") { const dd = Math.hypot(px - h.x, py - h.y); if (dd < h.r + 14) sc += 4 + 3 * (1 - dd / (h.r + 14)); }
           else if (Math.abs(py - h.y) < h.r + 12 && (h.dir > 0 ? px > h.x - 40 : px < h.x + 40)) sc += 3 + 2 * (1 - Math.abs(py - h.y) / (h.r + 12));
         }
-        if (near.length) sc += Math.abs(nd - prefRange) / Math.max(60, prefRange) * 0.5;
+        if (goal) sc += Math.hypot(goal.x - px, goal.y - py) / 260 * FD.pull + (near.length ? Math.abs(nd - prefRange) / Math.max(60, prefRange) * 0.15 : 0);
+        else if (near.length) sc += Math.abs(nd - prefRange) / Math.max(60, prefRange) * 0.5;
         else if (hunt) sc += Math.hypot(hunt.x - px, hunt.y - py) / 400;
         else sc += Math.hypot((B.x0 + B.x1) / 2 - px, (B.y0 + B.y1) / 2 - py) / 600;      // calm: drift home
         sc += (1 - (dx * f.gx + dy * f.gy)) * 0.12;                 // inertia
+        for (const b of OBS) { const q = ((px - b.x) / (b.rx + 30)) ** 2 + ((py - b.y) / (b.ry + 24)) ** 2; if (q < 1) sc += 2.5 * (1 - q); }
         if (sc < bestS) { bestS = sc; best = k; }
       }
       const a = best * Math.PI / 8;
       return best < 16 ? { x: Math.cos(a), y: Math.sin(a), sp } : { x: 0, y: 0, sp };
+    }
+
+    // ------------------------------------------------------------ 🎁 finds (step 3)
+    // Run Design doc, "Finds inside a round": chests, XP bursts, street food and the
+    // rare lucky find drop onto the arena floor during a round and Flash walks to
+    // them on his own (one more goal for his movement brain, after "survive"). When he
+    // reaches one, the renderer asks a question (step 4) and says how it went with
+    // claimFind(tier): gold (fast), silver, bronze (slow) or miss (wrong / skipped).
+    // A faster answer means a better reward; a wrong one still pays a little and
+    // never costs anything. Where and when they drop comes from the run's seed, so
+    // the same seed gives the same finds. Bots and a game with no questions claim
+    // them by themselves.
+    // Game settings -> finds (row "finds"); the dishes are the "foods" data type.
+    const fd_ = (k, d) => set("finds", k, d);
+    const FD = { on: fd_("on", 1), life: fd_("life", 18), reach: fd_("reach", 26), chests: fd_("chests_per_round", 1),
+                 xp_every: fd_("xp_every_rounds", 3), food_every: fd_("food_every_rounds", 4), lucky_every: fd_("lucky_every_rounds", 15),
+                 first: fd_("first_after", 6), last: fd_("last_before_end", 14), pull: fd_("pull", 2), crowd: fd_("crowd_max", 20),
+                 brave_hp: fd_("brave_hp", 0.4), chest_gold: fd_("chest_gold", 40), xp_share: fd_("xp_share", 0.7),
+                 tiers: Object.assign({ gold: 1, silver: 0.7, bronze: 0.4, miss: 0.15 }, fd_("tiers", {})) };
+    // The dishes (Run Design doc, "Thai food"). A Gamebase "foods" row overrides one by id.
+    //   heal: share of max HP now · carry: + that many carried heals (the fish, now ปลาทู)
+    //   buff: [{stat, op, value}] for `rounds` rounds · flee: skellies near Flash run for `seconds`
+    // weight = how often it turns up as a find (0 = only at food stalls)
+    const FOOD_DEFAULTS = [
+      { id: "plaa_thuu", desc: "+1 carried heal (2 for a fast answer)", name: "Grilled mackerel", th: "ปลาทู", rom: "plaa thuu", en: "mackerel", icon: "🐟", carry: 1, weight: 2 },
+      { id: "moo_ping", desc: "Heals 10%", name: "Grilled pork skewers", th: "หมูปิ้ง", rom: "mǔu bpîng", en: "grilled pork", icon: "🍢", heal: 0.1, weight: 4 },
+      { id: "kluay_tod", desc: "Heals 10%", name: "Fried banana", th: "กล้วยทอด", rom: "glûay thâwt", en: "fried banana", icon: "🍌", heal: 0.1, weight: 4 },
+      { id: "khao_niao_mamuang", desc: "Heals 50%", name: "Mango sticky rice", th: "ข้าวเหนียวมะม่วง", rom: "khâao nǐao má-mûang", en: "mango sticky rice", icon: "🥭", heal: 0.5, weight: 1 },
+      { id: "som_tam", desc: "Spicy! +20% fire, +6% damage · 2 rounds", name: "Papaya salad", th: "ส้มตำ", rom: "sôm-dtam", en: "papaya salad", icon: "🥗", buff: [{ stat: "burn_power", op: "add_pct", value: 0.2 }, { stat: "damage", op: "add_pct", value: 0.06 }], rounds: 2, weight: 0, spicy: true },
+      { id: "pad_kaphrao", desc: "+15% attack speed · 2 rounds", name: "Holy basil stir-fry", th: "ผัดกะเพรา", rom: "phàt gà-phrao", en: "holy basil stir-fry", icon: "🌿", buff: [{ stat: "attack_speed", op: "add_pct", value: 0.15 }], rounds: 2, weight: 0 },
+      { id: "chaa_thai", desc: "Faster, longer reach for pickups · 2 rounds", name: "Thai iced tea", th: "ชาไทย", rom: "chaa thai", en: "Thai tea", icon: "🧋", buff: [{ stat: "movement_speed", op: "add_pct", value: 0.2 }, { stat: "pickup_range", op: "add_pct", value: 0.4 }], rounds: 2, weight: 2 },
+      { id: "tom_yum", desc: "So hot he can't be frozen · 2 rounds", name: "Tom yum", th: "ต้มยำกุ้ง", rom: "dtôm yam gûng", en: "tom yum (spicy prawn soup)", icon: "🍲", buff: [{ stat: "freeze_resist", op: "add", value: 1 }], rounds: 2, weight: 0 },
+      { id: "maphrao", desc: "Cools him: fire resistance · 2 rounds", name: "Coconut", th: "มะพร้าว", rom: "má-phráao", en: "coconut", icon: "🥥", buff: [{ stat: "fire_resist", op: "add", value: 0.5 }], rounds: 2, weight: 1, where: ["beach", "jungle"] },
+      { id: "thurian", desc: "The smell: skellies flee for 10 s", name: "Durian", th: "ทุเรียน", rom: "thú-rian", en: "durian", icon: "🟢", flee: 10, weight: 0.6 },
+    ];
+    const FOODS = (() => {
+      const by = {}; for (const f of FOOD_DEFAULTS) by[f.id] = Object.assign({}, f);
+      for (const r of data.foods || []) if (r && r.id) by[r.id] = Object.assign(by[r.id] || {}, r);
+      return Object.values(by).filter(f => f.on !== false);
+    })();
+    const FOODBY = byId(FOODS);
+    function pickFood(r, stall) {
+      const loc = st.loc || "";
+      const pool = FOODS.filter(f => (stall ? true : (f.weight || 0) > 0) && (!f.where || !loc || f.where.some(w => loc.includes(w))));
+      const tot = pool.reduce((a, f) => a + (stall ? 1 : f.weight), 0);
+      let x = r() * tot; for (const f of pool) { x -= stall ? 1 : f.weight; if (x <= 0) return f; }
+      return pool[pool.length - 1] || FOODS[0];
+    }
+    // where a find may sit: inside the walls, off the props, not on top of Flash
+    function findSpot(r) {
+      for (let k = 0; k < 40; k++) {
+        const x = B.x0 + 70 + r() * (B.x1 - B.x0 - 140), y = B.y0 + 70 + r() * (B.y1 - B.y0 - 140);
+        if (OBS.some(b => ((x - b.x) / (b.rx + 40)) ** 2 + ((y - b.y) / (b.ry + 34)) ** 2 < 1)) continue;
+        if (st.flash && Math.hypot(x - st.flash.x, y - st.flash.y) < 180 && k < 30) continue;
+        return { x, y };
+      }
+      return { x: W / 2, y: H / 2 };
+    }
+    // a round's finds, decided at its start from the seed
+    function planFinds() {
+      st.finds = []; st.findPlan = []; st.findOpen = null;
+      if (!FD.on || st.practice) return;
+      const r = rngFor("finds:" + st.round + ":" + (st.loop || 0)), plan = st.findPlan, len = S.roundLen;
+      const when = () => FD.first + r() * Math.max(1, len - FD.last - FD.first);
+      const stop = st.stop || {};
+      const chests = stop.kind === "treasure" ? 3 : FD.chests;
+      for (let i = 0; i < chests; i++) plan.push({ kind: "chest", at: when() });
+      if (r() < 1 / Math.max(1, FD.xp_every)) plan.push({ kind: "xp", at: when() });
+      if (r() < 1 / Math.max(1, FD.food_every)) plan.push({ kind: "food", at: when(), food: pickFood(r).id });
+      if (r() < 1 / Math.max(1, FD.lucky_every)) plan.push({ kind: "lucky", at: when() });
+      for (const p of plan) Object.assign(p, findSpot(r));
+      plan.sort((a, b) => a.at - b.at);
+    }
+    function dropFind(p) {
+      const f = { id: st.nextId++, kind: p.kind, x: p.x, y: p.y, born: st.t, until: st.t + FD.life * (p.big ? 2 : 1), food: p.food || null, state: "floor", big: !!p.big };
+      st.finds.push(f);
+      ev({ t: "find", k: "drop", id: f.id, kind: f.kind, x: f.x, y: f.y, food: f.food, big: f.big });
+      return f;
+    }
+    function updateFinds() {
+      if (!st.finds) { st.finds = []; st.findPlan = []; }
+      while (st.findPlan.length && st.roundT >= st.findPlan[0].at && !st.boss) dropFind(st.findPlan.shift());
+      if (!st.finds.length) return;
+      const f = st.flash;
+      st.finds = st.finds.filter(x => {
+        if (x.state === "gone") return false;
+        if (x.state === "floor" && st.t >= x.until) { ev({ t: "find", k: "fade", id: x.id }); return false; }
+        return true;
+      });
+      if (st.findOpen) return;
+      for (const x of st.finds) {
+        if (x.state !== "floor") continue;
+        if (Math.hypot(x.x - f.x, x.y - f.y) < FD.reach + f.r) { openFind(x); break; }
+      }
+    }
+    function openFind(x) {
+      x.state = "open"; st.findOpen = x;
+      if (tel) (tel.finds = tel.finds || []).push([Math.round(st.fightT), x.kind, null]);
+      ev({ t: "find", k: "open", id: x.id, kind: x.kind, x: x.x, y: x.y, food: x.food, big: x.big });
+      if (opts.autoFinds) claimFind(typeof opts.autoFinds === "function" ? opts.autoFinds(x) : "silver");
+    }
+    // the find Flash is heading for, if it's worth the walk (survive comes first)
+    function findGoal() {
+      if (!st.finds || !st.finds.length || st.findOpen) return null;
+      const f = st.flash; if (f.hp / f.maxHp() < FD.brave_hp && st.danger) return null;
+      let best = null, bd = 1e12;
+      for (const x of st.finds) {
+        if (x.state !== "floor") continue;
+        let crowd = 0; query(x.x, x.y, 90, () => { crowd++; if (crowd > FD.crowd) return false; });
+        if (crowd > FD.crowd) continue;                  // too thick around it: not now
+        const d = (x.x - f.x) ** 2 + (x.y - f.y) ** 2; if (d < bd) { bd = d; best = x; }
+      }
+      return best;
+    }
+    function gainXp(n) {
+      st.xp += n;
+      while (st.xp >= st.xpNext) { st.xp -= st.xpNext; st.level++; st.pending++; st.xpNext = xpNext(st.level); ev({ t: "levelup", level: st.level }); }
+    }
+    function chestItem(tier) {
+      const ok = tier === "gold" ? ["rare", "epic", "legendary"] : ["uncommon", "rare", "epic"];
+      const all = D.items.filter(it => it.effects && it.effects.length);
+      const pool = all.filter(it => ok.includes(it.rarity || "common"));
+      const from = pool.length ? pool : all; if (!from.length) return null;
+      const tot = from.reduce((a, it) => a + rarityW(it.rarity || "common"), 0);
+      let x = rnd() * tot; for (const it of from) { x -= rarityW(it.rarity || "common"); if (x <= 0) return it; }
+      return from[0];
+    }
+    function eatFood(food, mult, src) {
+      const fl = st.flash, out = [];
+      if (food.heal) { const h = fl.maxHp() * food.heal * (0.5 + 0.5 * mult); fl.hp = Math.min(fl.maxHp(), fl.hp + h); out.push(`+${Math.round(h)} HP`); }
+      if (food.carry) { const n = Math.max(1, Math.round(food.carry * (mult >= 0.7 ? 2 : 1))); st.fish = Math.min(FI.carry, st.fish + n); out.push(`+${n} ${food.th}`); ev({ t: "fish", k: "got", n: st.fish, x: fl.x, y: fl.y }); }
+      if (food.buff && food.buff.length) {
+        const b = { id: "food" + st.nextId++, row: "food:" + food.id, source: "food", food: food.id, until: st.fightT + (food.rounds || 2) * S.roundLen, total: (food.rounds || 2) * S.roundLen };
+        const old = st.buffs.find(x => x.row === b.row); if (old) { changeMax(() => fl.stats.remove(old.id)); st.buffs = st.buffs.filter(x => x !== old); }
+        changeMax(() => fl.stats.add(food.buff, b.id, 0.4 + 0.6 * mult));
+        st.buffs.push(b); out.push(`${food.rounds || 2} rounds`);
+      }
+      if (food.flee) { st.fleeUntil = st.t + food.flee * (0.4 + 0.6 * mult); st.fleeR = 300; out.push("skellies flee!"); }
+      if (tel) add(tel.rewards, "food", 1);
+      ev({ t: "food", id: food.id, th: food.th, name: food.name, icon: food.icon, text: out.join(" · "), spicy: !!food.spicy, src: src || "find" });
+    }
+    // the answer came back: tier = gold | silver | bronze | miss
+    function claimFind(tier, id) {
+      const x = st.findOpen && (!id || st.findOpen.id === id) ? st.findOpen : null;
+      if (!x) return null;
+      st.findOpen = null; x.state = "gone";
+      if (!FD.tiers[tier]) tier = "miss";
+      const mult = FD.tiers[tier], R = Math.max(1, st.round);
+      let text = "", got = null;
+      if (x.kind === "chest" || x.kind === "lucky") {
+        const rich = x.kind === "lucky" || x.big;          // a lucky find, a big chest (elites, bosses): better loot
+        const it = (tier === "gold" || tier === "silver" || rich && tier !== "miss") ? chestItem(rich ? "gold" : tier) : null;
+        if (it && st.flash) { applyOffer({ kind: "item", id: it.id, name: it.name, effects: it.effects, tags: it.tags }); got = it.id; text = `${it.name}`; }
+        const coins = Math.round(FD.chest_gold * (1 + 0.25 * (R - 1)) * (rich ? 3 : 1) * (it ? 0.5 * mult : mult) * (1 + RT.loopReward * (st.loop || 0)));
+        st.gold += coins; text = (text ? text + " + " : "") + `💰${coins}`;
+      } else if (x.kind === "xp") {
+        const n = st.xpNext * FD.xp_share * mult; gainXp(n); text = `+${Math.round(n)} XP`;
+      } else if (x.kind === "food") {
+        const food = FOODBY[x.food] || FOODS[0];
+        eatFood(food, mult, "find"); text = `${food.icon || ""} ${food.th}`;
+      }
+      if (tel && tel.finds && tel.finds.length) tel.finds[tel.finds.length - 1][2] = tier;
+      ev({ t: "find", k: "claim", id: x.id, kind: x.kind, tier, x: x.x, y: x.y, text, item: got });
+      return { tier, text };
+    }
+
+    // ------------------------------------------------------------ 🗺 the route map (step 5)
+    // Run Design doc, "The route map": a map is 8 rounds and a boss, generated from the run's
+    // seed. Each column is a round with 2 to 4 stops; 3 or 4 paths cross between them. In the
+    // break you pick the next stop (the renderer shows the map; after rt.auto_pick seconds
+    // Flash picks the safest one himself). After the boss: a new map, or round again (a loop:
+    // tougher skellies, better rewards). genMap is a pure function of (seed, location, map
+    // number, loop): the same seed always makes the same map, and an open world can lay the
+    // same map out as a place later.
+    // Game settings -> route (row "route"): on, columns, auto_pick, and the stop shares.
+    const rt_ = (k, d) => set("route", k, d);
+    const RT = { on: rt_("on", 1), cols: rt_("columns", 8), auto: rt_("auto_pick", 10),
+                 share: Object.assign({ fight: 40, horde: 12, elite: 10, treasure: 10, food: 10, event: 13, nap: 5 }, rt_("shares", {})),
+                 loopHp: rt_("loop_hp", 0.4), loopDmg: rt_("loop_damage", 0.25), loopReward: rt_("loop_reward", 0.25),
+                 calm: rt_("calm_spawn", 0.45), elites: rt_("elites", 3), eventsOn: rt_("events", ["tuktuk", "songkran", "gamble", "monsoon", "soi_dog"]) };
+    const STOP_INFO = {
+      fight: { icon: "⚔️", name: "Fight", about: "A normal round" },
+      horde: { icon: "💀", name: "Horde", about: "A mega wave: thousands of skellies" },
+      elite: { icon: "👑", name: "Elite", about: "Crowned elites join the horde; a big chest when they fall" },
+      treasure: { icon: "🎁", name: "Treasure", about: "Three chests on the floor" },
+      food: { icon: "🍜", name: "Food stall", about: "A calm round, then pick 1 of 3 Thai dishes" },
+      event: { icon: "❓", name: "Event", about: "Something happens" },
+      nap: { icon: "💤", name: "Nap spot", about: "A calm round: Flash naps (full heal) and you review your hardest words" },
+      boss: { icon: "☠️", name: "Boss", about: "The location's boss" },
+    };
+    const EVENT_INFO = {
+      tuktuk: { icon: "🛺", name: "Tuk-tuk ride", about: "Skip a column; skellies get run over on the way" },
+      songkran: { icon: "💦", name: "Songkran", about: "A water fight: every skellie is slowed this round" },
+      gamble: { icon: "🎲", name: "Night market gamble", about: "Bet XP on a fast answer" },
+      monsoon: { icon: "⛈", name: "Monsoon", about: "Lightning strikes everyone, Flash included" },
+      soi_dog: { icon: "🐕", name: "Lost soi dog", about: "A dog fights beside Flash for 3 rounds" },
+    };
+    const ELEMENTS = ["fire", "ice", "storm", "toxic"];
+    function genMap(seed, loc, n, loop) {
+      const r = mulberry32(hashSeed(seed, "map:" + n + ":" + (loc || "")));
+      const C = Math.max(3, RT.cols), ROWS = 4, P = 3 + (r() < 0.5 ? 1 : 0);
+      const cols = []; for (let c = 0; c < C; c++) cols.push({});
+      // paths walk left to right, a row up or down at each step; where they meet, a stop is shared
+      const starts = [0, 1, 2, 3].sort(() => r() - 0.5).slice(0, Math.min(P, 3));
+      while (starts.length < P) starts.push((r() * ROWS) | 0);
+      const edges = new Set(), paths = [];
+      for (const s0 of starts) {
+        let row = s0; const path = [row];
+        for (let c = 1; c < C; c++) { row = Math.max(0, Math.min(ROWS - 1, row + ((r() * 3) | 0) - 1)); path.push(row); }
+        paths.push(path);
+      }
+      for (const path of paths) for (let c = 0; c < C; c++) { cols[c][path[c]] = true; if (c) edges.add((c - 1) + ":" + path[c - 1] + ">" + path[c]); }
+      // what each stop is
+      const kinds = Object.keys(RT.share).filter(k => STOP_INFO[k] && RT.share[k] > 0);
+      const roll = (no) => { const ks = kinds.filter(k => !no.includes(k)), tot = ks.reduce((a, k) => a + RT.share[k], 0); let x = r() * tot; for (const k of ks) { x -= RT.share[k]; if (x <= 0) return k; } return "fight"; };
+      const nodes = {}, colNodes = [];
+      for (let c = 0; c < C; c++) {
+        const rows = Object.keys(cols[c]).map(Number).sort((a, b) => a - b);
+        colNodes.push(rows.map(row => {
+          const id = c + ":" + row;
+          let kind = c === 0 ? "fight" : roll(c < 2 ? ["elite", "horde"] : []);
+          const el = c === 0 || r() < 0.6 ? null : ELEMENTS[(r() * 4) | 0];
+          const node = { id, col: c, row, kind, el, next: [], event: null };
+          nodes[id] = node; return node;
+        }));
+      }
+      for (const e of edges) { const [a, b] = e.split(">"); const [c, row] = a.split(":"); nodes[a].next.push((+c + 1) + ":" + b); }
+      // map rules: no two events in a row; every path passes a food stall or nap spot before the boss
+      for (const nd of Object.values(nodes)) if (nd.kind === "event") for (const nx of nd.next) if (nodes[nx].kind === "event") nodes[nx].kind = "fight";
+      for (const path of paths) {
+        if (path.some((row, c) => /food|nap/.test(nodes[c + ":" + row].kind))) continue;
+        const c = C - 2 - ((r() * 2) | 0), nd = nodes[c + ":" + path[c]];
+        nd.kind = r() < 0.7 ? "food" : "nap";
+      }
+      // a loop adds one more elite to the map
+      for (let k = 0; k < Math.min(loop || 0, 3); k++) {
+        const cand = Object.values(nodes).filter(nd => nd.col >= 2 && nd.kind === "fight");
+        if (cand.length) cand[(r() * cand.length) | 0].kind = "elite";
+      }
+      const evs = (RT.eventsOn || []).filter(k => EVENT_INFO[k]);
+      for (const nd of Object.values(nodes)) {
+        if (nd.kind === "event") nd.event = evs.length ? evs[(r() * evs.length) | 0] : null;
+        if (nd.kind === "event" && nd.event === "tuktuk" && nd.col >= C - 1) nd.event = "songkran";   // nothing left to skip
+        if (nd.kind === "event" && !nd.event) nd.kind = "fight";
+      }
+      const boss = { id: C + ":b", col: C, row: 1.5, kind: "boss", el: null, next: [] };
+      nodes[boss.id] = boss;
+      for (const nd of colNodes[C - 1]) nd.next.push(boss.id);
+      return { seed, loc: loc || null, n, loop: loop || 0, cols: C, nodes, start: colNodes[0].map(x => x.id) };
+    }
+    const stopOf = id => st.map && st.map.nodes[id] || null;
+    // how risky a stop looks (Flash's own pick: the lowest score; food and naps when he's hurt)
+    function stopRisk(nd) {
+      const f = st.flash, hp = f ? f.hp / f.maxHp() : 1;
+      const base = { fight: 2, horde: 4, elite: 5, treasure: 1.5, food: hp < 0.6 ? 0 : 2.5, event: 3, nap: hp < 0.6 ? 0.5 : 2.8, boss: 9 }[nd.kind] || 3;
+      return base + (nd.el ? 0.4 : 0) + nd.row * 0.01;
+    }
+    function routeChoices() {
+      if (!st.map) return [];
+      if (!st.stopId) return st.map.start.slice();
+      const cur = stopOf(st.stopId); if (!cur) return [];
+      if (cur.kind === "boss") return nextPlace() ? ["next", "loop"] : ["new", "loop"];
+      let ids = cur.next.slice();
+      if (st.skipCol) { ids = [...new Set(ids.flatMap(id => (stopOf(id) || { next: [] }).next))]; if (!ids.length) ids = cur.next.slice(); }
+      return ids;
+    }
+    function autoPick() {
+      const ch = routeChoices(); if (!ch.length) return null;
+      if (ch[0] === "new" || ch[0] === "next") return ch[0];
+      return ch.map(stopOf).filter(Boolean).sort((a, b) => stopRisk(a) - stopRisk(b))[0].id;
+    }
+    function pickStop(id) {
+      if (!RT.on || !st.map || st.phase !== "break" && st.phase !== "fight") return false;
+      const ch = routeChoices(); if (!ch.includes(id)) return false;
+      st.nextStop = id; ev({ t: "route", k: "picked", id });
+      return true;
+    }
+    // the next round goes to the picked stop (or Flash's pick)
+    function enterStop() {
+      if (!RT.on || !st.map) { st.stop = null; return; }
+      let id = st.nextStop || autoPick(); st.nextStop = null;
+      if (id === "next") {                       // ➡ on to the next place: a new map there, a bit tougher than the last
+        const to = nextPlace();
+        if (to) { locWant = to; enterLocation(to); }
+        const n = st.map.n + 1;
+        st.map = genMap(st.seed, st.loc, n, 0); st.loop = 0; st.mapsDone = (st.mapsDone || 0) + 1;
+        id = autoPickStart();
+        ev({ t: "route", k: "map", n, loop: 0, loc: st.loc, place: true });
+      } else if (id === "new" || id === "loop") {
+        const loop = id === "loop" ? (st.map.loop || 0) + 1 : 0, n = id === "new" ? st.map.n + 1 : st.map.n;
+        st.map = genMap(st.seed, st.loc, n, loop); st.loop = loop; st.mapsDone = (st.mapsDone || 0) + 1;
+        id = autoPickStart();
+        ev({ t: "route", k: id === null ? "none" : "map", n, loop });
+      }
+      st.skipCol = false;
+      st.stopId = id; st.stop = stopOf(id);
+      st.visited = (st.visited || []).concat(id);
+      if (tel) (tel.route = tel.route || []).push([st.round, st.map.n, st.map.loop, st.stop ? st.stop.kind : null, st.stop && st.stop.event || null, st.stop && st.stop.el || null]);
+    }
+    function autoPickStart() { const s = st.map.start.map(stopOf); return s[(s.length / 2) | 0].id; }
+    // what a stop does to its round (called at the round's start, after the spawns are set up)
+    function stopRound() {
+      const nd = st.stop; st.calm = 1; st.enemySlow = 1; st.monsoon = 0; st.tuk = null; st.stall = null; st.elitesLeft = 0;
+      if (!nd) return false;
+      ev({ t: "route", k: "enter", id: nd.id, kind: nd.kind, event: nd.event, el: nd.el, col: nd.col, n: st.map.n, loop: st.map.loop });
+      if (nd.kind === "horde") {
+        const rows = D.waves.filter(w => !w.ambush).sort((a, b) => (a.total || 0) - (b.total || 0));
+        const k = Math.min(rows.length - 1, Math.floor((st.map.n + st.map.loop) * 1.2 + nd.col / 4));
+        if (rows.length) { startWave(rows[Math.max(0, k)]); return true; }
+      } else if (nd.kind === "elite") {
+        st.elitesLeft = RT.elites + (st.map.loop || 0);
+        for (let i = 0; i < st.elitesLeft; i++) st.delayed.push({ at: st.t + 4 + i * 6, f: () => { const e = spawnEnemy(true); if (e) e.mapElite = true; } });
+      } else if (nd.kind === "food" || nd.kind === "nap") {
+        st.calm = RT.calm;
+        if (nd.kind === "nap") { const f = st.flash; f.hp = f.maxHp(); ev({ t: "nap_spot" }); }
+      } else if (nd.kind === "boss") {
+        st.bossQueue = { boss_pool: [], forced: false, mapBoss: true };
+      } else if (nd.kind === "event") {
+        const k = nd.event;
+        if (k === "songkran") st.enemySlow = 0.6;
+        else if (k === "monsoon") { st.monsoon = st.t + 3; if (!st.haz) st.haz = { next: 0, list: [], id: 0 }; }
+        else if (k === "tuktuk") { st.tuk = { next: st.t + 3, n: 0 }; st.skipCol = true; }
+        else if (k === "soi_dog") st.dogRounds = 3;
+        else if (k === "gamble") st.gamble = { open: true };
+        ev({ t: "event", kind: k, name: EVENT_INFO[k].name, icon: EVENT_INFO[k].icon });
+        if (k === "gamble" && opts.autoFinds) settleGamble(typeof opts.autoFinds === "function" ? opts.autoFinds({ kind: "gamble" }) : "silver");
+      }
+      return false;
+    }
+    function stallPick(i, tier) {
+      if (!st.stall || st.stall.done) return false;
+      const id = st.stall.dishes[i]; if (!id || !FOODBY[id]) return false;
+      st.stall.done = true; st.stall.picked = id;
+      eatFood(FOODBY[id], FD.tiers[tier] || FD.tiers.miss, "stall");
+      return true;
+    }
+    // the night market gamble: bet a share of this level's XP on a fast answer
+    function settleGamble(tier) {
+      if (!st.gamble || !st.gamble.open) return null;
+      st.gamble.open = false;
+      const win = tier === "gold" ? 1 : tier === "silver" ? 0.6 : tier === "bronze" ? 0.25 : -0.5;
+      const n = st.xpNext * win;
+      if (n > 0) gainXp(n); else st.xp = Math.max(0, st.xp + n);
+      ev({ t: "event", kind: "gamble_done", tier, xp: Math.round(n) });
+      return n;
+    }
+    // events that run during the round
+    function updateStop(dt) {
+      if (st.monsoon && st.t >= st.monsoon && st.haz) {
+        st.monsoon = st.t + 3.2 + rnd() * 2;
+        startHazard({ kind: "strike", name: "Monsoon", icon: "⛈", count: 3, radius: 58, warn: 1.1, flash_damage: 0.05, enemy_damage: 1.5, colour: "#9ad8ff", element: "storm" });
+      }
+      if (st.tuk && st.t >= st.tuk.next) {
+        // a tuk-tuk tears across the arena at Flash's height and runs over everything in its lane
+        st.tuk.next = st.t + 5; st.tuk.n++;
+        const dir = st.tuk.n % 2 ? 1 : -1, y = clamp(st.flash.y + (rnd() - 0.5) * 120, B.y0 + 40, B.y1 - 40);
+        ev({ t: "tuktuk", y, dir });
+        let n = 0;
+        for (const e of st.enemies) if (e.alive && !e.boss && Math.abs(e.y - y) < 46) { hitEnemy(e, e.max * 3, 0, 1, 0, "tuktuk"); if (e.alive) { e.kx += dir * 500; } n++; }
+        if (n) ev({ t: "event", kind: "tuktuk_hit", n });
+      }
+      if (st.dogRounds > 0 && !st.allies.some(a => a.src === "soi_dog")) {
+        st.allies.push({ id: st.nextId++, kind: "wolf", x: CX + 30, y: CY + 20, dmg: 14 * (1 + 0.3 * (st.round - 1)), until: st.t + 9999, cd: 0, speed: 230, src: "soi_dog", c: 0xc8a070, r: 11, dog: true });
+      }
     }
     function moveFlash(dt) {
       const f = st.flash;
@@ -2074,6 +2925,7 @@
       const k = Math.min(1, dt * 8);
       f.vx += (f.gx * f.gsp - f.vx) * k; f.vy += (f.gy * f.gsp - f.vy) * k;
       f.x = clamp(f.x + f.vx * dt, B.x0, B.x1); f.y = clamp(f.y + f.vy * dt, B.y0, B.y1);
+      if (OBS.length) pushOut(f, f.r, dt, 0);
       if (Math.abs(f.vx) > 5) f.face = f.vx > 0 ? 1 : -1;
       CX = f.x; CY = f.y;
     }
@@ -2106,7 +2958,9 @@
       refill(dt);
       const f = st.flash;
       buildGrid();
-      moveFlash(dt);
+      if (f.stunT > 0) { f.stunT -= dt; f.vx = f.vy = 0; } else moveFlash(dt);
+      if (f.dot && f.dot.until > st.t) { const d = f.dot.dps * dt; if (!st.god && st.t >= st.safeUntil) { f.hp -= d; if (f.hp <= 0) { f.hp = 0; hurtFlash(1, { type: f.dot.el, elite: false, alive: false }); } } } else if (f.dot) f.dot = null;
+      if (!st.practice) updateFinds();
       direct(dt);
       f.hp = Math.min(f.maxHp(), f.hp + f.stats.get("hp_regen") * dt);
       if (f.hurtT > 0) f.hurtT -= dt;
@@ -2119,12 +2973,25 @@
         // learning mode: a calm arena, just a few skeletons wandering in
         st.spawnAcc += dt;
         if (st.spawnAcc >= PR.every) { st.spawnAcc = 0; if (alive < PR.max) spawnEnemy(); }
-      } else st.spawnAcc += st.wave ? 0 : dt * T.spawn_rate * st.intensity * surge * (alive < Math.min(6, sp.target * 0.25) ? 1.6 : 1) * (st.mode === "learn" ? LEARN_SPAWN : 1);
+      } else st.spawnAcc += st.wave ? 0 : dt * T.spawn_rate * st.intensity * surge * (alive < Math.min(6, sp.target * 0.25) ? 1.6 : 1) * (st.mode === "learn" ? LEARN_SPAWN : 1) * (st.boss ? BS.calm : 1) * (st.calm || 1);
       while (!st.practice && st.spawnAcc >= sp.interval) {
         st.spawnAcc -= sp.interval;
         if (alive < sp.target * 1.5 * st.intensity) {
           const n = sp.min + ((rnd() * (sp.max - sp.min + 1)) | 0);
-          for (let i = 0; i < n; i++) spawnEnemy();
+          // (balance pass, 28 Nov) a batch comes in as a group from one spot on one edge,
+          // so there are packs to bowl over (Dan: "knock back large groups like skittles").
+          // Game settings -> spawning: group_spread (how loose a group is, 0 = the old
+          // way: each from a random spot)
+          const spread = SPN.group_spread;
+          if (n > 1 && spread > 0) {
+            const side = (rnd() * 4) | 0, m = 56, u = rnd();
+            const cx = side === 0 || side === 2 ? u * W : side === 1 ? W + m : -m, cy = side === 1 || side === 3 ? u * H : side === 0 ? -m : H + m;
+            for (let i = 0; i < n; i++) {
+              const ox = (rnd() - 0.5) * spread * (side % 2 ? 0.6 : 2), oy = (rnd() - 0.5) * spread * (side % 2 ? 2 : 0.6);
+              const dx = side === 1 ? rnd() * spread * 0.5 : side === 3 ? -rnd() * spread * 0.5 : 0, dy = side === 2 ? rnd() * spread * 0.5 : side === 0 ? -rnd() * spread * 0.5 : 0;
+              spawnEnemy(false, null, { x: cx + ox + dx, y: cy + oy + dy });
+            }
+          } else for (let i = 0; i < n; i++) spawnEnemy();
         }
       }
       if (st.ambushRow && !st.wave && !st.boss && st.phase === "fight" && st.roundT >= st.ambushAt) { const r = st.ambushRow; st.ambushRow = null; startWave(r); }
@@ -2132,8 +2999,9 @@
       if (st.phase !== "fight") return;
       buildGrid();
       processPops();
+      const atkK = (f.stunT > 0 ? 0 : 1) * (f.slowAtkT > st.t ? 0.6 : 1);      // stunned: no attacks; 🧊 hit: slower
       for (const w of (st.noWeapons ? [] : st.weapons)) {
-        w.cd -= dt;
+        w.cd -= dt * atkK;
         if (w.cd <= 0) {
           const p = wp(w);
           w.cd = fire(w) ? p.cooldown : 0.1;
@@ -2146,7 +3014,8 @@
       updateAllies(dt);
       updateDelayed();
       // a boss stage was reached: the boss comes as soon as no mega wave is on
-      if (!st.practice) { const br = bossRowFor(st.stage); if (br) { st.bossDone[st.stage] = true; st.bossQueue = br; } }
+      if (!st.practice && !st.stop) { const br = bossRowFor(st.stage); if (br) { st.bossDone[st.stage] = true; st.bossQueue = br; } }
+      if (st.stop && !st.practice) updateStop(dt);
       if (st.bossQueue && !st.boss && !st.wave) { const br = st.bossQueue; st.bossQueue = null; spawnBoss(br); }
       if (st.boss) updateBoss(dt);
       updateTele();
@@ -2155,6 +3024,9 @@
       if (st.phase !== "fight") return;
       updateProjectiles(dt);
       updateEnemies(dt);
+      buildGrid();
+      updateLanes(dt);
+      updateSkittles(dt);
       updatePickups(dt);
       compact();
       telSample();
@@ -2164,7 +3036,14 @@
     }
 
     return {
-      st, D, S, T, step, startRun, choose, skip, nextRound, applyReward, wp, xpNext, spp, buy, reroll, rerollPrice,
+      st, D, S, T, step, startRun, rngFor, mulberry32, hashSeed,
+      claimFind, dropFindNow: kind => { if (st.phase !== "fight") return null; const r = rngFor("bench" + st.nextId); const p = Object.assign({ kind: kind || "chest" }, findSpot(r)); if (p.kind === "food") p.food = pickFood(r).id; return dropFind(p); },
+      foods: () => FOODS.map(f => Object.assign({}, f)), food: id => FOODBY[id] || null, eatFood: (id, tier) => { const f = FOODBY[id]; if (!f || !st.flash) return false; eatFood(f, FD.tiers[tier] || 1, "stall"); return true; },
+      findSettings: () => FD,
+      // the funny kills' paw swat: the skull it knocked back takes out this skellie
+      killEnemy: (id, src) => { const e = st.enemies.find(x => x.id === id && x.alive); if (!e || e.boss) return false; buildGrid(); hitEnemy(e, e.max * 20 + 50, 0, 1, 0, src || "swat"); return !e.alive; },
+      bonusXp: share => { if (!st.flash || st.practice) return 0; const n = st.xpNext * share; gainXp(n); return n; },
+      genMap, routeChoices, pickStop, autoPick, stopOf, nextPlace, finishRun: () => { if (st.phase !== "break" || !st.won) return false; gameOver(true); return true; }, stallPick, settleGamble, stopInfo: () => STOP_INFO, eventInfo: () => EVENT_INFO, route: () => RT, choose, skip, nextRound, applyReward, wp, xpNext, spp, buy, reroll, rerollPrice,
       addSpell(id) { const ok = !!addSpell(id); if (ok) recalcBuild(); return ok; },
       spellIds: () => Object.keys(SPELLS),
       // test bench: bring the next boss now
@@ -2238,6 +3117,9 @@
       noteStudy(what) { if (tel && tel.study.length < 5000) tel.study.push([Math.round(st.fightT * 10) / 10, String(what), 0]); },
       setMove(on) { st.moveOn = !!on; if (!on && st.flash) { st.flash.x = W / 2; st.flash.y = H / 2; CX = W / 2; CY = H / 2; } },
       setDirector(on) { st.directorOn = !!on; },
+      // the props that block the way, as ellipses round their feet: [{ x, y, rx, ry }]
+      setObstacles(list) { OBS = (list || []).filter(b => b && b.rx > 0 && b.ry > 0); },
+      obstacles: () => OBS.slice(),
       clearEnemies() { st.enemies = []; st.proj = []; st.eproj = []; st.paws = []; },
       // stress test: n skeletons at once from every side, ignoring the on-screen cap
       stressWave(n) {
@@ -2247,7 +3129,7 @@
         const start = st.enemies.length;
         for (let i = 0; i < n; i++) spawnEnemy();
         for (let i = start; i < st.enemies.length; i++) {      // a thick front, not a single line
-          const e = st.enemies[i], d = Math.random() * 220;
+          const e = st.enemies[i], d = rnd() * 220;
           e.xp = 0; e.gold = 0;                               // test skeletons give no XP or gold
           if (e.y < 0) e.y -= d; else if (e.y > H) e.y += d; else if (e.x < 0) e.x -= d; else e.x += d;
         }

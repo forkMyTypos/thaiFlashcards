@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flash the Cat · test bench (WIP: real art)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈</text></svg>">
+<style>
+  /* The test bench imitates the Thai site: game column on the left (33%),
+     "lesson" on the right. The buttons send the same reward messages the
+     site will send. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #101014; color: #e8eaee; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+  .wrap { display: flex; height: 100vh; }
+  #game { width: 40%; height: 100vh; flex: none; border-right: 1px solid #2e333d; }
+  .side { flex: 1; overflow-y: auto; padding: 18px 22px; }
+  h1 { font-size: 18px; margin: 0 0 4px; } h2 { font-size: 14px; margin: 18px 0 8px; color: #9aa2af; letter-spacing: 1px; text-transform: uppercase; }
+  .muted { color: #9aa2af; font-size: 13px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  button, select { background: #23272f; color: #e8eaee; border: 1px solid #2e333d; border-radius: 8px; padding: 7px 12px; font: inherit; cursor: pointer; }
+  button:hover { border-color: #4f9cf9; }
+  button.good { border-color: #34c98e; } button.bad { border-color: #f2705f; }
+  .lesson { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .w { background: #1b1e24; border: 1px solid #2e333d; border-radius: 10px; padding: 10px; }
+  .w .th { font-size: 22px; } .w .en { color: #9aa2af; font-size: 12.5px; }
+  #stats { font-family: Consolas, monospace; font-size: 12.5px; color: #7cc4ff; }
+  label { display: inline-flex; gap: 6px; align-items: center; }
+  input[type=number] { width: 90px; background: #23272f; color: #e8eaee; border: 1px solid #2e333d; border-radius: 8px; padding: 6px 8px; font: inherit; }
+  details { background: #1b1e24; border: 1px solid #2e333d; border-radius: 10px; padding: 8px 12px; margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .anims { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: center; margin-top: 10px; font-size: 13px; }
+  .anims .d { color: #9aa2af; font-size: 12px; }
+  .anims .n { font-family: Consolas, monospace; font-size: 12px; color: #7cc4ff; text-align: right; min-width: 90px; }
+  .anims .n.zero { color: #4a5160; }
+  .res { font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.7; margin-top: 8px; }
+  a { color: #7cc4ff; }
+  .res b { color: #ffd27a; } .res .ok { color: #34c98e; } .res .bad { color: #f2705f; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="game"></div>
+  <div class="side">
+    <h1>Flash the Cat · test bench <span style="color:#ffd27a">(WIP: real art)</span></h1>
+    <div class="muted">The game column on the left is exactly what the Thai site will show. These buttons send the same
+      <code>inaflash:reward</code> messages WordBase will send when you study.</div>
+
+    <div class="muted" id="tel" style="margin-top:8px"></div>
+
+    <h2>Stress test · how many skeletons can this PC take?</h2>
+    <div class="btns">
+      <label>Skeletons per wave <input id="sx" type="number" value="1000" min="1" step="100"></label>
+      <label>Waves <input id="sy" type="number" value="5" min="1" step="1"></label>
+      <label>Next wave <select id="smode"><option value="timer">every</option><option value="cleared">when the last is cleared</option></select></label>
+      <label id="sil"><input id="si" type="number" value="3" min="0" step="0.5" style="width:70px"> s</label>
+      <label><input type="checkbox" id="god" checked> Flash can't die</label>
+      <label><input type="checkbox" id="nowpn"> Weapons off (count only goes up)</label>
+      <label title="Off: never more on screen than ⚙ Effects allows (High 4,000), the rest wait their turn, like the real hordes. On: everything at once, to find this PC's ceiling"><input type="checkbox" id="nolimit"> No on-screen limit</label>
+    </div>
+    <div class="btns" style="margin-top:8px">
+      <button class="good" id="sgo">▶ Start stress test</button><button id="sstop">■ Stop &amp; clear</button>
+    </div>
+    <div class="res" id="sres"></div>
+
+    <h2>Study (fake rewards)</h2>
+    <div class="btns">
+      <button class="good" data-r='{"kind":"reward","source":"quiz"}'>✔ Quiz correct</button>
+      <button class="bad" data-r='{"kind":"penalty","source":"quiz"}'>✘ Quiz wrong</button>
+      <button data-r='{"kind":"reward","source":"lesson"}'>📖 New lesson</button>
+      <button data-r='{"kind":"reward","source":"audio"}'>🔊 Audio played</button>
+      <button data-r='{"kind":"reward","source":"flashcard"}'>🃏 Flashcard tap</button>
+      <button data-r='{"kind":"warning","message":"Flash needs quiz answers to survive!"}'>⚠ Warning</button>
+      <button data-r='{"kind":"reward","source":"popquiz"}'>⚡ Pop quiz right</button>
+      <button id="rescue" title="The question the game asks when Flash is in danger">❤️ Save Flash question</button>
+      <button id="popq" title="Show a question in the game column">❔ Question in the column</button>
+    </div>
+    <div class="btns" style="margin-top:8px">
+      <label>Strength <select id="strength"><option>1</option><option>0.7</option><option>0.4</option><option>0.2</option></select></label>
+      <label>Auto-study <select id="auto"><option value="0">off</option><option value="10">quiz every 10s</option>
+        <option value="5">quiz every 5s</option><option value="3">quiz every 3s</option></select></label>
+      <span class="muted" id="streak"></span>
+    </div>
+
+    <h2>Developer</h2>
+    <div class="btns">
+      <button data-spawn="100">+100 skeletons</button><button data-spawn="250">+250</button>
+      <button data-spawn="500">+500</button><button data-spawn="1000">+1000</button>
+      <button data-elite="5">+5 elites</button>
+      <button id="bossnow" title="Bring a boss in now (marks the run as a test)">👑 Boss now</button>
+      <button id="allspells" title="Give Flash every spell (marks the run as a test)">🔮 All spells</button>
+      <button id="gold" title="+500 gold for trying the shop">💰 +500 gold</button>
+      <button id="elems" title="Fire, ice and lightning spells and a crowd, to see burns spread, freezes, shatters and combos (marks the run as a test)">🔥🧊⚡ Elements</button>
+      <button id="nuke" title="The Nuclear Hairball and a crowd for it (marks the run as a test)">☢️ Nuke</button>
+      <button id="paw" title="Give Flash the Bowling Paw (marks the run as a test)">🎳 Bowling Paw</button>
+      <button id="evolve" title="Evolve Flash's first weapon that can, ready or not, and a crowd to try it on (marks the run as a test)">✨ Evolve</button>
+      <button data-tag="fire" title="One more fire item: watch the 🔥 tiers switch on at 2, 4 and 6 (marks the run as a test)">🔥 +tag</button><button data-tag="ice" title="One more ice item">🧊 +tag</button><button data-tag="storm" title="One more storm item">⚡ +tag</button>
+      <label title="Round 3 step 5: go to a location now (marks the run as a test). On the site the lesson decides: a new one every 10 lessons">📍 <select id="loc"><option value="">no location</option></select></label>
+      <button id="hazard" title="Bring the location's hazard now (marks the run as a test)">⚠ Hazard now</button>
+      <button id="fish" title="A fish in Flash's arms (tap 🐟 or press H to eat it)">🐟 +fish</button>
+      <button id="life" title="A Nine Lives charm: Flash gets back up once (marks the run as a test)">😼 Nine lives</button>
+      <button id="fall" title="Flash falls now: the kitty death">💤 Fall</button>
+      <button data-mega="5000">💀 Mega wave 5k</button><button data-mega="10000">☠️ Mega wave 10k</button><button data-wave="skeleton_armageddon" title="10 waves of 10,000, a breather between, the front moving round the screen">☠️☠️ 100k horde</button>
+      <label>Speed <select id="speed"><option>1</option><option>2</option><option>4</option></select></label>
+      <label>Flash moves <select id="move"><option value="1">smart</option><option value="0">off (stays in the centre)</option></select></label>
+      <label>Director <select id="dir"><option value="1">on</option><option value="0">off</option></select></label>
+    </div>
+    <div id="stats" style="margin-top:10px"></div>
+
+    <details id="animPanel">
+      <summary>🎞 Animations &amp; effects <span class="muted" id="animSum"></span></summary>
+      <div class="btns" style="margin-top:8px"><button id="animAll">All on</button><button id="animNone">All off</button>
+        <span class="muted">Live count: sprites using it right now, or times per second for events. Saved in this browser.</span></div>
+      <div class="anims" id="anims"></div>
+    </details>
+
+
+    <h2>Lesson (stand-in for the Thai site)</h2>
+    <div class="lesson">
+      <div class="w"><div class="th">ที่</div><div class="en">thîi · that, at, place</div></div>
+      <div class="w"><div class="th">ไป</div><div class="en">bpai · to go</div></div>
+      <div class="w"><div class="th">กิน</div><div class="en">gin · to eat</div></div>
+      <div class="w"><div class="th">แมว</div><div class="en">maew · cat</div></div>
+      <div class="w"><div class="th">กระดูก</div><div class="en">gra-dùuk · bone</div></div>
+      <div class="w"><div class="th">ผี</div><div class="en">phǐi · ghost</div></div>
+    </div>
+  </div>
+</div>
+<!-- WIP: the real art (Flash, the skellies, the temple floor and props). Reads game\art-wip\.
+     flash-sim-wip.js adds prop collision; flash-world.js is the floor and the shared prop library. -->
+<script src="flash-sim-wip.js"></script>
+<script src="flash-world-wip.js"></script>
+<script src="flash-game-wip.js"></script>
+<script>
+(async () => {
+  // Inside Gamebase (/play/<game>/) every run is recorded for the Balance screen.
+  const m = location.pathname.match(/^\/play\/([a-z0-9_]+)\//);
+  const telemetry = m ? `/api/telemetry/${m[1]}` : null;
+  // The stand-in lesson's words feed the word gems and the "Save Flash!" question,
+  // the way the Thai site's words do in game mode.
+  const benchWords = [...document.querySelectorAll(".lesson .w")].map((w, i) => {
+    const [rom, en] = w.querySelector(".en").textContent.split(" · ");
+    return { id: "w" + i, th: w.querySelector(".th").textContent, rom, en, audio: "", weight: 1 };
+  });
+  const benchQuestion = () => {
+    const t = benchWords[Math.floor(Math.random() * benchWords.length)];
+    const opts = [t, ...benchWords.filter(w => w !== t).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+    const th = Math.random() < 0.6;
+    return { id: t.id, prompt: th ? "th" : "en", th: t.th, rom: t.rom, en: t.en, audio: "", right: t.id, can_quiz: false,
+             options: opts.map(w => th ? { id: w.id, label: w.en } : { id: w.id, label: w.th, sub: w.rom }) };
+  };
+  // stand-in lessons, so the lesson drop-down and the locations (a new one every 10 lessons) can be tried here
+  const benchLevels = Array.from({ length: 50 }, (_, i) => ({ id: "bench" + (i + 1), title: `Lesson ${i + 1} (bench words)`, cat: "bench", catName: "Bench course" }));
+  const api = await FlashGame.mount(document.getElementById("game"), { base: "", artPath: "art-wip/", telemetry,
+    askQuestion: async () => benchQuestion(),
+    levels: () => benchLevels,
+    goLevel: id => { const i = benchLevels.findIndex(l => l.id === id); if (i >= 0) api.setLesson({ id, title: benchLevels[i].title, next: benchLevels[i + 1] ? { title: benchLevels[i + 1].title } : null }); },
+    telemetryMeta: () => ({ bench: { auto_study: +document.getElementById("auto").value, speed: +document.getElementById("speed").value,
+                                     strength: +document.getElementById("strength").value } }) });
+  const telEl = document.getElementById("tel");
+  if (telemetry) telEl.innerHTML = `📈 This run is being recorded for <a href="/" target="_blank">Gamebase → Balance</a>. ` +
+    `Using god mode, the stress test or the mega-wave buttons marks the run as a test, and Balance leaves it out.`;
+  else telEl.textContent = "Not recording (open the game from Gamebase's ▶ Play to record runs for balancing).";
+  window.ftc = api;     // handy in the browser console
+  api.setWords(benchWords);
+  document.getElementById("rescue").onclick = () => api.rescue();
+  document.getElementById("popq").onclick = () => api.showQuestion(benchQuestion());
+  document.getElementById("bossnow").onclick = () => api.sim.bossNow();
+
+  // ▶ Try it (from a row in Gamebase): ?try=<type>:<id> opens the game with just that thing
+  const tryIt = new URLSearchParams(location.search).get("try");
+  if (tryIt) {
+    const [ty, id] = tryIt.split(":");
+    const sim = api.sim, firstWeapon = (sim.startingWeapons()[0] || {}).id;
+    sim.startRun(ty === "weapons" ? id : firstWeapon);
+    sim.st.stressUsed = true;                       // a test, not a real run, for the Balance screen
+    if (ty === "spells") { sim.addSpell(id); setTimeout(() => api.spawn(120), 600); }
+    else if (ty === "enemies") setTimeout(() => api.spawn(25, false, id), 400);
+    else if (ty === "bosses") setTimeout(() => sim.bossNow(id), 800);
+    else if (ty === "weapons") setTimeout(() => api.spawn(120), 600);
+    document.getElementById("tel").innerHTML = `▶ Trying <b>${ty} · ${id}</b> (not counted on the Balance screen). <a href="./">Play normally</a>`;
+  }
+  document.getElementById("allspells").onclick = () => { for (const id of api.sim.spellIds()) api.sim.addSpell(id); api.sim.st.stressUsed = true; };
+  document.getElementById("gold").onclick = () => { api.sim.st.gold += 500; api.sim.st.stressUsed = true; };
+  // Round 3 step 3: elements and feel
+  const live = () => api.sim.st.phase === "fight";
+  document.getElementById("elems").onclick = () => { if (!live()) return; for (const id of ["fireball", "meteor_shower", "ice_shards", "frost_nova", "chain_lightning"]) api.sim.addSpell(id); api.sim.st.stressUsed = true; api.spawn(300); };
+  document.getElementById("nuke").onclick = () => { if (!live()) return; api.sim.addSpell("nuclear_hairball"); const s = api.sim.st.spells.find(x => x.id === "nuclear_hairball"); if (s) s.cd = 1.5; api.sim.st.stressUsed = true; api.spawn(400); };
+  document.getElementById("paw").onclick = () => { if (live() && api.sim.giveWeapon("bowling_paw")) api.spawn(150); };
+  // Round 3 step 4: the build
+  document.getElementById("evolve").onclick = () => { if (live() && api.sim.evolveNow()) api.spawn(150); };
+  document.querySelectorAll("[data-tag]").forEach(b => b.onclick = () => {
+    const sim = api.sim, tag = b.dataset.tag;
+    const it = (sim.D.items || []).find(x => (x.tags || []).includes(tag) && x.effects && x.effects.length && !sim.st.items[x.id]);
+    if (it && sim.st.flash) sim.giveItem(it.id);
+  });
+  // Round 3 step 5: locations
+  const locSel = document.getElementById("loc");
+  for (const l of api.sim.locations()) { const o = document.createElement("option"); o.value = l.id; o.textContent = `${l.icon || ""} ${l.name}`; locSel.append(o); }
+  locSel.value = api.sim.locationWanted() || "";
+  locSel.onchange = () => api.sim.goLocation(locSel.value || null);
+  document.getElementById("hazard").onclick = () => api.sim.hazardNow();
+  document.getElementById("fish").onclick = () => api.sim.giveFish(1);
+  document.getElementById("life").onclick = () => api.sim.giveLife();
+  document.getElementById("fall").onclick = () => api.sim.die();
+  let streak = 0;
+  const send = r => {
+    const d = Object.assign({ v: 1, strength: +document.getElementById("strength").value }, r);
+    if (d.kind === "reward" && d.source === "quiz") d.streak = ++streak;
+    if (d.kind === "penalty") streak = 0;
+    d.streak = d.streak ?? streak;
+    window.dispatchEvent(new CustomEvent("inaflash:reward", { detail: d }));
+    document.getElementById("streak").textContent = `streak ${streak}`;
+  };
+  document.querySelectorAll("[data-r]").forEach(b => b.onclick = () => send(JSON.parse(b.dataset.r)));
+  document.querySelectorAll("[data-spawn]").forEach(b => b.onclick = () => api.spawn(+b.dataset.spawn));
+  document.querySelectorAll("[data-elite]").forEach(b => b.onclick = () => api.spawn(+b.dataset.elite, true));
+  document.querySelectorAll("[data-mega]").forEach(b => b.onclick = () => api.megaWave(+b.dataset.mega));
+  document.querySelectorAll("[data-wave]").forEach(b => b.onclick = () => { if (!api.waveNow(b.dataset.wave)) { const t = b.textContent; b.textContent = "Start a run first (or wait for this wave)"; setTimeout(() => b.textContent = t, 2500); } });
+  document.getElementById("speed").onchange = e => api.setSpeed(+e.target.value);
+  document.getElementById("move").onchange = e => api.setMove(e.target.value === "1");
+  document.getElementById("dir").onchange = e => api.setDirector(e.target.value === "1");
+  let autoT = null;
+  document.getElementById("auto").onchange = e => {
+    clearInterval(autoT);
+    const s = +e.target.value;
+    if (s) autoT = setInterval(() => send(Math.random() < 0.85 ? { kind: "reward", source: "quiz", word: "แมว" } : { kind: "penalty", source: "quiz" }), s * 1000);
+  };
+  setInterval(() => {
+    const s = api.stats();
+    document.getElementById("stats").textContent = `FPS ${Math.round(s.fps)} · enemies ${s.enemies} · projectiles ${s.projectiles} · effects ${s.fx} · game logic ${s.simMs.toFixed(1)} ms · drawing ${s.drawMs.toFixed(1)} ms · Flash HP ${Math.round(s.hp * 100)}% · director ×${s.intensity.toFixed(2)}${s.surge ? " · FINAL SURGE" : ""}`;
+  }, 500);
+
+  // ---- animation switchboard
+  const animBox = document.getElementById("anims"), animRows = {};
+  for (const a of api.anims()) {
+    const cb = Object.assign(document.createElement("input"), { type: "checkbox", checked: a.on });
+    cb.onchange = () => api.setAnim(a.id, cb.checked);
+    const lab = document.createElement("label"); lab.append(cb, " " + a.name);
+    const d = Object.assign(document.createElement("span"), { className: "d", textContent: a.desc });
+    const n = Object.assign(document.createElement("span"), { className: "n" });
+    animBox.append(lab, d, n); animRows[a.id] = { cb, n };
+  }
+  const refreshAnims = () => {
+    let on = 0;
+    for (const a of api.anims()) {
+      const r = animRows[a.id]; r.cb.checked = a.on; if (a.on) on++;
+      r.n.textContent = !a.on ? "off" : a.kind === "sprite" ? `${a.used} now` : `${a.used}/s`;
+      r.n.className = "n" + (!a.on || !a.used ? " zero" : "");
+    }
+    document.getElementById("animSum").textContent = `(${on} of ${animBox.children.length / 3} on)`;
+  };
+  document.getElementById("animAll").onclick = () => { api.setAllAnims(true); refreshAnims(); };
+  document.getElementById("animNone").onclick = () => { api.setAllAnims(false); refreshAnims(); };
+  setInterval(refreshAnims, 500); refreshAnims();
+
+  // ---- stress test: X skeletons per wave, Y waves, every Z seconds
+  const res = document.getElementById("sres");
+  let stress = null;
+  const stopStress = clear => {
+    if (stress) { clearInterval(stress.timer); clearInterval(stress.probe); }
+    if (clear) { api.clearEnemies(); api.setGod(false); api.setWeapons(true); stress = null; }
+    if (stress) stress.done = true;
+  };
+  document.getElementById("sstop").onclick = () => { stopStress(true); res.innerHTML += "<br>Stopped and cleared."; };
+  document.getElementById("smode").onchange = e => { document.getElementById("sil").style.display = e.target.value === "timer" ? "" : "none"; };
+  document.getElementById("sgo").onclick = () => {
+    stopStress(false);
+    const X = Math.max(1, +document.getElementById("sx").value || 1000), Y = Math.max(1, +document.getElementById("sy").value || 1),
+          Z = Math.max(0, +document.getElementById("si").value || 0), mode = document.getElementById("smode").value;
+    const st = api.sim.st;
+    if (st.phase !== "fight") { api.sim.startRun(); }
+    if (st.paused) api.pause(false);
+    api.setGod(document.getElementById("god").checked);
+    const nolimit = document.getElementById("nolimit").checked;
+    stress = { X, Y, Z, wave: 0, peak: 0, minFps: 999, bestSmooth: 0, samples: [], start: performance.now(), done: false, queue: 0, slow: 0, halted: false };
+    // the game's on-screen cap (⚙ Effects), unless "No on-screen limit"; the rest wait in a queue
+    const room = () => nolimit ? Infinity : Math.max(0, api.onScreenCap() - api.stats().enemies);
+    const release = () => { if (stress.halted || !stress.queue) return; const n = Math.min(stress.queue, room()); if (n > 0) { stress.queue -= n; for (let k = n; k > 0; k -= 2000) api.stressWave(Math.min(2000, k)); } };
+    api.setWeapons(!document.getElementById("nowpn").checked);
+    const fire = () => {
+      if (stress.wave >= Y) { clearInterval(stress.timer); return; }
+      stress.wave++; stress.queue += X; release();
+    };
+    fire();
+    if (mode === "timer") stress.timer = Z > 0 ? setInterval(fire, Z * 1000) : (() => { while (stress.wave < Y) fire(); return 0; })();
+    stress.probe = setInterval(() => {
+      const s = api.stats();
+      if (performance.now() - stress.start > 1500) {           // ignore the first moment while sprites are created
+        stress.minFps = Math.min(stress.minFps, s.fps);
+        if (s.fps >= 55) stress.bestSmooth = Math.max(stress.bestSmooth, s.enemies);
+      }
+      stress.peak = Math.max(stress.peak, s.enemies);
+      // safety: under 20 fps for a second, no more spawning (the game would freeze)
+      if (performance.now() - stress.start > 1500 && !stress.halted) { stress.slow = s.fps < 20 ? stress.slow + 1 : 0; if (stress.slow >= 2) { stress.halted = true; clearInterval(stress.timer); } }
+      release();
+      if (mode === "cleared" && stress.wave < Y && !stress.queue && s.enemies <= Math.max(5, X * 0.03)) fire();
+      const fpsCls = s.fps >= 55 ? "ok" : s.fps >= 30 ? "" : "bad";
+      res.innerHTML =
+        `Wave <b>${stress.wave}</b> / ${Y} · ${X.toLocaleString()} each${mode === "cleared" ? ", next when cleared" : Z ? ` every ${Z}s` : ", all at once"} · ${(X * Y).toLocaleString()} total<br>` +
+        `On screen now <b>${s.enemies.toLocaleString()}</b> · peak <b>${stress.peak.toLocaleString()}</b><br>` +
+        `FPS <b class="${fpsCls}">${Math.round(s.fps)}</b> · lowest ${stress.minFps === 999 ? "-" : Math.round(stress.minFps)} · ` +
+        `game logic ${s.simMs.toFixed(1)} ms · drawing ${s.drawMs.toFixed(1)} ms (budget 16.7)<br>` +
+        `Smooth (55+ FPS) with up to <b class="ok">${stress.bestSmooth.toLocaleString()}</b> skeletons on screen` +
+        (nolimit ? "" : `<br>On-screen limit <b>${api.onScreenCap().toLocaleString()}</b> (⚙ Effects) · waiting their turn <b>${stress.queue.toLocaleString()}</b>`) +
+        (stress.halted ? `<br><b class="bad">Stopped spawning: under 20 FPS.</b> ${stress.queue ? stress.queue.toLocaleString() + " never came." : ""}` : "");
+    }, 500);
+  };
+})();
+</script>
+</body>
+</html>

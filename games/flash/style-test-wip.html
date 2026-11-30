@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flash the Cat · style test (WIP: new Flash, outfits, funny kills)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+<style>
+  /* Style test: does "chunky pixel characters + smooth glow effects + a real Thai font"
+     work at the game's real sizes? Nothing here touches the game; it's a look, not rules.
+     Thai font: Noto Sans Thai, kept in fonts/ so it works offline (SIL OFL, see the .txt). */
+  @font-face { font-family: "Noto Sans Thai"; font-weight: 400; font-display: swap; src: url(fonts/noto-sans-thai-thai-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Noto Sans Thai"; font-weight: 700; font-display: swap; src: url(fonts/noto-sans-thai-thai-700-normal.woff2) format("woff2"); }
+  :root { --thai: "Noto Sans Thai", "Leelawadee UI", "Sarabun", Tahoma, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0c0c10; color: #e8eaee; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  .wrap { display: flex; height: 100vh; }
+  #stage { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-start; background: #0c0c10; }
+  body.m-phone #stage { justify-content: center; }
+  #frame { position: relative; overflow: hidden; background: #1a120e; flex: none; }
+  body.m-column #frame { width: 40vw; height: 100vh; border-right: 1px solid #2e333d; }
+  body.m-phone #frame { width: 390px; height: min(780px, calc(100vh - 24px)); border-radius: 22px; border: 3px solid #2e333d; }
+  body.m-full #frame { width: 100%; height: 100vh; }
+  #frame canvas { display: block; }
+
+  /* the study card: a real Thai font, sized for a phone */
+  .study { position: absolute; z-index: 2; left: 10px; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  .card { align-self: center; background: rgba(14, 12, 20, .86); border: 2px solid #3b82f6; border-radius: 12px; padding: 8px 18px 9px; text-align: center; box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+  .card .th { font: 700 30px/1.5 var(--thai); color: #fff; }
+  .card .ro { font-size: 14px; color: #9cc8ff; margin-top: -2px; }
+  .card .en { font-size: 13px; color: #b8bfca; }
+  .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; width: 100%; max-width: 560px; align-self: center; }
+  .opts span { background: rgba(14, 12, 20, .86); border: 1px solid #3a3f4c; border-radius: 10px; padding: 3px 8px; text-align: center; font: 400 20px/1.6 var(--thai); color: #eef; }
+  body.no-card .study { display: none; }
+
+  #panel { width: 330px; flex: none; overflow-y: auto; padding: 16px 18px; border-left: 1px solid #23272f; background: #121318; }
+  body.panel-off #panel { display: none; }
+  h1 { font-size: 17px; margin: 0 0 4px; } h2 { font-size: 12.5px; margin: 16px 0 7px; color: #9aa2af; letter-spacing: 1px; text-transform: uppercase; }
+  .muted { color: #9aa2af; font-size: 13px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { background: #23272f; color: #e8eaee; border: 1px solid #2e333d; border-radius: 8px; padding: 6px 11px; font: inherit; cursor: pointer; }
+  button:hover { border-color: #4f9cf9; }
+  button.on { border-color: #4f9cf9; background: #1d3354; }
+  #fps { font-family: Consolas, monospace; font-size: 12.5px; color: #7cc4ff; margin-top: 8px; }
+  ul.rules { margin: 0; padding-left: 18px; font-size: 13px; color: #c8ced8; } ul.rules li { margin: 2px 0; }
+  .cmp { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 4px; }
+  .cmp .lab { font-size: 12px; color: #9aa2af; }
+  .cmp .real { font: 400 22px/1.6 var(--thai); }
+  #pxthai { image-rendering: pixelated; image-rendering: crisp-edges; max-width: 100%; }
+  .drop { border: 2px dashed #3a3f4c; border-radius: 10px; padding: 12px; text-align: center; font-size: 13px; color: #c8ced8; }
+  .drop.over, body.dragging #frame { outline: 3px dashed #4f9cf9; outline-offset: -3px; }
+  code { font-family: Consolas, monospace; font-size: 12px; color: #c8d6ea; }
+  #showPanel { position: fixed; right: 8px; top: 8px; z-index: 5; display: none; }
+  body.panel-off #showPanel { display: block; }
+</style>
+</head>
+<body class="m-column">
+<div class="wrap">
+  <div id="stage"><div id="frame">
+    <div class="study">
+      <div class="card"><div class="th">ไฟไหม้</div><div class="ro">fai mâi</div><div class="en">fire · to burn</div></div>
+      <div class="opts"><span>เปลี่ยน</span><span>ผู้หญิง</span><span>น้ำแข็ง</span><span>ที่นี่</span></div>
+    </div>
+  </div></div>
+  <div id="panel">
+    <h1>🎨 Flash the Cat · style test</h1>
+    <div class="muted">Stardew-style cosy pixel art with a Thai flavour, smooth glowing effects, a real Thai font. A look only: no rules, no study, nothing saved. Floor, pillars and torches are still drawn in this page (Phase 4 replaces them).</div>
+
+    <h2>Screen size</h2>
+    <div class="btns" id="modes">
+      <button data-m="column" class="on">Site column (40%)</button>
+      <button data-m="phone">Phone</button>
+      <button data-m="full">Full screen</button>
+    </div>
+    <div class="btns" style="margin-top:6px">
+      <button id="hidePanel">Hide this panel</button>
+      <button id="cardBtn" class="on">Word card</button>
+    </div>
+
+    <h2>Skeleton art</h2>
+    <div class="btns" id="arts">
+      <button data-a="64" class="on">v5 · Dan's design, 1×1</button>
+      <button data-a="32">v4 · 2×2</button>
+      <button data-a="16">v2 · 16 px</button>
+      <button data-a="20">v2 · 20 px</button>
+      <button data-a="v1">v1 (old)</button>
+    </div>
+    <div class="muted" style="margin-top:6px">From <code>art/skeletons.png</code>, built by <code>assets\build_art.py</code>. 10% wear the temple guard's chada crown.</div>
+
+    <h2>Skeletons on screen</h2>
+    <div class="btns" id="counts">
+      <button data-n="12" class="on">12</button>
+      <button data-n="200">200</button>
+      <button data-n="2000">2,000</button>
+      <button data-n="10000">10,000</button>
+    </div>
+
+    <h2>Fire</h2>
+    <div class="btns" id="fires">
+      <button data-f="glow" class="on">Smooth glow</button>
+      <button data-f="pixel">Pixel fire</button>
+    </div>
+    <div class="btns" style="margin-top:6px">
+      <button id="pause">⏸ Pause</button>
+    </div>
+    <div class="muted" style="margin-top:6px">Pixel fire is there to compare. The plan is smooth glow.</div>
+    <div id="fps">–</div>
+
+    <h2>Flash's outfit</h2>
+    <div class="btns" id="outfits"></div>
+    <div class="muted" style="margin-top:6px">Click to put on or take off; they stack. Layers from <code>art/flash.png</code> (<code>flash_*</code>), built from <code>assets\sprites\flash_*.txt</code>.</div>
+
+    <h2>Funny kills</h2>
+    <div class="btns" id="funnyMode">
+      <button data-fm="rare" class="on">Rare (game odds)</button>
+      <button data-fm="always">Every kill near Flash</button>
+      <button data-fm="off">Off</button>
+    </div>
+    <div class="btns" id="funnyNow" style="margin-top:6px"></div>
+    <div id="funnyInfo" class="muted" style="margin-top:6px">Play one now on the skeleton nearest Flash.</div>
+
+    <h2>Test any PNG</h2>
+    <div id="drop" class="drop">Drag a PNG onto the game (or here).<br><span class="muted">Add its .json too for an animated sheet.</span></div>
+    <div id="dropInfo" class="muted" style="margin-top:6px"></div>
+    <div class="btns" id="dropBtns" style="margin-top:6px; display:none">
+      <button id="dropOne">One next to Flash</button>
+      <button id="dropHorde">Use it for the horde</button>
+      <button id="dropClear">Clear</button>
+    </div>
+
+    <h2>The rules in this screen</h2>
+    <ul class="rules">
+      <li>Stardew-style cosy pixel art with a Thai flavour: warm rich colours, soft hue-shifted shading</li>
+      <li>Skeletons 38 × 66 px with an 8-frame walk, now drawn 1×1 (one art pixel per screen pixel, never smoothed); Flash now 1×1 too (52 × 56 art px) with his new face on every frame</li>
+      <li>Outfits are layers: a second image over Flash with the same frame name, so they follow every frame and stack in any mix</li>
+      <li>Funny kills only for skeletons near Flash, at most 3 at once, rare enough to stay a surprise</li>
+      <li>Coloured outline on everything that moves (dark red-brown round fur, dark plum round bone), none on the floor</li>
+      <li>Light from the top left, a small shadow under every character</li>
+      <li>Temple palette: warm stone, gold, red; skeletons tinted to match, ember eyes</li>
+      <li>Floor muted and dark so the effects pop</li>
+      <li>Effects smooth and glowing; numbers and frames pixel-style</li>
+      <li>Thai in Noto Sans Thai, big enough for a phone</li>
+    </ul>
+
+    <h2>Why Thai stays out of pixels</h2>
+    <div class="cmp">
+      <div class="lab">Real font</div>
+      <div class="real">ไฟไหม้ · เปลี่ยน · ผู้หญิง</div>
+      <div class="lab">Same words squeezed onto a pixel grid</div>
+      <canvas id="pxthai"></canvas>
+    </div>
+
+    <h2>What to look at</h2>
+    <div class="muted">Can you find Flash at once at 2,000 and 10,000? Do the skeletons read as skeletons in the column and on the phone? Does the fire feel like the star? Is the card easy to read over the fight?</div>
+  </div>
+</div>
+<button id="showPanel">☰ Panel</button>
+
+<script src="lib/phaser.min.js"></script>
+<script src="funny-kills.js"></script>
+<script>
+(() => {
+"use strict";
+const ARTDIR = "art-wip/";                          // WIP copy: reads the sheets in game\art-wip\ (the live page reads art/)
+const PX = 2;                                      // one art pixel = 2×2 screen pixels, everywhere
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const R = Math.random, rr = (a, b) => a + R() * (b - a);
+
+// ---------------------------------------------------------------- pixel painter
+// Sprites are painted on a small grid, lit from the top left, then outlined and
+// scaled up by PX with no smoothing. Same rules for every character.
+const grid = (w, h) => ({ w, h, c: new Array(w * h).fill(null) });
+const put = (G, x, y, col) => { if (x >= 0 && y >= 0 && x < G.w && y < G.h) G.c[y * G.w + x] = col; };
+const at = (G, x, y) => (x < 0 || y < 0 || x >= G.w || y >= G.h) ? null : G.c[y * G.w + x];
+// an ellipse lit from the top left: highlight on that side, shade on the far side
+function blob(G, cx, cy, rx, ry, P, k = 0.42) {
+  for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) {
+    const nx = (x + 0.5 - cx) / rx, ny = (y + 0.5 - cy) / ry;
+    if (nx * nx + ny * ny > 1) continue;
+    const l = -(nx * 0.75 + ny);                     // light comes from up and a little left
+    put(G, x, y, l > k + 0.2 ? P.hi : l < -k ? P.lo : P.base);
+  }
+}
+function poly(G, pts, col) {
+  for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) {
+    const px = x + 0.5, py = y + 0.5; let inside = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const [xi, yi] = pts[i], [xj, yj] = pts[j];
+      if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    if (inside) put(G, x, y, col);
+  }
+}
+function outline(G, col) {
+  const add = [];
+  for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++)
+    if (!at(G, x, y) && (at(G, x - 1, y) || at(G, x + 1, y) || at(G, x, y - 1) || at(G, x, y + 1))) add.push([x, y]);
+  for (const [x, y] of add) put(G, x, y, col);
+}
+// a little pixel shadow under the feet, nudged right (light is top left)
+function shadow(G, cx, cy, rx, ry) {
+  for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) {
+    const nx = (x + 0.5 - cx) / rx, ny = (y + 0.5 - cy) / ry;
+    if (nx * nx + ny * ny <= 1 && !at(G, x, y)) put(G, x, y, "rgba(0,0,0,0.38)");
+  }
+}
+const clone = G => ({ w: G.w, h: G.h, c: G.c.slice() });
+function draw(ctx, G, ox, oy) {
+  for (let y = 0; y < G.h; y++) for (let x = 0; x < G.w; x++) {
+    const c = G.c[y * G.w + x]; if (!c) continue;
+    ctx.fillStyle = c; ctx.fillRect((ox + x) * PX, (oy + y) * PX, PX, PX);
+  }
+}
+// several grids side by side -> one canvas texture with named frames
+function sheet(scene, key, frames) {
+  const fw = frames[0][1].w, fh = frames[0][1].h;
+  const cv = document.createElement("canvas"); cv.width = fw * PX * frames.length; cv.height = fh * PX;
+  const ctx = cv.getContext("2d");
+  frames.forEach(([, G], i) => draw(ctx, G, i * fw, 0));
+  if (scene.textures.exists(key)) scene.textures.remove(key);
+  const t = scene.textures.addCanvas(key, cv);
+  frames.forEach(([name], i) => t.add(name, 0, i * fw * PX, 0, fw * PX, fh * PX));
+  return t;
+}
+
+// ---------------------------------------------------------------- built art
+// Flash, skeletons v2 and the death bits come from art/*.png + .json, made by assets\build_art.py
+// from text grids (outline, shadow and the 2x scale are already baked in). Each sprite's "feet"
+// (where it stands, in screen px of its frame) is in the JSON meta, so sprites of any size line up.
+const ART = {};                                       // sprite name -> {frames, feet:[x,y], size:[w,h], fps}
+function readArt(tex) {
+  const m = scene.textures.get(tex).customData.meta;
+  if (m && m.sprites) Object.assign(ART, m.sprites);
+}
+// which sprites a skeleton uses in each "Skeleton art" mode
+function look(size, guard) {
+  const b = "skel" + size;
+  return { walk: ART[guard ? b + "_guard" : b], burn: ART[b + "_burn"] };
+}
+
+// ---------------------------------------------------------------- v1 skeleton (the old one, for comparison only)
+const BONE = { hi: "#e2d3ac", base: "#bba982", lo: "#7f6e55", dark: "#22171a", eye: "#ffb347" };
+const BURN = { hi: "#fff0a0", base: "#ffa040", lo: "#c8461c", dark: "#3a0c06", eye: "#ffffff" };
+function skelGrid(P, step, helmet) {
+  const G = grid(18, 21);
+  blob(G, 9, 6.6, 5.4, 4.8, P);
+  for (let x = 7; x <= 11; x++) put(G, x, 11, x % 2 ? P.base : P.lo);
+  for (const x of [8, 10]) put(G, x, 10, P.dark);
+  for (const ex of [5, 10]) { put(G, ex, 6, P.dark); put(G, ex + 1, 6, P.dark); put(G, ex, 7, P.dark); put(G, ex + 1, 7, P.eye); }
+  put(G, 9, 9, P.dark);
+  put(G, 9, 12, P.lo);
+  for (let x = 6; x <= 12; x++) put(G, x, 13, x === 9 ? P.lo : (x === 7 || x === 11) ? P.dark : P.base);
+  for (let x = 7; x <= 11; x++) put(G, x, 14, x === 9 ? P.lo : (x === 8 || x === 10) ? P.dark : P.base);
+  for (let x = 7; x <= 11; x++) put(G, x, 15, P.base);
+  const arm = step ? [[5, 13], [4, 12], [13, 14], [14, 14]] : [[5, 14], [4, 14], [13, 13], [14, 12]];
+  for (const [x, y] of arm) put(G, x, y, P.hi);
+  const legs = step ? [[7, 16], [6, 17], [11, 16], [11, 17]] : [[7, 16], [7, 17], [11, 16], [12, 17]];
+  for (const [x, y] of legs) put(G, x, y, P.base);
+  if (helmet) {
+    for (let x = 4; x <= 14; x++) put(G, x, 3, x < 8 ? "#e2bf62" : "#bb8f34");
+    for (let x = 5; x <= 13; x++) put(G, x, 2, x < 9 ? "#e2bf62" : "#bb8f34");
+    for (let x = 7; x <= 11; x++) put(G, x, 1, "#bb8f34");
+    put(G, 9, 0, "#e2bf62"); for (let x = 4; x <= 14; x++) put(G, x, 4, "#7e5a1c");
+  }
+  outline(G, "#1a1216");
+  shadow(G, 9.8, 19.2, 5.2, 1.4);
+  return G;
+}
+// v1 in the same shape as the built sprites, so the rest of the code doesn't care
+const V1 = { walk: { frames: ["a", "b"], feet: [18, 36], size: [36, 42], fps: 3.2 }, guard: { frames: ["ha", "hb"], feet: [18, 36], size: [36, 42], fps: 3.2 }, burn: { frames: ["burn"], feet: [18, 36], size: [36, 42], fps: 1 } };
+
+// ---------------------------------------------------------------- small things
+const DIGITS = ["111101101101111", "010110010010111", "111001111100111", "111001111001111", "101101111001001",
+                "111100111001111", "111100111101111", "111001010010010", "111101111101111", "111101111001111"];
+function digitGrid(d, col) { const G = grid(5, 7); [...DIGITS[d]].forEach((b, i) => { if (b === "1") put(G, 1 + i % 3, 1 + (i / 3 | 0), col); }); outline(G, "#140c10"); return G; }
+
+// ---------------------------------------------------------------- temple floor (pixel, muted, no outlines)
+function floorTile() {             // 32 × 32 art: four worn slabs
+  const G = grid(32, 32), tones = ["#3e2d25", "#433126", "#3a2a23", "#453328"];
+  for (let sy = 0; sy < 2; sy++) for (let sx = 0; sx < 2; sx++) {
+    const t = tones[sy * 2 + sx];
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const X = sx * 16 + x, Y = sy * 16 + y;
+      let c = t;
+      if (x === 0 || y === 0) c = "#2b1e18";                     // grout
+      else if (x === 1 || y === 1) c = "#574131";                // lit edge (top left)
+      else if (x === 15 || y === 15) c = "#3a2a21";              // shaded edge
+      else if (R() < 0.05) c = R() < 0.5 ? "#3f2e25" : "#55402f"; // grit
+      put(G, X, Y, c);
+    }
+  }
+  for (let i = 0; i < 5; i++) put(G, 20 + i, 22 + (i >> 1), "#33241d");   // a crack
+  return G;
+}
+function walkTile() {              // 64 × 32 art: the courtyard path, gold and red trim
+  const G = grid(64, 32);
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 64; x++) {
+    let c = (y % 16 === 0 || (x % 21 === 0 && x > 3 && x < 60)) ? "#33251c" : (y % 16 === 1 ? "#6a5038" : (R() < 0.05 ? "#54402f" : "#5b4532"));
+    if (x <= 1 || x >= 62) c = "#7a2a20";                         // red border
+    else if (x === 2 || x === 61) c = "#c99a38";                   // gold line
+    else if (x === 3 || x === 60) c = "#8a6420";
+    put(G, x, y, c);
+  }
+  for (const [x, y] of [[10, 8], [42, 24]]) for (let i = -1; i <= 1; i++) { put(G, x + i, y, "#a8822c"); put(G, x, y + i, "#a8822c"); }  // gold inlay crosses
+  return G;
+}
+function pillarGrid() {            // 14 × 34 art: a red temple pillar with gold bands
+  const G = grid(14, 34), P = { hi: "#c9493a", base: "#9a2f24", lo: "#5e1a14" };
+  for (let y = 4; y < 29; y++) for (let x = 3; x <= 10; x++) put(G, x, y, x <= 4 ? P.hi : x >= 9 ? P.lo : P.base);
+  for (const y of [5, 6, 26, 27]) for (let x = 2; x <= 11; x++) put(G, x, y, x <= 4 ? "#ffe07a" : x >= 9 ? "#a8741e" : "#e0b040");
+  for (let y = 1; y < 4; y++) for (let x = 1; x <= 12; x++) put(G, x, y, y === 1 ? "#ffe07a" : x >= 10 ? "#a8741e" : "#e0b040");
+  for (let y = 29; y < 32; y++) for (let x = 1; x <= 12; x++) put(G, x, y, x <= 3 ? "#8a7a68" : x >= 10 ? "#4a3e34" : "#6a5c4e");
+  shadow(G, 9, 32.4, 7, 1.4);
+  return G;
+}
+function torchGrid() {             // 8 × 20 art
+  const G = grid(8, 20);
+  for (let y = 7; y < 18; y++) { put(G, 3, y, "#6a4a30"); put(G, 4, y, "#3e2a1c"); }
+  for (let x = 1; x <= 6; x++) put(G, x, 7, "#a8741e");
+  const fl = [[3, 1], [4, 2], [2, 3], [3, 3], [4, 3], [5, 4], [2, 4], [3, 4], [4, 4], [2, 5], [3, 5], [4, 5], [5, 5], [3, 6], [4, 6]];
+  for (const [x, y] of fl) put(G, x, y, y < 3 ? "#fff2a0" : y < 5 ? "#ffc040" : "#ff7a1a");
+  shadow(G, 4.5, 18.4, 3, 1);
+  return G;
+}
+function scorchGrid() {            // 48 × 24 art: burnt patch on the floor, dithered edge
+  const G = grid(48, 24);
+  for (let y = 0; y < 24; y++) for (let x = 0; x < 48; x++) {
+    const nx = (x + 0.5 - 24) / 24, ny = (y + 0.5 - 12) / 12, d = nx * nx + ny * ny;
+    if (d < 0.55 || (d < 1 && (x + y) % 2 === 0 && R() < 1.2 - d)) put(G, x, y, d < 0.3 ? "rgba(10,4,2,0.55)" : "rgba(20,8,4,0.38)");
+  }
+  return G;
+}
+// smooth textures for the glow (the one thing that is never pixelated)
+function softTex(scene, key, size, stops) {
+  const cv = document.createElement("canvas"); cv.width = cv.height = size;
+  const ctx = cv.getContext("2d"), g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  stops.forEach(([o, a]) => g.addColorStop(o, `rgba(255,255,255,${a})`));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, size, size);
+  scene.textures.addCanvas(key, cv).setFilter(Phaser.Textures.FilterMode.LINEAR);
+}
+
+// ---------------------------------------------------------------- the scene
+let game, scene, wantCount = 12, fireMode = "glow", paused = false, artMode = "64";
+let DROP = null;                     // a PNG dragged in: {walk, burn} in the same shape as ART entries
+const S = [];                        // skeletons: {x,y,sp,stop,ph,alive,burn,respawn,bob,f,helm}
+const bits = [], nums = [], zones = [], balls = [], floats = [];
+let flash, flashT = { x: 0, y: 0 }, throwT = 0, nextThrow = 0.6, kills = 0, frameN = 0;
+let FK = null;                       // funny kills engine (funny-kills.js)
+const OUTFIT_ORDER = ["bolt_fur", "shorts", "shirt", "bolt_collar", "scarf", "prajied", "headband"];   // bottom first
+const OUTFIT_NAMES = { bolt_fur: "⚡ Fur bolt", shorts: "Muay Thai shorts", shirt: "Songkran shirt", bolt_collar: "⚡ Collar tag",
+                       scarf: "Pha khao ma scarf", prajied: "Prajied armband", headband: "Headband" };
+
+class Style extends Phaser.Scene {
+  preload() {
+    this.load.atlas("skel", ARTDIR + "skeletons.png", ARTDIR + "skeletons.json");
+    this.load.atlas("flash", ARTDIR + "flash.png", ARTDIR + "flash.json");
+    this.load.atlas("funny", ARTDIR + "funny.png", ARTDIR + "funny.json");
+    this.load.on("loaderror", f => { document.getElementById("fps").textContent = `Missing ${f.src}: run assets\\build_art.bat`; });
+  }
+  create() {
+    scene = this;
+    const s = this;
+    readArt("skel"); readArt("flash");
+    sheet(s, "skelv1", [["a", skelGrid(BONE, 0)], ["b", skelGrid(BONE, 1)], ["ha", skelGrid(BONE, 0, 1)], ["hb", skelGrid(BONE, 1, 1)], ["burn", skelGrid(BURN, 0)]]);
+    sheet(s, "dig", DIGITS.map((_, d) => ["" + d, digitGrid(d, "#ffd65a")]));
+    sheet(s, "digw", DIGITS.map((_, d) => ["" + d, digitGrid(d, "#ffffff")]));
+    sheet(s, "floor", [["f", floorTile()]]);
+    sheet(s, "walk", [["w", walkTile()]]);
+    sheet(s, "pillar", [["p", pillarGrid()]]);
+    sheet(s, "torch", [["t", torchGrid()]]);
+    sheet(s, "scorch", [["s", scorchGrid()]]);
+    const px = grid(3, 3); for (let i = 0; i < 9; i++) px.c[i] = "#ffffff"; sheet(s, "px", [["p", px]]);
+    const pring = grid(40, 40);
+    for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) { const d = Math.hypot(x + 0.5 - 20, y + 0.5 - 20); if (d > 17 && d < 19.5) put(pring, x, y, "#ffffff"); }
+    sheet(s, "pring", [["r", pring]]);
+    softTex(s, "glow", 128, [[0, 1], [0.22, 0.65], [0.55, 0.16], [1, 0]]);
+    softTex(s, "ring", 128, [[0, 0], [0.68, 0], [0.84, 0.85], [0.92, 0.3], [1, 0]]);
+
+    s.floor = s.add.tileSprite(0, 0, 10, 10, "floor", "f").setOrigin(0).setDepth(0);
+    s.walk = s.add.tileSprite(0, 0, 128, 10, "walk", "w").setOrigin(0.5, 0).setDepth(0.1);
+    s.props = s.add.group(); s.lights = [];
+    s.scorch = s.add.layer().setDepth(0.5);
+    s.pools = s.add.layer().setDepth(1);                         // light on the floor (glow)
+    s.skelB = s.add.blitter(0, 0, "skel").setDepth(2);          // v2, every size and variant in one texture
+    s.skelV1 = s.add.blitter(0, 0, "skelv1").setDepth(2);       // the old one, for comparison
+    s.skelDrop = null;                                          // a dropped PNG, made on demand
+    // Flash carries a little light: a warm pool over the crowd around him, so he is found at once at 10k
+    s.halo = s.add.image(0, 0, "glow").setBlendMode("ADD").setTint(0xffe2b0).setScale(1.15).setAlpha(0.42).setDepth(2.5);
+    const F = ART.flash;
+    flash = s.add.image(0, 0, "flash", F.frames[0]).setOrigin(F.feet[0] / F.size[0], F.feet[1] / F.size[1]).setDepth(3);
+    // outfit layers: same frame size and feet as Flash, drawn over him with the same frame name
+    s.outfits = OUTFIT_ORDER.filter(n => ART["flash_" + n]).map((n, i) => {
+      const L = ART["flash_" + n];
+      const im = s.add.image(0, 0, "flash", L.frames[0]).setOrigin(L.feet[0] / L.size[0], L.feet[1] / L.size[1]).setDepth(3.01 + i * 0.001).setVisible(false);
+      im._name = n; return im;
+    });
+    outfitButtons();
+    // funny kills: shadows under the skeletons, the rest just over them
+    s.funShadow = s.add.blitter(0, 0, "funny").setDepth(1.9);
+    s.funB = s.add.blitter(0, 0, "funny").setDepth(2.6);
+    const ftx = s.textures.get("funny"), fframes = {};
+    for (const n of ftx.getFrameNames()) { const f = ftx.get(n); fframes[n] = { frame: { w: f.width, h: f.height } }; }
+    FK = new FunnyKills({ meta: ftx.customData.meta, frames: fframes }, funnyHooks());
+    funnyButtons();
+    s.dropOne = null;
+    s.bitsB = s.add.blitter(0, 0, "skel").setDepth(4);
+    // flames: smooth glow (ADD) or chunky pixels, same motion so the comparison is fair
+    const flameCfg = (tex, frame) => ({
+      frame, emitting: false, lifespan: { min: 380, max: 760 }, speedX: { min: -22, max: 22 }, speedY: { min: -80, max: -30 },
+      scale: tex === "glow" ? { start: 0.42, end: 0.06 } : { start: 1, end: 1 }, alpha: { start: 0.95, end: 0 },
+      color: [0xfff3b0, 0xffbe3a, 0xff6a1a, 0x9a1c0a], colorEase: "quad.out", blendMode: tex === "glow" ? "ADD" : "NORMAL", maxAliveParticles: 900,
+    });
+    const emberCfg = (tex, frame) => ({
+      frame, emitting: false, lifespan: { min: 600, max: 1300 }, speed: { min: 40, max: 170 }, gravityY: -50,
+      scale: tex === "glow" ? { start: 0.09, end: 0.02 } : { start: 1, end: 1 }, alpha: { start: 1, end: 0 },
+      color: [0xffffff, 0xffd060, 0xff7020], blendMode: tex === "glow" ? "ADD" : "NORMAL", maxAliveParticles: 500,
+    });
+    s.fx = {
+      glow: { flame: s.add.particles(0, 0, "glow", flameCfg("glow")).setDepth(5), ember: s.add.particles(0, 0, "glow", emberCfg("glow")).setDepth(5) },
+      pixel: { flame: s.add.particles(0, 0, "px", flameCfg("px", "p")).setDepth(5), ember: s.add.particles(0, 0, "px", emberCfg("px", "p")).setDepth(5) },
+    };
+    s.numB = s.add.blitter(0, 0, "dig").setDepth(6);
+    // the dusk: dark edges (a soft oval stretched over the screen), so the middle and the fire carry the light
+    const vc = document.createElement("canvas"); vc.width = vc.height = 64;
+    const vx = vc.getContext("2d"), vg = vx.createRadialGradient(32, 29, 14, 32, 29, 46);
+    vg.addColorStop(0, "rgba(8,4,12,0)"); vg.addColorStop(1, "rgba(8,4,12,0.7)"); vx.fillStyle = vg; vx.fillRect(0, 0, 64, 64);
+    s.textures.addCanvas("vig", vc).setFilter(Phaser.Textures.FilterMode.LINEAR);
+    s.vig = s.add.image(0, 0, "vig").setOrigin(0).setDepth(7);
+    s.hud = s.add.blitter(0, 0, "digw").setDepth(8);
+    s.hudIcon = s.add.image(0, 0, "skel", "bit_skull/a").setOrigin(0).setDepth(8);
+    s.scale.on("resize", () => layout());
+    layout();
+    setCount(wantCount);
+  }
+  update(_, ms) {
+    const fps = this.game.loop.actualFps;
+    if (++frameN % 20 === 0) document.getElementById("fps").textContent =
+      `${fps.toFixed(0)} FPS · ${S.filter(k => k.alive).length.toLocaleString()} skeletons · ${kills.toLocaleString()} burnt`;
+    if (paused) return;
+    step(Math.min(ms / 1000, 0.05));
+  }
+}
+
+function W() { return scene.scale.width; } function H() { return scene.scale.height; }
+function layout() {
+  const s = scene, w = W(), h = H();
+  s.floor.setSize(w, h);
+  s.walk.setPosition(Math.round(w / 2 / PX) * PX, 0).setSize(128, h);
+  s.props.clear(true, true); s.lights.forEach(l => l.destroy()); s.lights = [];
+  // pillars down both sides, a torch between each pair
+  for (let y = 70, i = 0; y < h + 40; y += 200, i++) for (const x of [26, w - 26]) {
+    s.props.add(s.add.image(Math.round(x), y, "pillar", "p").setOrigin(0.5, 1).setDepth(1.5));
+    const ty = y + 100;
+    if (ty < h - 20) {
+      s.props.add(s.add.image(Math.round(x), ty, "torch", "t").setOrigin(0.5, 1).setDepth(1.5));
+      const l = s.add.image(x, ty - 30, "glow").setBlendMode("ADD").setTint(0xff9a3a).setScale(1.4).setAlpha(0.32).setDepth(1);
+      l._k = R() * 10; s.lights.push(l);
+    }
+  }
+  s.vig.setDisplaySize(w, h);
+  if (!flashT.x || flash.x > w || flash.y > h) { flash.setPosition(Math.round(w / 2), Math.round(h * 0.42)); flashT = { x: flash.x, y: flash.y }; }
+  s.hudIcon.setPosition(10, 12);
+}
+
+// ---------------------------------------------------------------- skeletons
+function edgePoint() {
+  const w = W(), h = H(), e = R() * 4 | 0;
+  return e === 0 ? [rr(0, w), -20] : e === 1 ? [w + 20, rr(0, h)] : e === 2 ? [rr(0, w), h + 30] : [-20, rr(0, h)];
+}
+function spawn(k, scatter) {
+  if (scatter) {
+    const a = R() * Math.PI * 2, d = rr(110, Math.max(W(), H()) * 0.75);
+    k.x = flash.x + Math.cos(a) * d; k.y = flash.y + Math.sin(a) * d * 0.9;
+  } else [k.x, k.y] = edgePoint();
+  k.alive = true; k.burn = 0; k.ph = R() * 2; k.sp = rr(22, 40); k.stop = rr(32, 42) + (S.length > 500 ? R() * 30 : 0);
+  k.helm = R() < 0.1; k.f = ""; k.bob.visible = true;
+  // which art this one wears (split mode: the 16s come from the left, the 20s from the right)
+  k.L = artMode === "v1" ? { walk: k.helm ? V1.guard : V1.walk, burn: V1.burn }
+      : artMode === "drop" && DROP ? DROP
+      : look(artMode === "split" ? (k.x < flash.x ? 16 : 20) : +artMode || 64, k.helm);
+  // taller skeletons stop further out, so their heads don't crowd over Flash
+  k.stop *= Math.max(1, k.L.walk.size[1] / 42);
+}
+function blitterFor() { return artMode === "v1" ? scene.skelV1 : artMode === "drop" && DROP ? scene.skelDrop : scene.skelB; }
+function setCount(n) {
+  wantCount = n;
+  for (const b of [scene.skelB, scene.skelV1, scene.skelDrop]) if (b) b.clear();
+  S.length = 0;
+  const B = blitterFor();
+  for (let i = 0; i < n; i++) { const k = { bob: B.create(0, 0, B === scene.skelV1 ? "a" : undefined) }; spawn(k, true); S.push(k); }
+}
+const BITS = ["bit_skull", "bit_bone", "bit_rib", "bit_jaw"];
+function kill(k) {
+  k.alive = false; k.bob.visible = false; k.respawn = rr(0.3, 1.6); kills++;
+  if (FK && FK.maybe({ x: k.x, y: k.y, flip: k.bob.flipX })) { k.respawn = rr(1.5, 2.5); return; }   // a funny one took it
+  const n = bits.length < 520 ? 3 + (R() * 3 | 0) : 0;
+  for (let i = 0; i < n; i++) {
+    const a = R() * Math.PI * 2, v = rr(40, 120);
+    const B = ART[BITS[i === 0 ? 0 : 1 + (R() * 3 | 0)]];
+    bits.push({ bob: scene.bitsB.create(0, 0, B.frames[0]), ox: B.size[0] >> 1, oy: B.size[1] >> 1, x: k.x, y: k.y - 8, z: 6, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.6, vz: rr(80, 170), t: 0 });
+  }
+  if (nums.length < 30) number(k.x + rr(-6, 6), k.y - 34, 12 + (R() * 40 | 0));
+}
+function number(x, y, v) {
+  const s = "" + v, bobs = [...s].map((d, i) => scene.numB.create(0, 0, d));
+  nums.push({ bobs, x: Math.round(x - s.length * 4), y, t: 0 });
+}
+
+// ---------------------------------------------------------------- fire
+function throwFire() {
+  // aim at a crowd: the closest of a few random skeletons that aren't right on top of him
+  let best = null, bd = 1e9;
+  for (let i = 0; i < 40 && S.length; i++) {
+    const k = S[R() * S.length | 0]; if (!k.alive || k.burn) continue;
+    const d = Math.hypot(k.x - flash.x, k.y - flash.y);
+    if (d > 70 && d < bd && k.x > 0 && k.y > 0 && k.x < W() && k.y < H()) { bd = d; best = k; }
+  }
+  const tx = best ? best.x : flash.x + rr(-140, 140), ty = best ? best.y - 6 : flash.y + rr(-160, 120);
+  throwT = 0.28; flash.setFlipX(tx < flash.x);
+  const g = fireMode === "glow";
+  const sx = flash.x + (tx < flash.x ? -18 : 18), sy = flash.y - 32;
+  const core = scene.add.image(sx, sy, g ? "glow" : "px", g ? undefined : "p").setDepth(5);
+  if (g) core.setBlendMode("ADD").setTint(0xffd070).setScale(0.32); else core.setTint(0xffc040).setScale(2);
+  const halo = g ? scene.add.image(sx, sy, "glow").setBlendMode("ADD").setTint(0xff6a1a).setScale(0.8).setAlpha(0.7).setDepth(4.9) : null;
+  balls.push({ core, halo, sx, sy, tx, ty, t: 0, T: 0.42, g });
+}
+function boom(x, y, g) {
+  const fx = scene.fx[g ? "glow" : "pixel"];
+  fx.flame.emitParticleAt(x, y, g ? 34 : 22);
+  fx.ember.emitParticleAt(x, y, g ? 22 : 14);
+  const sc = scene.add.image(Math.round(x / PX) * PX, Math.round(y / PX) * PX, "scorch", "s").setAlpha(0.9);
+  scene.scorch.add(sc);
+  scene.tweens.add({ targets: sc, alpha: 0, delay: 2600, duration: 1400, onComplete: () => sc.destroy() });
+  if (g) {
+    const pool = scene.add.image(x, y, "glow").setBlendMode("ADD").setTint(0xff8a2a).setScale(3.4).setAlpha(0.55);
+    scene.pools.add(pool);
+    scene.tweens.add({ targets: pool, alpha: 0.12, scale: 2.6, duration: 2400, ease: "quad.out", onComplete: () => scene.tweens.add({ targets: pool, alpha: 0, duration: 500, onComplete: () => pool.destroy() }) });
+    const ring = scene.add.image(x, y, "ring").setBlendMode("ADD").setTint(0xffc060).setScale(0.2).setAlpha(0.9).setDepth(5);
+    scene.tweens.add({ targets: ring, scale: 1.25, alpha: 0, duration: 380, ease: "quad.out", onComplete: () => ring.destroy() });
+  } else {
+    const ring = scene.add.image(Math.round(x), Math.round(y), "pring", "r").setTint(0xffa040).setDepth(5);
+    scene.tweens.add({ targets: ring, scale: 1.6, alpha: 0, duration: 380, onComplete: () => ring.destroy() });
+  }
+  zones.push({ x, y, r: 54, t: 0, T: 2.6 });
+  // the word, in the arena, in the real font
+  if (!floats.length) {
+    const t = scene.add.text(x, y - 46, "ไฟ!", { fontFamily: '"Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif', fontStyle: "700", fontSize: "24px", color: "#fff4d0", stroke: "#2a0e06", strokeThickness: 5, resolution: Math.max(2, devicePixelRatio || 1) })
+      .setOrigin(0.5).setDepth(6.5);
+    t.texture.setFilter(Phaser.Textures.FilterMode.LINEAR);
+    floats.push({ t, life: 0 });
+  }
+}
+
+// ---------------------------------------------------------------- one frame
+function step(dt) {
+  const s = scene, t = s.time.now / 1000, w = W(), h = H();
+  // Flash wanders a little so he isn't a statue; never far from the middle
+  if (R() < dt / 2.8) flashT = { x: w / 2 + rr(-w * 0.18, w * 0.18), y: h * 0.42 + rr(-h * 0.1, h * 0.1) };
+  const dx = flashT.x - flash.x, dy = flashT.y - flash.y, d = Math.hypot(dx, dy);
+  if (d > 2) { flash.x += dx / d * 34 * dt; flash.y += dy / d * 34 * dt; if (!throwT) flash.setFlipX(dx < 0); }
+  throwT = Math.max(0, throwT - dt);
+  const fname = throwT ? "throw1" : (Math.floor(t * 2.4) % 2 ? "idle2" : "idle1");
+  flash.setFrame("flash/" + fname);
+  flash.setPosition(Math.round(flash.x), Math.round(flash.y));
+  for (const o of s.outfits) if (o.visible) o.setFrame(`flash_${o._name}/${fname}`).setFlipX(flash.flipX).setPosition(flash.x, flash.y);
+  s.halo.setPosition(flash.x, flash.y - 16);
+  if (s.dropOne) s.dropOne.setPosition(Math.round(flash.x) + 56, Math.round(flash.y));   // a dropped PNG stands next to him
+  if ((nextThrow -= dt) <= 0) { throwFire(); nextThrow = 1.5; }
+
+  // skeletons shuffle towards him
+  const fx = flash.x, fy = flash.y;
+  for (const k of S) {
+    if (!k.alive) { if ((k.respawn -= dt) <= 0) spawn(k, false); continue; }
+    let A;
+    if (k.burn > 0) { k.burn -= dt; if (k.burn <= 0) { kill(k); continue; } A = k.L.burn; k.x += rr(-30, 30) * dt; k.ph += dt; }
+    else {
+      const ex = fx - k.x, ey = fy - k.y, dd = Math.hypot(ex, ey) || 1;
+      if (dd > k.stop) { k.x += ex / dd * k.sp * dt; k.y += ey / dd * k.sp * dt; }
+      k.ph += dt * (dd > k.stop ? 1 : 0.4);
+      A = k.L.walk;
+      k.bob.flipX = ex < 0;
+    }
+    const f = A.frames[(k.ph * A.fps | 0) % A.frames.length];
+    if (f !== k.f) { k.bob.setFrame(f); k.f = f; }
+    // k.x, k.y is where the feet are; the JSON says where the feet sit in the frame (mirrored when flipped)
+    k.bob.x = Math.round(k.x) - (k.bob.flipX ? A.size[0] - A.feet[0] : A.feet[0]); k.bob.y = Math.round(k.y) - A.feet[1];
+    k.bob._fy = k.y;
+  }
+  if (frameN % 6 === 0) blitterFor().children.list.sort((a, b) => a._fy - b._fy);   // nearer ones in front
+
+  // fireballs in flight
+  for (let i = balls.length - 1; i >= 0; i--) {
+    const b = balls[i]; b.t += dt; const k = Math.min(1, b.t / b.T);
+    const x = b.sx + (b.tx - b.sx) * k, y = b.sy + (b.ty - b.sy) * k - Math.sin(k * Math.PI) * 40;
+    b.core.setPosition(x, y); if (b.halo) b.halo.setPosition(x, y);
+    const em = scene.fx[b.g ? "glow" : "pixel"].flame; em.emitParticleAt(x, y, b.g ? 2 : 1);
+    if (k >= 1) { b.core.destroy(); if (b.halo) b.halo.destroy(); balls.splice(i, 1); boom(b.tx, b.ty, b.g); }
+  }
+  // burning ground: flames keep coming, skeletons inside catch fire one after another
+  for (let i = zones.length - 1; i >= 0; i--) {
+    const z = zones[i]; z.t += dt;
+    if (z.t > z.T) { zones.splice(i, 1); continue; }
+    const g = fireMode === "glow", em = scene.fx[g ? "glow" : "pixel"].flame;
+    const n = Math.max(1, Math.round((g ? 46 : 28) * dt * (1 - z.t / z.T * 0.6)));
+    for (let j = 0; j < n; j++) { const a = R() * 6.283, r = Math.sqrt(R()) * z.r; em.emitParticleAt(z.x + Math.cos(a) * r, z.y + Math.sin(a) * r * 0.6); }
+    for (const k of S) if (k.alive && !k.burn) {
+      const ex = k.x - z.x, ey = (k.y - z.y) / 0.6;
+      if (ex * ex + ey * ey < z.r * z.r && R() < dt * 4) k.burn = rr(0.22, 0.5);
+    }
+  }
+  // bones pop out and bounce once
+  for (let i = bits.length - 1; i >= 0; i--) {
+    const b = bits[i]; b.t += dt;
+    b.x += b.vx * dt; b.y += b.vy * dt; b.vz -= 520 * dt; b.z += b.vz * dt;
+    if (b.z < 0) { b.z = 0; b.vz = -b.vz * 0.35; b.vx *= 0.5; b.vy *= 0.5; }
+    b.bob.x = Math.round(b.x) - b.ox; b.bob.y = Math.round(b.y - b.z) - b.oy;
+    b.bob.alpha = b.t > 0.7 ? Math.max(0, 1 - (b.t - 0.7) / 0.35) : 1;
+    if (b.t > 1.05) { b.bob.destroy(); bits.splice(i, 1); }
+  }
+  // funny kills
+  if (FK) { FK.update(dt); FK.renderTo(s.funShadow, s.funB); }
+  // damage numbers rise
+  for (let i = nums.length - 1; i >= 0; i--) {
+    const n = nums[i]; n.t += dt;
+    const y = Math.round(n.y - 22 * Math.min(1, n.t / 0.5)), a = n.t > 0.55 ? Math.max(0, 1 - (n.t - 0.55) / 0.25) : 1;
+    n.bobs.forEach((b, j) => { b.x = n.x + j * 8; b.y = y; b.alpha = a; });
+    if (n.t > 0.8) { n.bobs.forEach(b => b.destroy()); nums.splice(i, 1); }
+  }
+  for (let i = floats.length - 1; i >= 0; i--) {
+    const f = floats[i]; f.life += dt;
+    f.t.y -= (REDUCE ? 0 : 26) * dt; f.t.setAlpha(f.life > 0.7 ? Math.max(0, 1 - (f.life - 0.7) / 0.3) : 1);
+    if (f.life > 1) { f.t.destroy(); floats.splice(i, 1); }
+  }
+  // torches flicker (steady with "reduce motion")
+  for (const l of s.lights) l.setAlpha(REDUCE ? 0.32 : 0.3 + Math.sin(t * 7 + l._k) * 0.04 + Math.sin(t * 13.3 + l._k * 2) * 0.03);
+  // HUD: the kill count in pixel digits
+  s.hud.clear(); [...String(kills)].forEach((d, i) => s.hud.create(30 + i * 10, 12, d));
+}
+
+// ---------------------------------------------------------------- outfits and funny kills
+function outfitButtons() {
+  const box = document.getElementById("outfits"); box.innerHTML = "";
+  for (const o of scene.outfits) {
+    const b = document.createElement("button"); b.textContent = OUTFIT_NAMES[o._name] || o._name;
+    b.onclick = () => { o.setVisible(!o.visible); b.classList.toggle("on", o.visible); };
+    box.appendChild(b);
+  }
+}
+function funnyHooks() {
+  return {
+    flash: () => flash,
+    swat: dir => { throwT = 0.24; flash.setFlipX(dir < 0); },
+    // a skeleton on the other side of Flash for the swatted skull to hit
+    findTarget: (fx, fy, kx, ky) => {
+      let best = null, bd = 1e9;
+      for (const k of S) {
+        if (!k.alive || (k.x - fx) * (kx - fx) >= 0) continue;
+        const d = Math.hypot(k.x - fx, k.y - fy);
+        if (d > 36 && d < 220 && d < bd && k.x > 0 && k.y > 0 && k.x < W() && k.y < H()) { bd = d; best = k; }
+      }
+      return best && { x: best.x, y: best.y, flip: best.bob.flipX, get alive() { return best.alive; }, k: best };
+    },
+    killTarget: t => { const k = t.k; if (!k.alive) return false; k.alive = false; k.bob.visible = false; k.respawn = rr(0.3, 1.6); kills++; return true; },
+    light: (x, y, kind) => {
+      const b = kind === "boom", g = scene.add.image(x, y, "glow").setBlendMode("ADD").setTint(0xffe1aa).setScale(b ? 0.8 : 0.42).setAlpha(0.9).setDepth(5);
+      scene.tweens.add({ targets: g, alpha: 0, scale: g.scale * 1.4, duration: b ? 320 : 220, onComplete: () => g.destroy() });
+    },
+  };
+}
+function funnyButtons() {
+  const box = document.getElementById("funnyNow"), info = document.getElementById("funnyInfo");
+  box.innerHTML = "";
+  for (const k of FunnyKills.SET) {
+    const b = document.createElement("button"); b.textContent = k.name; b.title = k.tier;
+    b.onclick = () => {
+      let best = null, bd = 1e9;
+      for (const s of S) if (s.alive) { const d = Math.hypot(s.x - flash.x, s.y - flash.y); if (d < bd) { bd = d; best = s; } }
+      if (!best) { info.textContent = "No skeleton to try it on."; return; }
+      if (!FK.start(k.id, { x: best.x, y: best.y, flip: best.bob.flipX })) { info.textContent = `${k.name} needs a skeleton on the other side of Flash: try 200.`; return; }
+      best.alive = false; best.bob.visible = false; best.respawn = rr(1.5, 2.5); kills++;
+      info.textContent = `${k.name} (${k.tier})`;
+    };
+    box.appendChild(b);
+  }
+}
+
+// ---------------------------------------------------------------- the panel
+function pick(groupId, attr, fn) {
+  const box = document.getElementById(groupId);
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    fn(b.dataset[attr]);
+  });
+}
+pick("modes", "m", m => { document.body.classList.remove("m-column", "m-phone", "m-full"); document.body.classList.add("m-" + m); refresh(); });
+pick("counts", "n", n => setCount(+n));
+pick("arts", "a", a => { artMode = a; setCount(wantCount); });
+pick("fires", "f", f => { fireMode = f; });
+pick("funnyMode", "fm", m => { if (FK) FK.mode = m; });
+document.getElementById("pause").onclick = e => { paused = !paused; e.target.textContent = paused ? "▶ Play" : "⏸ Pause"; };
+document.getElementById("hidePanel").onclick = () => { document.body.classList.add("panel-off"); refresh(); };
+document.getElementById("showPanel").onclick = () => { document.body.classList.remove("panel-off"); refresh(); };
+document.getElementById("cardBtn").onclick = e => { document.body.classList.toggle("no-card"); e.target.classList.toggle("on"); };
+// the frame changes size with the buttons, not the window: tell Phaser directly
+const frameEl = document.getElementById("frame");
+function refresh() { if (game && scene) game.scale.resize(frameEl.clientWidth, frameEl.clientHeight); }
+new ResizeObserver(() => refresh()).observe(frameEl);
+
+// ---------------------------------------------------------------- drop slot: test any PNG at real size
+// A plain PNG is either built art (already 2x: every 2x2 block is one colour) or raw art from
+// Aseprite/LibreSprite at 1x, which gets scaled up 2x here. A .json dropped with it (Phaser atlas,
+// like the ones build_art.py writes) turns it into an animated sheet.
+const dropInfo = document.getElementById("dropInfo");
+function isDoubled(cv) {
+  if (cv.width % 2 || cv.height % 2) return false;
+  const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data, w = cv.width;
+  for (let y = 0; y < cv.height; y += 2) for (let x = 0; x < w; x += 2) {
+    const i = (y * w + x) * 4;
+    for (const j of [i + 4, i + w * 4, i + w * 4 + 4]) for (let c = 0; c < 4; c++) if (d[i + c] !== d[j + c]) return false;
+  }
+  return true;
+}
+function feetOf(cv, fx = 0, fy = 0, fw = cv.width, fh = cv.height) {     // bottom-centre of what's drawn
+  const d = cv.getContext("2d").getImageData(fx, fy, fw, fh).data;
+  for (let y = fh - 1; y >= 0; y--) {
+    let a = -1, b = -1;
+    for (let x = 0; x < fw; x++) if (d[(y * fw + x) * 4 + 3] > 200) { if (a < 0) a = x; b = x; }
+    if (a >= 0) return [Math.round((a + b + 1) / 2), y + 1];
+  }
+  return [fw >> 1, fh];
+}
+function clearDrop() {
+  const s = scene;
+  if (artMode === "drop") { artMode = "64"; document.querySelectorAll("#arts button").forEach(b => b.classList.toggle("on", b.dataset.a === "64")); }
+  if (s.dropOne) { s.dropOne.destroy(); s.dropOne = null; }
+  if (s.skelDrop) { s.skelDrop.destroy(); s.skelDrop = null; }
+  if (s.textures.exists("drop")) s.textures.remove("drop");
+  DROP = null;
+}
+async function dropFiles(list) {
+  const files = [...list], png = files.find(f => /\.png$/i.test(f.name)), js = files.find(f => /\.json$/i.test(f.name));
+  if (!png) { dropInfo.textContent = "That wasn't a PNG."; return; }
+  const img = new Image();
+  img.src = URL.createObjectURL(png);
+  try { await img.decode(); } catch { dropInfo.textContent = "Couldn't read that PNG."; return; }
+  let cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height;
+  cv.getContext("2d", { willReadFrequently: true }).drawImage(img, 0, 0);
+  let atlas = null;
+  if (js) try { atlas = JSON.parse(await js.text()); if (!atlas.frames) atlas = null; } catch { atlas = null; }
+  const doubled = atlas ? true : isDoubled(cv);
+  if (!doubled) {                                        // raw 1x art: draw every pixel as 2x2
+    const big = document.createElement("canvas"); big.width = cv.width * PX; big.height = cv.height * PX;
+    const c = big.getContext("2d", { willReadFrequently: true }); c.imageSmoothingEnabled = false; c.drawImage(cv, 0, 0, big.width, big.height); cv = big;
+  }
+  const wasHorde = artMode === "drop";
+  clearDrop();
+  const s = scene;
+  let spr;
+  if (atlas) {
+    s.textures.addAtlas("drop", cv, atlas);
+    const meta = atlas.meta && atlas.meta.sprites, names = meta ? Object.keys(meta) : [];
+    const pickName = names.find(n => meta[n].kind === "skeleton" && !/_burn$/.test(n)) || names.find(n => meta[n].frames.length > 1) || names[0];
+    if (pickName) spr = meta[pickName];
+    else {                                               // a plain atlas: every frame, in name order
+      const frames = Object.keys(Array.isArray(atlas.frames) ? Object.fromEntries(atlas.frames.map(f => [f.filename, f])) : atlas.frames).sort();
+      const f0 = s.textures.getFrame("drop", frames[0]);
+      spr = { frames, size: [f0.width, f0.height], feet: feetOf(cv, f0.cutX, f0.cutY, f0.width, f0.height), fps: 7 };
+    }
+  } else {
+    s.textures.addCanvas("drop", cv).add("one", 0, 0, 0, cv.width, cv.height);
+    spr = { frames: ["one"], size: [cv.width, cv.height], feet: feetOf(cv), fps: 1 };
+  }
+  DROP = { walk: spr, burn: spr };
+  s.skelDrop = s.add.blitter(0, 0, "drop").setDepth(2);
+  const art = spr.art ? `${spr.art[0]}×${spr.art[1]} art px before outline and shadow` : `${spr.size[0] / PX}×${spr.size[1] / PX} art px`;
+  dropInfo.innerHTML = `<b>${png.name.replace(/[<&]/g, "")}</b>: ${spr.size[0]}×${spr.size[1]} on screen (${art}), ` +
+    (atlas ? `atlas with ${spr.frames.length} frame(s)` : doubled ? "already 2×" : "raw art, drawn 2×");
+  document.getElementById("dropBtns").style.display = "";
+  if (wasHorde) { artMode = "drop"; setCount(wantCount); } else placeDropOne();
+}
+function placeDropOne() {
+  const s = scene; if (!DROP) return;
+  if (s.dropOne) s.dropOne.destroy();
+  const A = DROP.walk;
+  s.dropOne = s.add.image(0, 0, "drop", A.frames[0]).setOrigin(A.feet[0] / A.size[0], A.feet[1] / A.size[1]).setDepth(3);
+  s.dropOne._A = A;
+}
+document.getElementById("dropOne").onclick = placeDropOne;
+document.getElementById("dropHorde").onclick = () => { if (!DROP) return; artMode = "drop"; document.querySelectorAll("#arts button").forEach(b => b.classList.remove("on")); setCount(wantCount); };
+document.getElementById("dropClear").onclick = () => { const h = artMode === "drop"; clearDrop(); dropInfo.textContent = ""; document.getElementById("dropBtns").style.display = "none"; if (h) setCount(wantCount); };
+let dragN = 0;
+addEventListener("dragenter", e => { if (e.dataTransfer && [...e.dataTransfer.types].includes("Files")) { dragN++; document.body.classList.add("dragging"); } });
+addEventListener("dragleave", () => { if (--dragN <= 0) { dragN = 0; document.body.classList.remove("dragging"); } });
+addEventListener("dragover", e => e.preventDefault());
+addEventListener("drop", e => { e.preventDefault(); dragN = 0; document.body.classList.remove("dragging"); if (e.dataTransfer.files.length && scene) dropFiles(e.dataTransfer.files); });
+
+// Thai on a pixel grid, to show why the words keep a real font
+function pixelThai() {
+  const cv = document.getElementById("pxthai"), small = document.createElement("canvas");
+  small.width = 104; small.height = 18;
+  const c = small.getContext("2d"); c.fillStyle = "#121318"; c.fillRect(0, 0, 104, 18);
+  c.fillStyle = "#e8eaee"; c.font = '9px "Noto Sans Thai", Tahoma, sans-serif'; c.textBaseline = "middle"; c.fillText("ไฟไหม้ · เปลี่ยน · ผู้หญิง", 1, 10);
+  // threshold to hard pixels, like a pixel font would
+  const im = c.getImageData(0, 0, 104, 18);
+  for (let i = 0; i < im.data.length; i += 4) { const v = im.data[i] > 110 ? 232 : 18; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; }
+  c.putImageData(im, 0, 0);
+  cv.width = 104 * 3; cv.height = 18 * 3;
+  const C = cv.getContext("2d"); C.imageSmoothingEnabled = false; C.drawImage(small, 0, 0, cv.width, cv.height);
+}
+
+document.fonts.load('700 24px "Noto Sans Thai"').catch(() => {}).then(() => document.fonts.load('400 9px "Noto Sans Thai"')).catch(() => {}).finally(() => {
+  pixelThai();
+  game = new Phaser.Game({
+    type: Phaser.AUTO, parent: "frame", backgroundColor: "#1a120e", pixelArt: true, roundPixels: true,
+    scale: { mode: Phaser.Scale.RESIZE, width: "100%", height: "100%" },
+    scene: Style, banner: false,
+  });
+  window.styleTest = { setCount, get kills() { return kills; }, fire: f => { fireMode = f; }, game: () => game,
+    art: a => { artMode = a; setCount(wantCount); }, drop: files => dropFiles(files), get art_() { return ART; } };
+});
+})();
+</script>
+</body>
+</html>

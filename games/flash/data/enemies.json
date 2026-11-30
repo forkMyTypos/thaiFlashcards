@@ -1,7 +1,7 @@
 [
   {
     "id": "skeleton_grunt",
-    "name": "Grunt",
+    "name": "Basic Skellie",
     "base": "skeleton_basic",
     "role": "melee",
     "equipment_pool": [
@@ -17,7 +17,7 @@
   },
   {
     "id": "skeleton_archer",
-    "name": "Archer",
+    "name": "Archer Skellie",
     "base": "skeleton_basic",
     "role": "ranged",
     "equipment_pool": [
@@ -35,7 +35,7 @@
   },
   {
     "id": "skeleton_armoured",
-    "name": "Armoured",
+    "name": "Shield Skellie",
     "base": "skeleton_basic",
     "role": "tank",
     "equipment_pool": [
@@ -50,11 +50,13 @@
     "gold": 3,
     "spawn_weight": 3,
     "min_level": 8,
-    "description": "High HP and defence."
+    "description": "High HP and defence.",
+    "behaviour": "shield",
+    "front": 0.7
   },
   {
     "id": "skeleton_berserker",
-    "name": "Berserker",
+    "name": "Muay Thai Skellie",
     "base": "skeleton_basic",
     "role": "melee",
     "equipment_pool": [
@@ -68,11 +70,15 @@
     "gold": 3,
     "spawn_weight": 3,
     "min_level": 10,
-    "description": "Fast attacks, very angry."
+    "description": "Fast attacks, very angry.",
+    "behaviour": "lunge",
+    "lunge_range": 150,
+    "lunge_speed": 4,
+    "lunge_every": 2.6
   },
   {
     "id": "skeleton_mage",
-    "name": "Mage",
+    "name": "Lantern Bearer",
     "base": "skeleton_basic",
     "role": "caster",
     "equipment_pool": [
@@ -85,7 +91,11 @@
     "gold": 4,
     "spawn_weight": 2,
     "min_level": 15,
-    "description": "Ranged spell attacks."
+    "description": "Ranged spell attacks.",
+    "behaviour": "lantern",
+    "size": 1.3,
+    "light_radius": 140,
+    "light_damage": 0.35
   },
   {
     "id": "skeleton_elemental",
@@ -104,5 +114,194 @@
     "spawn_weight": 2,
     "min_level": 20,
     "description": "Special weapon with elemental effects."
+  },
+  {
+    "id": "skeleton_spear",
+    "name": "Spear Skellie",
+    "base": "skeleton_basic",
+    "role": "melee",
+    "equipment_pool": [
+      "rusty_sword"
+    ],
+    "armour_pool": [],
+    "xp": 6,
+    "gold": 1,
+    "spawn_weight": 4,
+    "min_level": 5,
+    "behaviour": "reach",
+    "reach": 34,
+    "description": "Pokes Flash from two body-widths away."
+  },
+  {
+    "id": "skeleton_firecracker",
+    "name": "Firecracker Skellie",
+    "base": "skeleton_basic",
+    "role": "melee",
+    "equipment_pool": [
+      "bone_club"
+    ],
+    "armour_pool": [],
+    "xp": 6,
+    "gold": 1,
+    "spawn_weight": 1.2,
+    "min_level": 7,
+    "behaviour": "firecracker",
+    "blast_radius": 70,
+    "blast_damage": 3,
+    "stat_modifiers": [
+      {
+        "stat": "movement_speed",
+        "op": "add_pct",
+        "value": 0.35
+      }
+    ],
+    "description": "Runs at Flash and goes off, taking its neighbours with it."
+  },
+  {
+    "id": "skeleton_dancer",
+    "name": "Dancing Skellie",
+    "base": "skeleton_basic",
+    "role": "support",
+    "equipment_pool": [
+      "bone_club"
+    ],
+    "armour_pool": [],
+    "xp": 8,
+    "gold": 2,
+    "spawn_weight": 1.5,
+    "min_level": 9,
+    "behaviour": "dance",
+    "dance_radius": 130,
+    "dance_speed": 1.35,
+    "description": "Its dance speeds up every skellie around it."
+  },
+  {
+    "id": "skeleton_vendor",
+    "name": "Street Vendor Skellie",
+    "base": "skeleton_basic",
+    "role": "tank",
+    "equipment_pool": [
+      "bone_club"
+    ],
+    "armour_pool": [
+      "bone_armour"
+    ],
+    "xp": 14,
+    "gold": 5,
+    "spawn_weight": 1,
+    "min_level": 12,
+    "behaviour": "cart",
+    "front": 0.75,
+    "food_drop": 0.5,
+    "stat_modifiers": [
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 1
+      },
+      {
+        "stat": "movement_speed",
+        "op": "add_pct",
+        "value": -0.3
+      }
+    ],
+    "description": "Pushes a food cart that blocks shots from the front. Drops a Thai dish."
+  },
+  {
+    "id": "skeleton_motorbike",
+    "name": "Motorbike Skellie",
+    "base": "skeleton_basic",
+    "role": "melee",
+    "equipment_pool": [
+      "rusty_sword"
+    ],
+    "armour_pool": [],
+    "xp": 16,
+    "gold": 5,
+    "spawn_weight": 0.6,
+    "min_level": 14,
+    "behaviour": "ride",
+    "stat_modifiers": [
+      {
+        "stat": "movement_speed",
+        "op": "add_pct",
+        "value": 1.6
+      },
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 0.8
+      }
+    ],
+    "description": "A ghost motorbike taxi in an orange vest. Zooms in, running over other skellies."
+  },
+  {
+    "id": "skeleton_gong",
+    "name": "Gong Carrier",
+    "base": "skeleton_basic",
+    "role": "tank",
+    "equipment_pool": [
+      "skull_mace"
+    ],
+    "armour_pool": [
+      "bone_armour"
+    ],
+    "xp": 30,
+    "gold": 10,
+    "spawn_weight": 0.35,
+    "min_level": 18,
+    "behaviour": "gong",
+    "size": 1.4,
+    "stun": 0.5,
+    "boom_radius": 120,
+    "stat_modifiers": [
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 3
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 0.5
+      },
+      {
+        "stat": "movement_speed",
+        "op": "add_pct",
+        "value": -0.25
+      }
+    ],
+    "description": "A gong strike stuns Flash for a moment. It booms when it dies."
+  },
+  {
+    "id": "skeleton_buffalo",
+    "name": "Buffalo Skellie",
+    "base": "skeleton_basic",
+    "role": "tank",
+    "equipment_pool": [
+      "skull_mace"
+    ],
+    "armour_pool": [],
+    "xp": 36,
+    "gold": 12,
+    "spawn_weight": 0.3,
+    "min_level": 22,
+    "behaviour": "charge",
+    "size": 1.45,
+    "charge_every": 5,
+    "charge_speed": 5,
+    "stat_modifiers": [
+      {
+        "stat": "max_hp",
+        "op": "add_pct",
+        "value": 4
+      },
+      {
+        "stat": "damage",
+        "op": "add_pct",
+        "value": 1
+      }
+    ],
+    "description": "Charges straight through the crowd, flattening skeletons."
   }
 ]

@@ -27,8 +27,8 @@
   {
     "id": "crossbow",
     "name": "Crossbow",
-    "damage": 8,
-    "cooldown": 0.65,
+    "damage": 11,
+    "cooldown": 0.5,
     "range": 450,
     "behaviour": "projectile",
     "targeting": "spread",
@@ -36,7 +36,7 @@
     "starting": true,
     "rarity": "common",
     "projectile_count": 1,
-    "pierce": 0,
+    "pierce": 1,
     "description": "One bolt, one target. Spreads shots so it never wastes bolts on doomed skeletons.",
     "special_upgrades": [
       "multi-shot",
@@ -122,7 +122,8 @@
     ],
     "tags": [
       "paws"
-    ]
+    ],
+    "hits": 2
   },
   {
     "id": "throwing_axe",
@@ -509,6 +510,35 @@
     ],
     "tags": [
       "paws"
+    ]
+  },
+  {
+    "id": "strike_ball",
+    "name": "Strike Ball",
+    "damage": 40,
+    "cooldown": 3.2,
+    "range": 1400,
+    "behaviour": "lane_ball",
+    "targeting": "densest_line",
+    "unlock_stage": 3,
+    "starting": false,
+    "rarity": "rare",
+    "projectile_count": 1,
+    "pierce": -1,
+    "knockback": 60,
+    "projectile_speed": 1500,
+    "ball_radius": 13,
+    "lane_width": 30,
+    "windup": 0.35,
+    "side_kick": 0.75,
+    "tags": [
+      "paws"
+    ],
+    "description": "Flash rolls a huge, heavy bowling ball down a thin lane. It never slows down and nothing in its line stays standing. Strike!",
+    "special_upgrades": [
+      "a second ball",
+      "a wider lane",
+      "flaming ball"
     ]
   }
 ]

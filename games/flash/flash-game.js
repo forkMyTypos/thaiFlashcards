@@ -15,7 +15,7 @@
   const TYPES = ["weapons", "stats_base", "enemies", "enemy_equipment", "reward_effects", "game_settings",
                  "enemy_scaling", "spawn_curve", "enemy_mix", "elite_modifiers", "upgrades", "items",
                  "passives", "rarities", "mega_waves", "icons", "spells", "status_effects", "bosses", "boss_schedule", "shop_stock",
-                 "tags", "kits", "evolutions", "locations"];
+                 "tags", "kits", "evolutions", "locations", "foods"];
   const SHARED = ["environments", "effects"];
 
   const PROJ_COLOUR = { returning_projectile: 0xf3ead2, explosive_projectile: 0xff8a3a, bouncing_projectile: 0x7ee0ff,
@@ -42,6 +42,8 @@
     if (!window.Phaser) await loadScript(opts.phaserUrl || base + "lib/phaser.min.js");
     if (!window.FlashSim) await loadScript(base + "flash-sim.js");
     if (!window.FlashLearn) await loadScript(base + "flash-learn.js").catch(() => {});
+    if (!window.FlashWorld) await loadScript(base + (opts.worldFile || "flash-world.js")).catch(() => {});
+    if (!window.FunnyKills) await loadScript(base + "funny-kills.js").catch(() => {});
     if (!document.querySelector('link[data-ftc]')) {
       const l = document.createElement("link"); l.rel = "stylesheet"; l.href = base + "flash-game.css"; l.dataset.ftc = "1"; document.head.append(l);
     }
@@ -196,12 +198,17 @@
       ["spell_fx", "Spell effects", "Spell casts, zones, summons and the shield (summons on screen per frame)", "event", true],
       ["status_tints", "Status tints", "Frozen / burning / poisoned / cursed skeletons change colour, Death Mark reticles", "event", true],
       ["study_bolts", "Study bolts", "A blue bolt strikes Flash for every study reward, and lightning flashes in his eyes", "event", true],
+      ["bone_explosions", "Bone explosions", "Skellies burst into their own spinning bones when they die (pop; a big boom for heavy hits)", "event", true],
+      ["funny_kills", "Funny kills", "Now and then a skellie near Flash dies in a funny way: headless wander, legs run off, banana peel, paw swat, durian drop", "event", true],
       ["flash_dash", "Flash dash", "Blue shockwave when the quiz streak reaches 5, 10, 15 …", "event", true],
       ["word_gems", "Word gems", "Thai / English word pairs to match in the arena (pairs spawned per second)", "event", true],
       // Round 3 step 3 (9 Nov): elements and feel
       ["elements", "Element effects", "Flames on burning skeletons, ice on frozen ones, steam / overload / superconduct bursts, the nuke", "event", true],
       ["funny_deaths", "Funny deaths", "Ash, shatter, zapped dance, bowling pins, launched with a twinkle, rolling skulls, popping helmets", "event", true],
       ["paws", "Paws", "Flash's paw grabbing a skeleton and bowling it", "event", true],
+      // 🎳 28 Nov: Dan, "knock back large groups like skittles"
+      ["skittles", "Skittles", "Dead skellies fly off spinning and bowl over the rest, knocked ones topple, \u00d7N popups for big groups", "event", true],
+      ["hit_stop", "Hit stop", "A tiny freeze when a big group goes at once", "event", true],
       ["kitty_death", "Kitty death", "Slow motion and Flash curling up for a nap when he falls (tap to skip)", "event", true],
     ];
     const ANIM_DEF = {}; for (const a of ANIMS) ANIM_DEF[a[0]] = a[4];
@@ -217,9 +224,11 @@
     const QUAL = {
       // casts: spell effects drawn a second · allies: summons drawn · detail: zones with all their arcs and lines
       // cap: never more skeletons on screen than this (Dan's PC, 9 Nov: smooth at 55+ fps up to ~4,300)
-      high: { label: "High", alive: 3, cap: 4000, fx: 600, texts: 6, bones: 120, lod: 4000, casts: 99, allies: 60, detail: true },
-      medium: { label: "Medium", alive: 1.6, cap: 2200, fx: 320, texts: 4, bones: 60, lod: 1500, casts: 6, allies: 24, detail: true },
-      low: { label: "Low", alive: 0.7, cap: 900, fx: 120, texts: 2, bones: 15, lod: 500, casts: 2, allies: 8, detail: false },
+      // Ultra (28 Nov): the horde now draws on Blitters, so more fit. Auto climbs to it only while the frame rate holds.
+      ultra: { label: "Ultra", alive: 3, cap: 10000, fx: 600, texts: 6, bones: 120, lod: 10000, casts: 99, allies: 60, detail: true, flung: 300 },
+      high: { label: "High", alive: 3, cap: 4000, fx: 600, texts: 6, bones: 120, lod: 4000, casts: 99, allies: 60, detail: true, flung: 300 },
+      medium: { label: "Medium", alive: 1.6, cap: 2200, fx: 320, texts: 4, bones: 60, lod: 1500, casts: 6, allies: 24, detail: true, flung: 160 },
+      low: { label: "Low", alive: 0.7, cap: 900, fx: 120, texts: 2, bones: 15, lod: 500, casts: 2, allies: 8, detail: false, flung: 60 },
     };
     // Dan (9 Nov): "limit spell effects being displayed, if fps drops": the quality's
     // spell budget, and Low's at once whenever the frame rate is under 30 (the
@@ -232,7 +241,7 @@
       if (castTokens < 1) return false;
       castTokens -= 1; return true;
     }
-    const QORDER = ["low", "medium", "high"];
+    const QORDER = ["low", "medium", "high", "ultra"];
     const phoneish = () => window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 700;
     let qAuto = phoneish() ? "low" : "medium";
     const qPick = () => prefs.quality && QUAL[prefs.quality] ? prefs.quality : "auto";
@@ -390,15 +399,20 @@
         zap: t => { tone(1400, t, 0.08, "sawtooth", 0.05, 600); hiss(t, 0.06, 0.06, 5200, 2); },
         overload: t => { hiss(t, 0.2, 0.2, 900, 0.8); tone(200, t, 0.15, "square", 0.08, 90); },
         shatter: t => { for (let i = 0; i < 3; i++) tone(2600 + Math.random() * 1600, t + i * 0.025, 0.06, "sine", 0.05); },
+        // 🎳 skittles: a hollow wooden clack (pitch climbs as the chain goes on), and the crash for a big group
+        clack: (t, k) => { const f = (700 + Math.random() * 160) * (k || 1); tone(f, t, 0.05, "square", 0.045, f * 0.55); hiss(t, 0.03, 0.07, 2600 * (k || 1), 4); },
+        skittled: (t, n) => { const m = Math.min(8, 3 + Math.floor((n || 10) / 12));
+          for (let i = 0; i < m; i++) { const f = 600 + Math.random() * 500; tone(f, t + i * 0.028, 0.06, "square", 0.05, f * 0.5); hiss(t + i * 0.028, 0.05, 0.1, 2000 + Math.random() * 2600, 3); }
+          tone(120, t, 0.25, "triangle", 0.22, 55); },
       };
       const GAP = { hit: 0.07, kill: 0.06, pop: 0.05, swing: 0.1, hurt: 0.2, cast: 0.12, explode: 0.12, reward: 0.15, danger: 1,
-                    strike: 0.3, grab: 0.25, throw: 0.25, fish: 0.12, steam: 0.18, zap: 0.12, overload: 0.15, shatter: 0.1, nuke: 0.8 };
+                    strike: 0.3, grab: 0.25, throw: 0.25, fish: 0.12, steam: 0.18, zap: 0.12, overload: 0.15, shatter: 0.1, nuke: 0.8, clack: 0.04, skittled: 0.25 };
       return {
-        play(id) {
+        play(id, arg) {
           if (muted || vol <= 0 || !ctx || ctx.state !== "running" || !SOUNDS[id]) return;
           const now = ctx.currentTime;
           if (now - (last[id] ?? -9) < (GAP[id] || 0.03)) return; last[id] = now;
-          try { SOUNDS[id](now + 0.005); } catch (e) {}
+          try { SOUNDS[id](now + 0.005, arg); } catch (e) {}
         },
         unlock,
         volume(v) { if (v !== undefined) { vol = Math.max(0, Math.min(1, +v)); saveSet("sfx_volume", vol); apply(); } return vol; },
@@ -425,7 +439,11 @@
 
     // ----------------------------------------------------------- Phaser
     let scene = null;
-    const pools = { enemies: [], rings: [], proj: [], eproj: [], blades: [], parts: [], bones: [], texts: [], allies: [], corpses: [], fish: [], paws: [] };
+    const pools = { gear: [], finds: [], findFx: [], enemies: [], rings: [], proj: [], eproj: [], blades: [], parts: [], bones: [], texts: [], allies: [], corpses: [], fish: [], paws: [], bodies: [] };
+    // 🎳 skittles: deaths gathered into groups (a group ends after 0.35 s with no deaths), the hit stop,
+    // and the bumps so far (the clack follows them)
+    const MK = { n: 0, t0: 0, frame: 0, x: 0, y: 0, at: 0, chain: 0, bumps: 0, stopAt: 0 };
+    let hitStop = 0;
     let kick = 0;
     const fx = [];           // {kind, x, y, r, life, max, colour}
     let acc = 0, speed = 1, lastUi = 0, slowF = 1, slowTo = 1, dashT = 0, eyesT = 0;
@@ -439,6 +457,206 @@
     const fxColour = (id, d) => { const e = (data.shared_effects || []).find(x => x.id === id); return e ? hexNum(e.colour) : d; };
     const C = { impact: fxColour("impact", 0xffffff), explosion: fxColour("explosion", 0xffb03a), death: fxColour("death", 0xe8e2d0),
                 healing: fxColour("healing", 0x5aff9a), aura: fxColour("aura", 0xc58aff), burning: fxColour("burning", 0xff7a1a) };
+
+    // ---------------------------------------------------------------- real art (Art plan phase 5)
+    // Flash and the skellies come from the built sheets (assets\build_art.py), the floor and props
+    // from FlashWorld (flash-world.js). If a sheet is missing, the placeholder shapes stay.
+    const ART_DIR = base + (opts.artPath || "art/");
+    const FOOT_E = 22, FOOT_F = 20;      // the sim's point is mid-body: feet are this far below it
+    const artMissing = [];
+    let ARTOK = false;                   // Flash + skeleton sheets loaded
+    const FL = { key: "ftc-flashsheet", idle: [], thr: null, fps: 2.4, ox: 0.5, oy: 0.82, eyes: [[-11, -30], [7, -30]] };
+    const HD = { key: "ftc-horde", walk: null, burn: null, guard: null, walkW: null, guardW: null };
+    // the horde draws on horizontal bands of Blitters, top to bottom, so skellies and props
+    // sort by their feet (a prop sits between the bands it stands in)
+    const HB = { Y0: -340, BH: 24, N: 0, bl: [], used: [], prev: [] };
+    const bandOf = fy => Math.max(0, Math.min(HB.N - 1, Math.floor((fy - HB.Y0) / HB.BH)));
+    const bandDepth = b => 3 + b * 0.0004;
+    const flashA = { thr: 0, face: 1 };
+    function scenePreload() {
+      this.load.on("loaderror", f => artMissing.push(f.key));
+      this.load.atlas("ftc-skelsheet", ART_DIR + "skeletons.png", ART_DIR + "skeletons.json");
+      this.load.atlas("ftc-flashsheet", ART_DIR + "flash.png", ART_DIR + "flash.json");
+      this.load.atlas("ftc-finds", ART_DIR + "finds.png", ART_DIR + "finds.json");
+      this.load.atlas("ftc-gear", ART_DIR + "gear.png", ART_DIR + "gear.json");
+      this.load.atlas("ftc-funny", ART_DIR + "funny.png", ART_DIR + "funny.json");
+      this.load.atlas("ftc-nap", ART_DIR + "flash_nap.png", ART_DIR + "flash_nap.json");
+      this.load.atlas("ftc-bosses", ART_DIR + "bosses.png", ART_DIR + "bosses.json");     // ☠️ the bosses (no more placeholder skull)    // 💤 Flash curled up         // 🦴 bone explosions + funny kills           // 💀 the 12 Skellies' gear          // 🎁 chests, XP, dishes (step 3)
+      if (window.FlashWorld) { if (FlashWorld.useRows) FlashWorld.useRows(data.locations); FlashWorld.preload(this, ART_DIR); }
+    }
+    // one sprite's frames in a texture, with where its feet are
+    function sprite(T, meta, name, prefix) {
+      const m = meta[name]; if (!m) return null;
+      const fr = m.frames.map(n => T.get((prefix || "") + n));
+      return { fr, n: fr.length, w: m.size[0], h: m.size[1], fx: m.feet[0], fy: m.feet[1], fps: m.fps || 8 };
+    }
+    // a frame copied into its own little texture, centred where the sim's point is (for the
+    // effects that rotate or scale a whole skeleton: corpses, allies)
+    function frameTex(s, key, sheet, name, cy) {
+      const f = s.textures.getFrame(sheet, name); if (!f) return;
+      const w = f.cutWidth, h = f.cutHeight, H2 = cy == null ? h : Math.max(h, 2 * cy);
+      if (s.textures.exists(key)) s.textures.remove(key);
+      const t = s.textures.createCanvas(key, w, H2), c = t.getContext();
+      c.drawImage(f.source.image, f.cutX, f.cutY, w, h, 0, 0, w, h);
+      t.refresh(); t.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    }
+    function useArt(s) {
+      if (window.FlashWorld) { try { FlashWorld.ready(s); } catch (e) { console.warn("FlashWorld", e); } }
+      if (!s.textures.exists("ftc-skelsheet") || !s.textures.exists("ftc-flashsheet")) { console.warn("Flash the Cat: art missing, using placeholder shapes", artMissing); return false; }
+      const NEAREST = Phaser.Textures.FilterMode.NEAREST;
+      // the skeleton sheet twice: as drawn, and as a white silhouette (the hit flash: bobs can't tint-fill)
+      const src = s.textures.get("ftc-skelsheet"), img = src.getSourceImage(), meta = src.customData.meta.sprites;
+      const w = img.width, h = img.height, cv = document.createElement("canvas"); cv.width = w; cv.height = h * 2;
+      const c = cv.getContext("2d", { willReadFrequently: true }); c.drawImage(img, 0, 0); c.drawImage(img, 0, h);
+      const id = c.getImageData(0, h, w, h), d = id.data;
+      // most of the way to white, so the bones still show through (pure white made a crowd of hits one white blob)
+      for (let i = 0; i < d.length; i += 4) if (d[i + 3] === 255) { d[i] += (255 - d[i]) * 0.72; d[i + 1] += (255 - d[i + 1]) * 0.72; d[i + 2] += (255 - d[i + 2]) * 0.72; }     // the shadow stays a shadow
+      c.putImageData(id, 0, h);
+      const T = s.textures.addCanvas(HD.key, cv);
+      for (const n of src.getFrameNames()) { const f = src.get(n); T.add(n, 0, f.cutX, f.cutY, f.cutWidth, f.cutHeight); T.add("W:" + n, 0, f.cutX, f.cutY + h, f.cutWidth, f.cutHeight); }
+      T.setFilter(NEAREST);
+      try { const gt = s.textures.exists("ftc-gear") && s.textures.get("ftc-gear"); if (gt && gt.key !== "__MISSING") for (const n of gt.getFrameNames()) { const t = n.split("/")[0]; (GEAR_FR[t] = GEAR_FR[t] || []).push(n); } for (const t in GEAR_FR) GEAR_FR[t].sort(); } catch (err) {}
+      HD.walk = sprite(T, meta, "skel64"); HD.burn = sprite(T, meta, "skel64_burn") || HD.walk; HD.guard = sprite(T, meta, "skel64_guard") || HD.walk;
+      // the three newer walks (A weight shift, B longer thighs, C shamble), mixed across the horde
+      HD.walks = ["A", "B", "C"].map(k => sprite(T, meta, "skel64_walk" + k)).filter(Boolean);
+      HD.walksW = ["A", "B", "C"].map(k => sprite(T, meta, "skel64_walk" + k, "W:")).filter(Boolean);
+      // element skellies (29 Nov): eyes and crown baked in the element's colour (skel64_fire / _ice / _storm / _toxic)
+      HD.el = {}; for (const k of ["fire", "ice", "storm", "toxic"]) { const sp = sprite(T, meta, "skel64_" + k); if (sp) HD.el[k] = sp; }
+      HD.walkW = sprite(T, meta, "skel64", "W:"); HD.guardW = sprite(T, meta, "skel64_guard", "W:") || HD.walkW;
+      if (!HD.walk) { console.warn("Flash the Cat: no skel64 in the skeleton sheet"); return false; }
+      // Flash
+      const ft = s.textures.get(FL.key), fm = ft.customData.meta.sprites.flash;
+      ft.setFilter(NEAREST);
+      FL.idle = fm.frames.filter(n => /idle/.test(n)); FL.thr = fm.frames.find(n => /throw/.test(n)) || FL.idle[0];
+      FL.fps = fm.fps || 2.4; FL.ox = fm.feet[0] / fm.size[0]; FL.oy = fm.feet[1] / fm.size[1];
+      // the old placeholder keys now hold real art, so every effect that used them gets it too
+      frameTex(s, "ftc-skel", "ftc-skelsheet", "skel64/walk1", HD.walk.fy - FOOT_E);
+      frameTex(s, "ftc-skull", "ftc-skelsheet", "bit_skull/a");
+      frameTex(s, "ftc-bone", "ftc-skelsheet", "bit_bone/a");
+      frameTex(s, "ftc-flash", FL.key, FL.idle[0], fm.feet[1] - FOOT_F);
+      // a soft round light for torches and Flash's glow (the one thing never pixelated)
+      if (!s.textures.exists("ftc-glow")) {
+        const g = s.textures.createCanvas("ftc-glow", 128, 128), gc = g.getContext(), gr = gc.createRadialGradient(64, 64, 0, 64, 64, 64);
+        for (let k = 0; k <= 10; k++) gr.addColorStop(k / 10, `rgba(255,255,255,${((1 - k / 10) ** 2).toFixed(3)})`);
+        gc.fillStyle = gr; gc.fillRect(0, 0, 128, 128); g.refresh();
+      }
+      // the bands
+      HB.N = Math.ceil((FlashSim.H - 2 * HB.Y0) / HB.BH);
+      for (let b = 0; b < HB.N; b++) { HB.bl[b] = s.add.blitter(0, 0, HD.key).setDepth(bandDepth(b)); HB.used[b] = 0; HB.prev[b] = 0; }
+      return true;
+    }
+    // ---- the horde, one frame: gather what to draw, sort by feet (counting sort, 1 px), hand out bobs
+    const HQ = { n: 0, key: new Int32Array(4096), x: new Float32Array(4096), y: new Float32Array(4096), fr: [], flip: new Uint8Array(4096),
+                 tint: new Uint32Array(4096), al: new Float32Array(4096), ord: new Int32Array(4096), cnt: null };
+    function hqGrow(n) {
+      if (n <= HQ.key.length) return;
+      const m = Math.max(n, HQ.key.length * 2), grow = (A, T) => { const B = new T(m); B.set(A); return B; };
+      HQ.key = grow(HQ.key, Int32Array); HQ.x = grow(HQ.x, Float32Array); HQ.y = grow(HQ.y, Float32Array); HQ.flip = grow(HQ.flip, Uint8Array);
+      HQ.tint = grow(HQ.tint, Uint32Array); HQ.al = grow(HQ.al, Float32Array); HQ.ord = new Int32Array(m);
+    }
+    function hqPush(feetY, x, y, fr, flip, tint, al) {
+      const i = HQ.n++;
+      HQ.key[i] = Math.max(0, Math.min(HB.N * HB.BH - 1, Math.round(feetY - HB.Y0)));
+      HQ.x[i] = x; HQ.y[i] = y; HQ.fr[i] = fr; HQ.flip[i] = flip; HQ.tint[i] = tint; HQ.al[i] = al;
+    }
+    function hqFlush() {
+      const n = HQ.n, R = HB.N * HB.BH;
+      if (!HQ.cnt) HQ.cnt = new Int32Array(R + 1);
+      const cnt = HQ.cnt; cnt.fill(0);
+      for (let i = 0; i < n; i++) cnt[HQ.key[i] + 1]++;
+      for (let k = 0; k < R; k++) cnt[k + 1] += cnt[k];
+      for (let i = 0; i < n; i++) HQ.ord[cnt[HQ.key[i]]++] = i;
+      for (let b = 0; b < HB.N; b++) HB.used[b] = 0;
+      for (let j = 0; j < n; j++) {
+        const i = HQ.ord[j], b = (HQ.key[i] / HB.BH) | 0, bl = HB.bl[b], k = HB.used[b]++;
+        let bob = bl.children.list[k];
+        if (!bob) bob = bl.create(0, 0, HQ.fr[i]); else { bob.frame = HQ.fr[i]; if (!bob.visible) bob.visible = true; }
+        bob.x = HQ.x[i]; bob.y = HQ.y[i]; bob.flipX = HQ.flip[i] === 1; bob.tint = HQ.tint[i]; bob.alpha = HQ.al[i];
+      }
+      for (let b = 0; b < HB.N; b++) {
+        const L = HB.bl[b].children.list;
+        for (let k = HB.used[b]; k < HB.prev[b] && k < L.length; k++) L[k].visible = false;
+        HB.prev[b] = HB.used[b];
+      }
+      HQ.n = 0;
+    }
+    // a skellie's type colour, faded most of the way to white: the bones stay bone, the type shows a little
+    const TINTS = new Map();
+    function typeTint(c) {
+      let t = TINTS.get(c); if (t !== undefined) return t;
+      const r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255, k = 0.35;
+      t = (Math.round(255 - (255 - r) * k) << 16) | (Math.round(255 - (255 - g) * k) << 8) | Math.round(255 - (255 - b) * k);
+      TINTS.set(c, t); return t;
+    }
+    // ---- the location's props: Images sorted in with the horde's bands; tree canopies on top
+    const world = { props: [], lights: [], floorKey: null, halo: null, vig: null, vigW: 0 };
+    function clearWorld() {
+      for (const p of world.props) { p.img.destroy(); if (p.top) p.top.destroy(); }
+      for (const l of world.lights) l.img.destroy();
+      world.props = []; world.lights = [];
+      if (world.halo) world.halo.setVisible(false);
+      world.haloOn = false;
+      if (world.vig) world.vig.setVisible(false);
+      if (sim.setObstacles) sim.setObstacles([]);
+    }
+    function worldVignette(s, W) {
+      if (world.vigW !== W) {
+        if (s.textures.exists("ftc-vig")) s.textures.remove("ftc-vig");
+        const H = FlashSim.H, t = s.textures.createCanvas("ftc-vig", W, H), c = t.getContext();
+        c.save(); c.translate(W / 2, H * 0.48); c.scale(W / H, 1);
+        const g = c.createRadialGradient(0, 0, H * 0.22, 0, 0, H * 0.78);
+        g.addColorStop(0, "rgba(8,4,12,0)"); g.addColorStop(1, "rgba(8,4,12,0.62)");
+        c.fillStyle = g; c.fillRect(-H, -H, 2 * H, 2 * H); c.restore(); t.refresh();
+        world.vigW = W;
+        if (world.vig) world.vig.setTexture("ftc-vig");
+      }
+      if (!world.vig) world.vig = s.add.image(0, 0, "ftc-vig").setOrigin(0).setDepth(5.9);
+      world.vig.setVisible(true);
+    }
+    function buildWorld(s, id) {
+      const W = st.W, seed = (sim.st && sim.st.seed) || 0;
+      const B = FlashWorld.build(s, id, W, FlashSim.H, seed);
+      if (!B) return null;
+      s.floorImg.setTexture(B.floorKey);
+      if (world.floorKey && world.floorKey !== B.floorKey && s.textures.exists(world.floorKey)) s.textures.remove(world.floorKey);
+      world.floorKey = B.floorKey;
+      for (const p of B.props) {
+        const P = p.P, sheet = P.sheet, x = p.x, y = p.y;
+        const img = s.add.image(x, y, sheet, P.frames[0]).setOrigin(P.feet[0] / P.size[0], P.feet[1] / P.size[1]);
+        img.setDepth(bandDepth(bandOf(y - HB.BH / 2)) + 0.0002);
+        let top = null;
+        if (P.canopy && P.split) {          // the trunk sorts with the horde, the canopy is over everyone
+          img.setCrop(0, P.split, P.size[0], P.size[1] - P.split);
+          top = s.add.image(x, y, sheet, P.frames[0]).setOrigin(img.originX, img.originY).setCrop(0, 0, P.size[0], P.split).setDepth(5.7);
+        }
+        world.props.push({ img, top, P, x, y, k: (x * 7 + y) % 997 });
+      }
+      for (const L of B.lights) {
+        const img = s.add.image(L.x, L.y, "ftc-glow").setBlendMode(Phaser.BlendModes.ADD).setDepth(5.65).setScale(L.r / 64).setTint(L.c);
+        world.lights.push({ img, k: L.k, ph: (L.x * 13 + L.y) % 6.28 });
+      }
+      if (!world.halo) world.halo = s.add.image(0, 0, "ftc-glow").setBlendMode(Phaser.BlendModes.ADD).setDepth(4.95).setTint(0xffe2b0).setScale(240 / 128);
+      world.halo.setVisible(true).setAlpha(0.32); world.haloOn = true;
+      worldVignette(s, W);
+      if (sim.setObstacles) sim.setObstacles(B.obstacles);
+      return B;
+    }
+    // per frame: torches burn, canopies fade when Flash is under them, the lights flicker
+    function drawWorld(s, W2, H2, now) {
+      if (!world.haloOn) return;
+      const still = reducedMotion();
+      for (const p of world.props) {
+        if (p.P.frames.length > 1 && p.P.fps) p.img.setFrame(p.P.frames[Math.floor(now / 1000 * p.P.fps + p.k) % p.P.frames.length]);
+        if (p.top) {
+          const x0 = p.x - p.P.feet[0], y0 = p.y - p.P.feet[1];
+          const under = W2 > x0 + 10 && W2 < x0 + p.P.size[0] - 10 && H2 > y0 && H2 < y0 + p.P.split + 30;
+          const a = p.top.alpha + ((under ? 0.4 : 1) - p.top.alpha) * 0.15;
+          p.top.setAlpha(a);
+        }
+      }
+      for (const l of world.lights) l.img.setAlpha(l.k * (still ? 0.5 : 0.46 + 0.06 * Math.sin(now / 1000 * 5 + l.ph) + 0.03 * Math.sin(now / 1000 * 13 + l.ph * 2)));
+      world.halo.setPosition(W2, H2 - 6).setVisible(st.phase !== "start");
+    }
 
     function makeTextures(s) {
       const g = s.make.graphics({ x: 0, y: 0, add: false });
@@ -512,6 +730,7 @@
     // lights (torches, lanterns, neon) are sprites: a dozen, flickering gently (steady with
     // "reduce motion").
     let shownLoc;                      // the location id on screen (null = the old dungeon floor)
+    let shownKey = null;               // ... and the width and seed it was built for
     const locKey = id => id ? "ftc-floor-" + id : "ftc-floor";
     function makeFloor(s, L) {
       const key = locKey(L.id), WW = FlashSim.WMAX, HH = FlashSim.H, f = L.floor || {};
@@ -574,8 +793,14 @@
       if (!scene || !scene.floorImg || !sim.location) return;
       const inRun = st.phase === "fight" || st.phase === "break";
       const id = inRun ? (sim.location() || {}).id || null : sim.locationWanted();
-      if (id === shownLoc) return;
-      shownLoc = id;
+      // a location with real art (FlashWorld) is rebuilt when the arena's width or the run's seed changes
+      const art = !!(id && ARTOK && window.FlashWorld && FlashWorld.has(id));
+      const key = id + (art ? "@" + st.W + "#" + ((sim.st && sim.st.seed) || 0) : "");
+      if (key === shownKey) return;
+      shownKey = key; shownLoc = id;
+      clearWorld();
+      for (const o of scene.locLights) o.setVisible(false);
+      if (art && buildWorld(scene, id)) return;
       const L = id ? sim.locations().find(l => l.id === id) : null;
       const lights = L ? makeFloor(scene, L) : [];
       scene.floorImg.setTexture(locKey(L ? id : null));
@@ -598,7 +823,7 @@
         } else if (st.t < h.at) {
           g.fillStyle(h.c, 0.06 + 0.12 * k); g.fillRect(0, h.y - h.r, st.W, h.r * 2);
           g.lineStyle(2, h.c, 0.7); g.strokeRect(-4, h.y - h.r, st.W + 8, h.r * 2);
-          const x0 = h.dir > 0 ? 14 : st.W - 14;                              // chevrons on the side it comes from
+          const x0 = h.dir > 0 ? Math.max(14, camView().x0 + 14) : Math.min(st.W - 14, camView().x1 - 14);                              // chevrons on the side it comes from
           g.lineStyle(4, 0xffffff, 0.35 + 0.4 * k);
           for (let i = 0; i < 3; i++) { const x = x0 + h.dir * i * 16; g.beginPath(); g.moveTo(x, h.y - 14); g.lineTo(x + h.dir * 10, h.y); g.lineTo(x, h.y + 14); g.strokePath(); }
         } else {
@@ -615,6 +840,7 @@
     function sceneCreate() {
       scene = this;
       makeTextures(this);
+      ARTOK = useArt(this);
       this.floorImg = this.add.image(0, 0, "ftc-floor").setOrigin(0);
       this.locLights = [];
       this.zonesG = this.add.graphics().setDepth(1);       // spell zones, under the horde
@@ -622,6 +848,7 @@
       this.bossImg = this.add.image(0, 0, "ftc-boss").setDepth(4).setVisible(false);
       this.flash = this.add.image(st.W / 2, FlashSim.H / 2, "ftc-flash").setDepth(5);
       this.swings = this.add.graphics().setDepth(6);
+      this.skShadow = this.add.graphics().setDepth(2.6);        // 🎳 shadows under flung bodies, on the ground
       // lightning and the nuke's core glow, added on top of what's under them (so they shine)
       this.glowG = this.add.graphics().setDepth(6.2).setBlendMode(Phaser.BlendModes.ADD);
       this.hpG = this.add.graphics().setDepth(6);          // health bars over elites and the boss
@@ -631,11 +858,58 @@
       this.input.on("pointerdown", (p, over) => { if (!over || !over.length) deselect(); });
     }
 
+    function skittlesAfter() {
+      const tnow = performance.now(), deaths = MK.frame; MK.frame = 0;
+      if (!st || !A("skittles")) { MK.n = 0; MK.x = MK.y = 0; MK.chain = 0; MK.bumps = st ? st.skBumps || 0 : 0; return; }
+      // a big group in one frame: a tiny freeze (once in a while, never in a row)
+      if (deaths >= 18 && A("hit_stop") && tnow - MK.stopAt > 600 && st.phase === "fight") {
+        use("hit_stop"); MK.stopAt = tnow; hitStop = Math.min(0.11, 0.035 + deaths * 0.0012);
+      }
+      // the clack, a little higher the longer the chain runs
+      const b = st.skBumps || 0;
+      if (b > MK.bumps) SFX.play("clack", Math.min(2.2, 1 + (MK.n || 0) / 40));
+      MK.bumps = b;
+      if (MK.n && (tnow - MK.at > 350 || tnow - MK.t0 > 1200)) {     // a group ends at a pause, or after 1.2 s in a non-stop horde
+        const n = MK.n, x = MK.x / n, y = MK.y / n;
+        if (n >= 12) {
+          SFX.play("skittled", n);
+          spawnText(x, y - 34, n >= 50 ? `🎳 SKITTLED! \u00d7${n}` : `🎳 \u00d7${n}`, n >= 50 ? "#ffd23a" : "#ffe7a8", Math.min(34, 18 + Math.log2(n) * 2.4));
+          const t = pools.texts.find(o => o.visible && o.text.includes("\u00d7" + n)); if (t) t.life = 0.6 + Math.min(0.9, n / 80);
+          shake(Math.min(420, 90 + n * 3), Math.min(0.014, 0.002 + n * 0.00012));
+          if (n >= 40 && fx.length < Q().fx) fx.push({ k: "ring", x, y, r: Math.min(160, 40 + n), life: 0.3, max: 0.3, c: 0xffe7a8 });
+        }
+        MK.n = 0; MK.x = MK.y = 0; MK.chain = 0;
+      }
+    }
+    const WISP_C = { fire: [0xffc850, 0xff6a2a], ice: [0xd8f6ff, 0x7ac8ff], storm: [0xf0e070, 0xb08aff], toxic: [0xb8ff7a, 0x5ab84a] };
+    // 💀 what the 12 Skellies do, made visible (29 Nov): the sim says it, the game shows it
+    function skEvent(e) {
+      const room = fx.length < Q().fx;
+      if (e.k === "lunge") { if (room) for (let i = 0; i < 4; i++) fx.push({ k: "part", x: e.x + (Math.random() - 0.5) * 14, y: e.y + 14, vx: (Math.random() - 0.5) * 60, vy: -10 - Math.random() * 20, r: 2.5, life: 0.3, max: 0.3, c: 0xc8b89a }); }
+      else if (e.k === "charge") { fx.push({ k: "line", x: e.x, y: e.y, dx: e.dx, dy: e.dy, len: 260, life: 0.5, max: 0.5, c: 0xff5a4a }); SFX.play("danger"); }
+      else if (e.k === "stun") {            // stars round Flash's head
+        fx.push({ k: "stars", x: e.x, y: e.y - 34, life: 0.9, max: 0.9, c: 0xffe85a });
+        shake(90, 0.004);
+      }
+      else if (e.k === "boom") {            // 🔔 the gong goes off: a gold ring and a thump
+        fx.push({ k: "ring", x: e.x, y: e.y, r: e.r || 120, life: 0.45, max: 0.45, c: 0xffd23a });
+        fx.push({ k: "ring", x: e.x, y: e.y, r: (e.r || 120) * 0.6, life: 0.3, max: 0.3, c: 0xfff0b0 });
+        shake(140, 0.006); SFX.play("explode");
+      }
+      else if (e.k === "elem_death") {      // elemental bone explosion: a burst in the element's colour
+        const wc = WISP_C[e.el] || [0xffffff, 0xcccccc];
+        fx.push({ k: "ring", x: e.x, y: e.y, r: e.el === "storm" ? 120 : 60, life: 0.35, max: 0.35, c: wc[1] });
+        if (room) for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283, v = 70 + Math.random() * 60;
+          fx.push({ k: "part", rise: e.el === "fire", x: e.x, y: e.y - 20, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.6 - 20, r: 2 + Math.random() * 2, life: 0.5, max: 0.5, c: wc[i % 2] }); }
+        if (e.el === "ice" || e.el === "toxic") fx.push({ k: "warn", x: e.x, y: e.y, r: e.el === "ice" ? 60 : 55, life: 0.6, max: 0.6, c: wc[1] });
+      }
+    }
     function handleEvents(events) {
       let texts = 0, deaths = 0;
       const tnow = performance.now();
       if (bulk.n && tnow - bulk.at > 450) { const n = bulk.n; spawnText(bulk.x / n, bulk.y / n - 24, "+" + fmtN(bulk.v), "#ffb35c", bulk.v >= 1000 ? 22 : 17); bulk = { v: 0, x: 0, y: 0, n: 0, at: tnow }; }
       for (const e of events) {
+        if (e.t === "sk") { skEvent(e); continue; }
         if (e.t === "hit") {
           SFX.play("hit");
           // a few numbers a frame where they hit (crits big and gold, "!"); the
@@ -646,21 +920,51 @@
           else if (A("damage_numbers")) { bulk.v += e.v; bulk.x += e.x; bulk.y += e.y; bulk.n++; }
           if (A("hit_sparks") && fx.length < 400) { use("hit_sparks"); fx.push({ k: "spark", x: e.x, y: e.y, r: 3, life: 0.15, max: 0.15, c: C.impact }); }
         } else if (e.t === "death") {
-          deaths++; if (!e.quiet) SFX.play("kill");
+          deaths++; if (!e.quiet) { SFX.play("kill"); if (!st.practice) lifeCount("kills"); }
+          if (!e.quiet) { if (!MK.n) MK.t0 = tnow; MK.n++; MK.frame++; MK.x += e.x; MK.y += e.y; MK.at = tnow; if (e.chain > MK.chain) MK.chain = e.chain; }
+          if (e.body && A("skittles") && ARTOK) {
+            use("skittles");
+            if (deaths < 30 && A("death_particles")) burst(e.x, e.y, e.colour || C.death, 120);
+            if (A("bone_shards") && deaths < Q().bones / 2) boneShard(e.x, e.y);
+            continue;
+          }
+          // 😹 a funny kill near Flash now and then (funny-kills.js: rare, baked, at most 3 at once)
+          const fk = funnyKills();
+          if (fk && !e.quiet && A("funny_kills") && !e.elite && (e.size || 1) < 1.15 && fk.maybe({ x: e.x, y: e.y + FOOT_E, flip: e.dx > 0 })) { use("funny_kills"); continue; }
           // a funny death of its own, by what did it (within the quality's budget)
           if (!e.quiet && e.how && e.how !== "pop" && A("funny_deaths") && deaths < Q().bones && fx.length < Q().fx) { use("funny_deaths"); deathFx(e); continue; }
+          // 🦴 a bone explosion: it bursts into its own 18 bones, spinning (the engine keeps to a budget)
+          if (fk && !e.quiet && A("bone_explosions") && boomN < BOOM_MAX && inView(e.x, e.y, 60)) {
+            use("bone_explosions"); boomN++;
+            const sz = e.size || 1;
+            fk.burst(e.x, e.y + FOOT_E * sz, e.heavy || e.elite ? "boom" : "pop", fk.names, e.dx > 0);
+            if (e.heavy || e.elite) fkLight(e.x, e.y - 20, "boom");
+            if (deaths < 30 && A("death_particles")) burst(e.x, e.y, e.colour || C.death, 120);
+            continue;
+          }
           if (deaths < 30 && !e.quiet && A("death_particles")) { use("death_particles"); for (let i = 0; i < 3; i++) burst(e.x, e.y, e.colour || C.death, 120); }
           if (A("bone_shards") && deaths < Q().bones) { use("bone_shards"); boneShard(e.x, e.y); if (deaths < 30) boneShard(e.x, e.y); }
           // skulls roll, helmets pop
           if (!e.quiet && A("funny_deaths") && deaths < Q().bones / 3 && fx.length < Q().fx) {
             if (e.type === "skeleton_armoured" || (e.elite && Math.random() < 0.5)) corpse("fly", e.x, e.y - 8, "ftc-helmet", 0xffffff, { vx: (Math.random() - 0.5) * 120, vy: -260 - Math.random() * 80, vr: (Math.random() - 0.5) * 14, life: 0.9, g: 700 });
-            else if (Math.random() < 0.18) corpse("roll", e.x, e.y + 4, "ftc-skel", e.colour || 0xe8e2d0, { vx: (Math.random() < 0.5 ? -1 : 1) * (90 + Math.random() * 80), life: 1.1, sx: 0.6 });
+            else if (Math.random() < 0.18) corpse("roll", e.x, e.y + 4, ARTOK ? "ftc-skull" : "ftc-skel", e.colour || 0xe8e2d0, { vx: (Math.random() < 0.5 ? -1 : 1) * (90 + Math.random() * 80), life: 1.1, sx: ARTOK ? 1 : 0.6 });
+          }
+        } else if (e.t === "body_end") {
+          // 🎳 a flung body comes to rest and falls apart: bones, now and then a rolling skull or a popping helmet
+          if (!A("skittles")) continue;
+          { const fk = funnyKills(); if (fk && A("bone_explosions") && boomN < BOOM_MAX && inView(e.x, e.y, 60)) { boomN++; fk.burst(e.x, e.y + FOOT_E, "pop", fk.names, Math.random() < 0.5); continue; } }
+          if (A("bone_shards") && fx.length < Q().fx) { boneShard(e.x, e.y); if (Math.random() < 0.5) boneShard(e.x, e.y); }
+          if (A("death_particles") && fx.length < Q().fx) for (let i = 0; i < 2; i++) burst(e.x, e.y + 6, 0xcfc6ae, 70);
+          if (A("funny_deaths") && fx.length < Q().fx) {
+            if (e.type === "skeleton_armoured" || (e.elite && Math.random() < 0.5)) corpse("fly", e.x, e.y - 8, "ftc-helmet", 0xffffff, { vx: (Math.random() - 0.5) * 120, vy: -240 - Math.random() * 80, vr: (Math.random() - 0.5) * 14, life: 0.8, g: 700 });
+            else if (Math.random() < 0.15) corpse("roll", e.x, e.y + 4, ARTOK ? "ftc-skull" : "ftc-skel", e.colour || 0xe8e2d0, { vx: (Math.random() < 0.5 ? -1 : 1) * (70 + Math.random() * 70), life: 0.9, sx: ARTOK ? 1 : 0.6 });
           }
         } else if (e.t === "pop") {
           SFX.play("pop");
           if (A("chain_pops") && fx.length < 450) { use("chain_pops"); fx.push({ k: "ring", x: e.x, y: e.y, r: e.r, life: 0.22, max: 0.22, c: 0xffe6a0 }); }
         } else if (e.t === "fire") {
-          if (A("flash_squash")) { kick = 0.08; use("flash_squash"); }
+          if (A("flash_squash")) { kick = 0.08; flashA.thr = 0.22; use("flash_squash"); }
+          { const lp = st.proj[st.proj.length - 1]; if (lp) flashA.face = lp.vx >= 0 ? 1 : -1; }
         } else if (e.t === "mega_start") {
           if (A("banners")) { use("banners"); banner(e.banner || `${e.name}!`, `${e.total.toLocaleString()} skeletons · mow them down!`); }
           shake(300, 0.006);
@@ -713,6 +1017,7 @@
         } else if (e.t === "boss_phase") {
           if (A("banners")) { use("banners"); banner(`${e.name} is furious!`, `Phase ${e.phase}`); }
         } else if (e.t === "boss_down") {
+          lifeCount("bosses");
           SFX.play("boss_down");
           if (A("banners")) { use("banners"); banner(`👑 ${e.name} defeated!`, `+${e.picks} free picks`); }
           for (let i = 0; i < 40; i++) burst(e.x, e.y, i % 2 ? 0xffd23a : 0xffffff, 520);
@@ -752,6 +1057,18 @@
           SFX.play("strike");
           if (A("paws")) { use("paws"); spawnText(e.x, e.y - 30, e.n >= 10 ? `🎳 STRIKE ×${e.n}!!` : `🎳 STRIKE! ×${e.n}`, "#ffe7a8", e.n >= 10 ? 26 : 21); }
           if (e.n >= 10) shake(160, 0.006);
+        } else if (e.t === "lane") {
+          laneEvent(e);
+        } else if (e.t === "find") {
+          findEvent(e);
+        } else if (e.t === "route" || e.t === "event" || e.t === "tuktuk" || e.t === "nap_spot") {
+          routeEvent(e);
+        } else if (e.t === "food") {
+          SFX.play("eat");
+          if (st.flash) { fx.push({ k: "ring", x: st.flash.x, y: st.flash.y, r: 50, life: 0.5, max: 0.5, c: e.spicy ? 0xff5a3a : C.healing }); for (let i = 0; i < 12; i++) burst(st.flash.x, st.flash.y, e.spicy ? 0xff7a3a : C.healing, 200);
+            spawnText(st.flash.x, st.flash.y - 44, `${e.icon || ""} ${e.th}`, "#ffe7a8", 20); }
+          floatText(`${e.icon || "🍽"} ${e.th} · ${e.name}: ${e.text}`);
+          if (e.spicy) spicyT = 6;
         } else if (e.t === "fish") {
           if (e.k === "got") { SFX.play("fish"); spawnText(e.x, e.y - 16, "+🐟", "#9fd8ff", 16); }
           else if (e.k === "eat") {
@@ -803,19 +1120,22 @@
           if (e.on) SFX.play("danger");
         } else if (e.t === "rush") {
           if (A("banners")) { use("banners"); banner("The last ones charge!", ""); }
-        } else if (e.t === "round_end") { SFX.play("round"); closeQuestion(); showBreak(); announce("round_end"); sendTel(); }
+        } else if (e.t === "round_end") { SFX.play("round"); closeQuestion(); if (st.won && !winSeen) { winSeen = true; showWin(); } else showBreak(); announce("round_end"); sendTel(); }
+        else if (e.t === "place") placeEvent(e);
         else if (e.t === "resumed") { if (learn) { endLearnGems(); learn = null; } clearGems(); rescueChain = 0; runWords = {}; closeQuestion(); showBreak(); announce("round_end"); }
         else if (e.t === "over") {
           saveSet("run", null);                    // a run that's over can't be continued
           const best = SAVE.get().best || {};
           if ((st.round || 0) > (best[mode] || 0)) { best[mode] = st.round; saveSet("best", best); }
-          clearGems(); closeQuestion(); announce("died"); sendTel();
+          clearGems(); closeQuestion(); announce(e.stats && e.stats.won ? "won" : "died"); sendTel();
           // a beautiful kitty death: slow motion, Flash curls up for a nap, then the run's words
-          if (A("kitty_death") && !st.practice && st.flash) startNap(); else { SFX.play("over"); showOver(); }
+          if (e.stats && e.stats.won) { SFX.play("levelup"); showOver(); }          // 🏆 a finished, won run: no nap
+          else if (A("kitty_death") && !st.practice && st.flash) startNap(); else { SFX.play("over"); showOver(); }
         }
         else if (e.t === "practice") { if (e.on) { endNap(true); hideOverlay(); } }
         else if (e.t === "start" || e.t === "round_start") {
           if (e.t === "start") {
+            winSeen = false;
             endNap(true);
             if (learn) { endLearnGems(); learn = null; }
             clearGems(); rescueChain = 0; runWords = {};
@@ -854,6 +1174,26 @@
     // ⚡ lightning in several colours, thick and glowing (Dan: "chain lightning kinda difficult to see")
     const BOLT_COLOURS = [0x8fd0ff, 0xd8b8ff, 0xfff27a, 0x7affd4, 0xff9ce8];
     let boltI = 0;
+    // 🎳 the bodies the sim is flinging (st.bodies): each spins the way it flies, hops along the ground
+    // like a skittle, flashes white for a moment when it's hit, and casts a little shadow
+    function drawBodies(s) {
+      const bs = (A("skittles") && st.bodies) || [], max = Math.min(bs.length, Q().flung);
+      let n = 0;
+      for (let i = 0; i < max; i++) {
+        const b = bs[i];
+        const sp = pools.bodies[n] || (pools.bodies[n] = s.add.image(0, 0, "ftc-skel")); n++;
+        const v = Math.hypot(b.vx, b.vy), dir = b.vx >= 0 ? 1 : -1, sz = b.size || 1;
+        // thrown up and over like a skittle: a big first arc, smaller bounces as it slows (Dan: "like skittles")
+        const amp = Math.min(46, 10 + b.v0 / 11) * Math.max(0, 1 - b.t / 0.75) * (reducedMotion() ? 0.35 : 1);
+        const hop = Math.abs(Math.sin(b.dist / Math.max(40, b.v0 * 0.22) * Math.PI)) * amp;
+        const rot = b.spin + dir * b.dist / 13;
+        const fy = b.y + FOOT_E * sz;
+        sp.setVisible(true).setPosition(Math.round(b.x), Math.round(b.y - hop)).setRotation(rot).setScale(sz * (b.elite ? 1.1 : 1))
+          .setTint(typeTint(b.colour)).setAlpha(1).setDepth(hop > 14 ? 4.6 : bandDepth(bandOf(fy)) + 0.0002);
+        s.skShadow.fillStyle(0x000000, 0.22 * Math.max(0.25, 1 - hop / 40)); s.skShadow.fillEllipse(b.x, fy - 2, 26 * sz * (1 - Math.min(0.4, hop / 100)), 8 * sz);
+      }
+      for (; n < pools.bodies.length; n++) pools.bodies[n].setVisible(false);
+    }
     function corpse(mode, x, y, tex, c, o) {
       o = o || {};
       const life = o.life || 0.6;
@@ -945,7 +1285,7 @@
       SFX.play("nap");
       napEl.innerHTML = "<span>💤 tap to skip</span>"; napEl.classList.add("show");
       napEl.onclick = () => finishNap();
-      if (!rm && scene) { const cam = scene.cameras.main; cam.pan(f.x, f.y, 1400, "Sine.easeInOut"); cam.zoomTo(1.7, 1600, "Sine.easeInOut"); }
+      if (!rm && scene) { const cam = scene.cameras.main; cam.pan(f.x, f.y, 1400, "Sine.easeInOut"); cam.zoomTo(camZ() * 1.7, 1600, "Sine.easeInOut"); }
       root.classList.add("ftc-napping");
     }
     function finishNap() {
@@ -956,7 +1296,7 @@
     }
     function endNap(resetCam) {
       nap = null; napEl.classList.remove("show"); napEl.onclick = null; root.classList.remove("ftc-napping");
-      if (resetCam && scene) { const cam = scene.cameras.main; cam.resetFX(); cam.setZoom(1); cam.centerOn(st.W / 2, FlashSim.H / 2); }
+      if (resetCam && scene) { const cam = scene.cameras.main; cam.resetFX(); cam.setZoom(camZ()); camUpdate(0, true); }
       if (scene) scene.flash.setTexture("ftc-flash");
     }
     let bulk = { v: 0, x: 0, y: 0, n: 0, at: 0 };          // hits with no number of their own, added up
@@ -1089,26 +1429,45 @@
       const s = scene; if (!s) return;
       // cleared first: the skeleton loop draws boss rings, elite health bars, Death Mark
       // reticles and ice blocks on these (they were cleared after it, so never showed)
-      s.swings.clear(); s.hpG.clear(); s.glowG.clear();
+      s.swings.clear(); s.hpG.clear(); s.glowG.clear(); if (s.skShadow) s.skShadow.clear();
       const W2 = st.flash ? st.flash.x : st.W / 2, H2 = st.flash ? st.flash.y : FlashSim.H / 2;
       // Flash
       for (const k in usedFrame) usedFrame[k] = 0;
       dashT = Math.max(0, dashT - dt);
       s.flash.setTint(dashT > 0 ? BLUE_HI : A("flash_hurt") && st.flash && st.flash.hurtT > 0 ? 0xff7a7a : 0xffffff).setVisible(st.phase !== "start");
       kick = Math.max(0, kick - dt);
-      const bob = A("flash_bob") ? Math.sin(performance.now() / 300) * 0.03 : 0;
-      if (bob) useF("flash_bob");
-      const f0 = st.flash, lean = A("flash_lean") && f0 ? f0.vx / 400 : 0;
-      if (lean) useF("flash_lean");
-      s.flash.setPosition(W2, H2).setRotation(lean)
-        .setScale((1 + bob + kick * 1.2) * (A("flash_lean") && f0 && f0.face < 0 ? -1 : 1), 1 + bob - kick * 1.5);
+      const f0 = st.flash;
+      let lean = 0;
+      if (ARTOK) {
+        // pixel art doesn't rotate or squash: breathing is the idle frames, a shot is the throw frame,
+        // and he faces the way he walks (or the way he last threw)
+        flashA.thr = Math.max(0, flashA.thr - dt);
+        const face = f0 && Math.abs(f0.vx) > 5 ? f0.face : flashA.face;
+        const fname = flashA.thr > 0 && A("flash_squash") ? FL.thr : A("flash_bob") ? FL.idle[Math.floor(performance.now() / 1000 * FL.fps) % FL.idle.length] : FL.idle[0];
+        if (A("flash_bob")) useF("flash_bob");
+        if (A("flash_lean") && face < 0) useF("flash_lean");
+        if (s.flash.texture.key !== FL.key) s.flash.setTexture(FL.key);
+        s.flash.setFrame(fname).setOrigin(FL.ox, FL.oy).setFlipX(A("flash_lean") && face < 0).setRotation(0).setScale(1)
+          .setPosition(Math.round(W2), Math.round(H2 + FOOT_F));
+      } else {
+        const bob = A("flash_bob") ? Math.sin(performance.now() / 300) * 0.03 : 0;
+        if (bob) useF("flash_bob");
+        lean = A("flash_lean") && f0 ? f0.vx / 400 : 0;
+        if (lean) useF("flash_lean");
+        s.flash.setPosition(W2, H2).setRotation(lean)
+          .setScale((1 + bob + kick * 1.2) * (A("flash_lean") && f0 && f0.face < 0 ? -1 : 1), 1 + bob - kick * 1.5);
+      }
+      drawOutfit(s);
       // 😼 just revived: golden for a moment, can't be hurt
       if (f0 && st.safeUntil > st.t && st.phase === "fight") s.flash.setTint(Math.sin(performance.now() / 120) > 0 ? 0xffe08a : 0xfff4c0);
       // the kitty death: he tips over, then curls up and breathes slowly
       if (nap && st.phase === "over") {
         const k = nap.t / nap.dur, tip = Math.min(1, nap.t / 0.9);
-        if (k < 0.3 && !nap.rm) { s.flash.setTexture("ftc-flash").setVisible(true).setTint(0xffd0b0).setRotation(tip * 1.3).setScale(1 - tip * 0.1).setPosition(nap.x, nap.y + tip * 4); }
-        else { if (s.flash.texture.key !== "ftc-flash-curl") s.flash.setTexture("ftc-flash-curl");
+        if (k < 0.3 && !nap.rm) { s.flash.setTexture("ftc-flash").setOrigin(0.5).setFlipX(false).setVisible(true).setTint(0xffd0b0).setRotation(tip * 1.3).setScale(1 - tip * 0.1).setPosition(nap.x, nap.y + tip * 4); }
+        else if (s.textures.exists("ftc-nap")) {        // 💤 the drawn nap pose: two frames, a slow breath
+          s.flash.setTexture("ftc-nap", Math.sin(performance.now() / 700) > 0 ? "nap/2" : "nap/1").setOrigin(30 / 60, 46 / 50).setFlipX(false);
+          s.flash.setVisible(true).clearTint().setRotation(0).setPosition(Math.round(nap.x), Math.round(nap.y + FOOT_F)).setScale(1);
+        } else { if (s.flash.texture.key !== "ftc-flash-curl") s.flash.setTexture("ftc-flash-curl").setOrigin(0.5).setFlipX(false);
           const br = 1 + Math.sin(performance.now() / 700) * 0.035;
           s.flash.setVisible(true).clearTint().setRotation(0).setPosition(nap.x, nap.y + 4).setScale(1.05 * br, 1.05 / br); }
       }
@@ -1116,7 +1475,8 @@
       eyesT = Math.max(eyesT - dt, dashT > 0 ? 0.35 : 0);
       const showEyes = eyesT > 0 && st.phase !== "start";
       for (let k = 0; k < 2; k++) {
-        const ex = W2 + (k ? 7 : -7) * Math.cos(lean), ey = H2 + (k ? 7 : -7) * Math.sin(lean);
+        let ex = W2 + (k ? 7 : -7) * Math.cos(lean), ey = H2 + (k ? 7 : -7) * Math.sin(lean);
+        if (ARTOK) { const E = FL.eyes[k], fl = s.flash.flipX ? -1 : 1; ex = Math.round(W2) + E[0] * fl; ey = Math.round(H2 + FOOT_F) + E[1]; }
         const flick = 0.85 + Math.random() * 0.3;
         s.eyes[k].setVisible(showEyes).setPosition(ex, ey).setRotation(lean + (k ? 0.12 : -0.12))
           .setScale(flick * (0.9 + Math.min(1, eyesT) * 0.4)).setAlpha(Math.min(1, eyesT * 3));
@@ -1135,9 +1495,114 @@
       // white flash one by one (elites keep theirs), so 10,000 stay smooth
       const crowd = st.enemies.length > Q().lod;
       const lunge = A("lunge") && !crowd, waddle = A("waddle") && !crowd, hitFlash = A("hit_flash"), elitePulse = A("elite_pulse");
-      let i = 0, ri = 0, nL = 0, nW = 0, nH = 0, nE = 0, nPaw = 0, nFl = 0, nIce = 0;
+      let i = 0, ri = 0, nL = 0, nW = 0, nH = 0, nE = 0, nPaw = 0, nFl = 0, nIce = 0, nTum = 0, nG = 0, nWisp = 0;
+      const gearOn = s.textures.exists("ftc-gear"), GEAR_MAX = Math.round(Q().texts * 30);
+      const skit = A("skittles"), TUM_MAX = Math.round(Q().flung * 0.8);
       const napFade = nap ? Math.max(0.12, 1 - nap.t / 1.5 * 0.88) : 1;
-      const elOn = A("elements") && !crowd, flameMax = Q().texts * 8, iceMax = Q().texts * 12;
+      const elOn = A("elements") && !crowd, flameMax = Q().texts * 8, iceMax = Q().texts * 12, WISP_MAX = crowd ? 4 : Q().texts * 4;
+      hqGrow(es.length + 16);
+      if (ARTOK) {
+        // the horde on y-band Blitters: bobs move, flip, tint, fade and change frame, nothing else,
+        // so the walk, the hit flash and burning are all frames. Elites, held ones and big ones are
+        // Images (they scale), sorted into the same bands.
+        let ii = 0;
+        for (; i < es.length; i++) {
+          const e = es[i];
+          if (e.boss) {                         // the boss is its own big sprite
+            const bi = s.bossImg; bossLook(s, bi, e, e.x, e.y, now);
+            if (e.hitT > 0 && hitFlash) bi.setTintFill(0xffffff); else bi.clearTint();
+            s.swings.lineStyle(3, e.colour, 0.7); s.swings.strokeEllipse(e.x, e.y + 38, 96 + Math.sin(now / 200) * 4, 28 + Math.sin(now / 200));
+            drawHp(s.hpG, e.x, e.y - 58, 70, e.hp / e.max, 0xffd23a);
+            continue;
+          }
+          // how far it moved since the last frame: the walk advances by distance (34 px a cycle),
+          // so slow ones step slowly and ones that have stopped stand still (frame 1)
+          // (measured in game time, so a fast screen that draws twice per game step doesn't stutter)
+          if (e._lx === undefined) { e._lx = e.x; e._ly = e.y; e._lt = st.t; e._wp = (e.id * 2.7) % 8; e._sp = 0; e._fl = (e.id & 1) === 1; }
+          if (e._lt !== st.t) {
+            const sdt = Math.max(1 / 240, st.t - e._lt), md = Math.hypot(e.x - e._lx, e.y - e._ly);
+            e._lx = e.x; e._ly = e.y; e._lt = st.t;
+            e._sp += ((md < 40 ? md / sdt : 0) - e._sp) * 0.3;
+            if (e._sp > 7) e._wp += Math.min(md, 12) / 34 * 8;
+          }
+          const walking = waddle && !e.attacking && !e.held && e._sp > 7;
+          if (walking) nW++;
+          const fdx = W2 - e.x;
+          if (fdx < -6) e._fl = true; else if (fdx > 6) e._fl = false;       // face Flash
+          const x = e.fx, tnow = st.t;
+          const frozen = x && (x.frozen || 0) > tnow, burning = x && x.burn && x.burn.until > tnow;
+          const hit = e.hitT > 0 && hitFlash;
+          let tint = 0xffffff;
+          if (hit) nH++;
+          else if (x && A("status_tints")) {
+            tint = frozen ? 0xbfefff : (x.stun || 0) > tnow ? 0xffffa0 : burning ? 0xffffff
+              : x.poison && x.poison.until > tnow ? 0xb8f08a : (x.curse || 0) > tnow ? 0xd0a8ff : (x.chill || 0) > tnow ? 0xdcf4ff : typeTint(e.colour);
+          } else tint = typeTint(e.colour);
+          const elS = e.elem && HD.el && HD.el[e.elem];          // baked eyes: no tint over the whole body
+          if (elS && !hit && tint === typeTint(e.colour)) tint = 0xffffff;
+          // plain skellies walk one of the three newer walks (by id); crowned, burning and geared ones keep the first walk
+          const gearK = gearOf(e);
+          const mix = !e.elite && !gearK && HD.walks && HD.walks.length === HD.walksW.length && HD.walks.length ? e.id % HD.walks.length : -1;
+          const S = elS && !hit && !(burning && A("status_tints")) ? elS : hit ? (e.elite ? HD.guardW : mix >= 0 ? HD.walksW[mix] : HD.walkW) : burning && A("status_tints") ? HD.burn : e.elite ? HD.guard : mix >= 0 ? HD.walks[mix] : HD.walk;
+          const fi = walking || (burning && !frozen) ? Math.floor(e._wp) % S.n : 0;
+          let px = e.x, py = e.y + FOOT_E * e.size;
+          if (e.attacking && lunge) {          // lunge at Flash, in whole pixels
+            const l = Math.round(Math.max(0, Math.sin((now / 1000 * 9 + e.id * 1.7) * 1.4)) * 4), dx = W2 - e.x, dy = H2 - e.y, d = Math.hypot(dx, dy) || 1;
+            px += dx / d * l; py += dy / d * l; nL++;
+          }
+          const tum = skit && e.tum && nTum < TUM_MAX;
+          if (tum) nTum++;
+          const big = e.elite || e.held || e.size > 1.15 || tum;
+          if (big) {
+            const sp = pools.enemies[ii] || (pools.enemies[ii] = s.add.image(0, 0, HD.key, S.fr[0].name)); ii++;
+            sp.setTexture(HD.key, S.fr[fi].name).setOrigin(S.fx / S.w, S.fy / S.h).setFlipX(e._fl).setVisible(true).setAlpha(napFade).setTint(tint);
+            if (e.held) { sp.setPosition(e.x, e.y + 20).setRotation(e.thrown ? now / 45 : Math.sin(now / 40) * 0.5).setScale(e.size * 1.12).setDepth(5.55); nPaw++; }
+            else if (tum) {                    // 🎳 knocked flying: it leans back the way it's going, and hops
+              const ks = Math.hypot(e.kx, e.ky), lean = Math.min(1.25, ks / 380) * (e.kx >= 0 ? 1 : -1);
+              sp.setPosition(Math.round(px), Math.round(py - Math.min(8, ks / 60))).setRotation(lean).setScale(e.size).setDepth(bandDepth(bandOf(py)) + 0.0001);
+            }
+            else sp.setPosition(Math.round(px), Math.round(py)).setRotation(0).setScale(e.size).setDepth(bandDepth(bandOf(py)) + 0.0001);
+          } else {
+            const fr = S.fr[fi];
+            hqPush(py, Math.round(px) - (e._fl ? S.w - S.fx : S.fx), Math.round(py) - S.fy, fr, e._fl ? 1 : 0, tint, napFade);
+          }
+          // 💀 the 12 Skellies: what each type carries or wears, on top of the shared body
+          // (a Muay Thai headband, a shield, a spear, a food cart, a motorbike, a gong...)
+          if (gearOn && gearK && nG < GEAR_MAX && !e.held) {
+            const gfr = GEAR_FR[gearK], gi = pools.gear[nG] || (pools.gear[nG] = s.add.image(0, 0, "ftc-gear", gfr[0]).setOrigin(36 / 71, 84 / 89)); nG++;
+            // hats ride the head (up a pixel on the lift frames); things in the hands follow the hands up and down
+            // and swing a little with the walk (hand heights measured off the skel64 walk, 29 Nov)
+            const hat = HATS.indexOf(gearK) >= 0, w8 = S.n === 8 && walking;
+            const bob = hat ? ((fi === 2 || fi === 6) && S.n === 8 ? -1 : 0) : w8 ? GEAR_HAND[fi] : 0;
+            const sway = !hat && w8 ? Math.sin(fi / 8 * 6.283) * 0.06 * (e._fl ? -1 : 1) : 0;
+            gi.setFrame(gfr[gfr.length > 1 ? Math.floor(now / 180 + e.id) % gfr.length : 0]).setVisible(true).setFlipX(e._fl).setAlpha(napFade)
+              .setPosition(Math.round(px), Math.round(py) + bob * e.size).setScale(e.size).setRotation(tum ? Math.min(1.25, Math.hypot(e.kx, e.ky) / 380) * (e.kx >= 0 ? 1 : -1) : sway)
+              .setTint(hit ? 0xffffff : frozen ? 0xbfefff : burning ? 0xffb88a : tint !== 0xffffff ? tint : 0xffffff).setDepth(bandDepth(bandOf(py)) + 0.00015);
+          }
+          // 💠 element skellies: a wisp off the crown, in the element's colour (a budget a frame)
+          if (elS && nWisp < WISP_MAX && Math.random() < 0.22 && fx.length < Q().fx) { nWisp++;
+            const wc = WISP_C[e.elem]; fx.push({ k: "part", rise: true, x: px + (Math.random() - 0.5) * 4, y: py - (S.fy - 3) * e.size, vx: (Math.random() - 0.5) * 10, vy: -30 - Math.random() * 25, r: 1.6 + Math.random() * 1.2, life: 0.4, max: 0.4, c: wc[Math.random() < 0.5 ? 0 : 1] }); }
+          // 🔥 burning ones give off flames, 🧊 frozen ones sit in a block of ice (a budget a frame)
+          if (elOn && burning && nFl < flameMax && Math.random() < 0.35 && fx.length < Q().fx) { nFl++;
+            fx.push({ k: "part", rise: true, x: e.x + (Math.random() - 0.5) * 16 * e.size, y: e.y - 10 * e.size, vx: (Math.random() - 0.5) * 16, vy: -50 - Math.random() * 40, r: 2.2 + Math.random() * 2, life: 0.45, max: 0.45, c: Math.random() < 0.5 ? 0xffb347 : 0xff6a2a }); }
+          if (elOn && frozen && nIce < iceMax) { nIce++; const rw = 18 * e.size, top = py - 62 * e.size;
+            s.swings.fillStyle(0xbfefff, 0.22); s.swings.fillRect(e.x - rw, top, rw * 2, py - top);
+            s.swings.lineStyle(1.5, 0xf0fdff, 0.85); s.swings.strokeRect(e.x - rw, top, rw * 2, py - top);
+            s.swings.lineBetween(e.x - rw + 3, top + 3, e.x - rw + 9, top + 3); }
+          if (x && (x.mark || 0) > tnow) { const my = e.y - 8 * e.size; s.swings.lineStyle(2, 0xff4a6a, 0.9); s.swings.strokeCircle(e.x, my, 18 * e.size); s.swings.lineBetween(e.x - 26, my, e.x - 12, my); s.swings.lineBetween(e.x + 12, my, e.x + 26, my); }
+          if (e.elite) {      // a ring on the ground for elites, and a bar over the crown
+            const rg = pools.rings[ri] || (pools.rings[ri] = s.add.image(0, 0, "ftc-ring").setDepth(2)); ri++;
+            const k = e.size * (elitePulse ? 0.95 + Math.sin((now / 1000 * 9 + e.id * 1.7) * 0.5) * 0.06 : 1);
+            rg.setVisible(true).setPosition(e.x, py - 2).setScale(k * 1.3, k * 0.6);
+            if (e.hp < e.max) drawHp(s.hpG, e.x, py - S.fy * e.size - 8, Math.max(26, 26 * e.size), e.hp / e.max, 0xff5a5a);
+            if (elitePulse) nE++;
+          }
+        }
+        hqFlush();
+        for (; ii < pools.enemies.length; ii++) pools.enemies[ii].setVisible(false);
+        for (let g = nG; g < pools.gear.length; g++) pools.gear[g].setVisible(false);
+        drawBodies(s);
+      } else
       for (; i < es.length; i++) {
         const e = es[i];
         const sp = pools.enemies[i] || (pools.enemies[i] = s.add.image(0, 0, "ftc-skel").setDepth(3));
@@ -1153,9 +1618,9 @@
         sp.setAlpha(napFade);
         if (e.boss) {                         // the boss is its own big sprite
           sp.setVisible(false);
-          const bi = s.bossImg; bi.setVisible(true).setPosition(sp.x, sp.y).setScale(1 + Math.sin(now / 300) * 0.02);
+          const bi = s.bossImg; bossLook(s, bi, e, sp.x, sp.y, now);
           if (e.hitT > 0 && hitFlash) bi.setTintFill(0xffffff); else bi.clearTint();
-          s.swings.lineStyle(3, e.colour, 0.7); s.swings.strokeCircle(e.x, e.y + 6, 40 + Math.sin(now / 200) * 2);
+          s.swings.lineStyle(3, e.colour, 0.7); s.swings.strokeEllipse(e.x, e.y + 38, 96 + Math.sin(now / 200) * 4, 28 + Math.sin(now / 200));
           drawHp(s.hpG, e.x, e.y - 58, 70, e.hp / e.max, 0xffd23a);
           continue;
         }
@@ -1186,6 +1651,7 @@
       for (; i < pools.enemies.length; i++) pools.enemies[i].setVisible(false);
       if (!st.boss || !st.boss.alive) s.bossImg.setVisible(false);
       for (; ri < pools.rings.length; ri++) pools.rings[ri].setVisible(false);
+      if (ARTOK) drawWorld(s, W2, H2, now);
       useF("lunge", nL); useF("waddle", nW); useF("hit_flash", nH); useF("elite_pulse", nE); useF("paws", nPaw); useF("elements", nFl + nIce);
       // 🐾 the paw reaching out to whatever it has grabbed
       let pi0 = 0;
@@ -1212,6 +1678,8 @@
         sp.setVisible(st.phase === "fight").setPosition(p.x, p.y + Math.sin(now / 260 + p.id) * 3).setRotation(Math.sin(now / 400 + p.id) * 0.25).setAlpha(blink ? 0.45 : 1);
       }
       for (; fi0 < pools.fish.length; fi0++) pools.fish[fi0].setVisible(false);
+      drawFinds(s, now);
+      drawLanes(s, now);
       // projectiles
       i = 0;
       for (const p of st.proj) {
@@ -1250,7 +1718,21 @@
         if (f.life <= 0) { fx.splice(k, 1); continue; }
         const a = f.life / f.max;
         if (f.k === "ring") { s.swings.lineStyle(3, f.c, a); s.swings.strokeCircle(f.x, f.y, f.r * (1.15 - a * 0.6)); }
+        else if (f.k === "find_open") {                       // 🎁 an opened chest, fading where it stood
+          const sp = f.img || (f.img = s.add.image(0, 0, "ftc-finds", f.frame).setOrigin(0.5, 0.92).setDepth(4.9));
+          sp.setVisible(true).setPosition(Math.round(f.x), Math.round(f.y)).setScale(2).setAlpha(Math.min(1, a * 2));
+          if (f.life - dt <= 0) { sp.destroy(); f.img = null; }
+        }
         else if (f.k === "arc") { s.swings.lineStyle(5, f.c, a * 0.8); s.swings.beginPath(); s.swings.arc(f.x, f.y, f.r * 0.8, f.a - (f.w || 1.1), f.a + (f.w || 1.1)); s.swings.strokePath(); }
+        else if (f.k === "line") {                            // a charging skellie's line: where it's about to go
+          const L = f.len * Math.min(1, (1 - a) * 3); s.swings.lineStyle(3, f.c, 0.35 + a * 0.5); s.swings.lineBetween(f.x, f.y, f.x + f.dx * L, f.y + f.dy * L);
+          s.swings.fillStyle(f.c, a); s.swings.fillTriangle(f.x + f.dx * L, f.y + f.dy * L, f.x + f.dx * (L - 12) - f.dy * 7, f.y + f.dy * (L - 12) + f.dx * 7, f.x + f.dx * (L - 12) + f.dy * 7, f.y + f.dy * (L - 12) - f.dx * 7);
+        }
+        else if (f.k === "stars") {                           // 💫 stunned: stars circle Flash's head
+          const fl = st.flash, cx = fl ? fl.x : f.x, cy = fl ? fl.y - 34 : f.y, t = performance.now() / 160;
+          for (let j = 0; j < 3; j++) { const an = t + j * 2.094, sx = cx + Math.cos(an) * 14, sy = cy + Math.sin(an) * 5;
+            s.swings.fillStyle(f.c, Math.min(1, a * 2)); s.swings.fillTriangle(sx, sy - 4, sx - 3.5, sy + 2.5, sx + 3.5, sy + 2.5); s.swings.fillTriangle(sx, sy + 4, sx - 3.5, sy - 2.5, sx + 3.5, sy - 2.5); }
+        }
         else if (f.k === "spark") { const g2 = f.glow ? s.glowG : s.swings; g2.fillStyle(f.c, a); g2.fillCircle(f.x, f.y, f.r * (1.5 - a * 0.5)); }
         else if (f.k === "warn") {
           s.swings.lineStyle(2, f.c, 0.9); s.swings.strokeCircle(f.x, f.y, f.r);
@@ -1340,7 +1822,7 @@
     function sceneUpdate(time, delta) {
       const dt = Math.min(delta / 1000, 0.1);
       slowF += (slowTo - slowF) * Math.min(1, dt * 5);
-      acc += dt * speed * slowF;
+      if (hitStop > 0) hitStop -= dt; else acc += dt * speed * slowF;     // 🎳 the hit stop: the game holds still a moment
       let steps = 0;
       const t0 = performance.now();
       // catch up after a slow frame, but never by more than ~12 ms of work: a slow
@@ -1349,7 +1831,10 @@
       if (steps >= 8 * speed) acc = 0;
       const t1 = performance.now();
       handleEvents(sim.drain());
+      skittlesAfter();
       draw(dt);
+      drawFunny(dt);
+      camUpdate(dt);
       if (scene) { showLocation(); drawSpells(scene, dt); }
       updateGems(dt); updateCard();
       const t2 = performance.now();
@@ -1359,10 +1844,116 @@
       if (time - lastUi > 100) { lastUi = time; updateHud(); }
     }
 
+
+    // ------------------------------------------------------------ 📷 the camera (step 2)
+    // The canvas is the arena box's real size in device pixels and the art is drawn at a
+    // whole-number zoom, so every art pixel is an exact square of screen pixels (pixel-
+    // sharp; before, the whole 1000-tall arena was squeezed into the box at about 0.64).
+    // The arena (st.W x 1000) is bigger than what the camera shows, so it follows Flash,
+    // keeping him in the middle of the clear band between the HUD bars. Skellies come in
+    // from the arena's edges, which are now out of sight more often than not.
+    // Game settings -> camera (row "camera"): on (0 = the old whole-arena view), zoom
+    // (0 = auto, or a whole number), view_px (auto zoom: one step per this many device
+    // pixels of height), follow (0-1, how quickly it catches up), lead (how far it looks
+    // ahead of where Flash is walking, in seconds of his movement).
+    const CAMS = Object.assign({ on: 1, zoom: 0, view_px: 760, follow: 0.12, lead: 0.35 },
+                               ((sim.D.settings || {}).camera || {}).values || {});
+    const camSt = { z: 1, x: -1, y: -1, dw: 0, dh: 0 };
+    function camSize() {
+      const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+      // the arena box's own size (while it's hidden or collapsed: keep what we have)
+      let w = canvasBox.clientWidth, hh = canvasBox.clientHeight;
+      if (!w || !hh) { if (camSt.dw) return { dw: camSt.dw, dh: camSt.dh }; w = el.clientWidth || 600; hh = el.clientHeight || 1000; }
+      return { dw: Math.max(160, Math.round(w * dpr)), dh: Math.max(160, Math.round(hh * dpr)) };
+    }
+    // ⚙ View: auto, or the player's own zoom (1x the whole arena at most, 2x close, 3x closer)
+    const viewPick = () => [1, 2, 3].includes(+prefs.view) ? +prefs.view : 0;
+    function camPickZoom(dw, dh) {
+      if (!CAMS.on) return Math.min(dw / st.W, dh / FlashSim.H);          // the old view: the whole arena in the box
+      if (viewPick()) return viewPick();
+      if (+CAMS.zoom > 0) return Math.max(1, Math.round(+CAMS.zoom));
+      return Math.max(1, Math.round(dh / Math.max(200, +CAMS.view_px || 760)));
+    }
+    const camZ = () => camSt.z;
+    // what the camera shows, in arena units
+    function camView() {
+      const vw = (camSt.dw || 600) / camSt.z, vh = (camSt.dh || 1000) / camSt.z;
+      return { vw, vh, x0: camSt.x - vw / 2, y0: camSt.y - vh / 2, x1: camSt.x + vw / 2, y1: camSt.y + vh / 2 };
+    }
+    function camResize() {
+      const { dw, dh } = camSize();
+      if (dw === camSt.dw && dh === camSt.dh && camPickZoom(dw, dh) === camSt.z) return false;
+      camSt.dw = dw; camSt.dh = dh; camSt.z = camPickZoom(dw, dh);
+      try { game.scale.setGameSize(dw, dh); game.scale.getParentBounds(); game.scale.refresh(); if (scene) { scene.cameras.resize(dw, dh);
+        if (nap && !nap.rm) scene.cameras.main.centerOn(nap.x, nap.y);      // the nap keeps its own zoom, just stays on Flash
+        else scene.cameras.main.setZoom(camSt.z); } } catch (e) {}
+      camUpdate(0, true);
+      return true;
+    }
+    function camUpdate(dt, snap) {
+      if (!scene) return;
+      const c = scene.cameras.main;
+      if (!camSt.dw) { const sz = camSize(); camSt.dw = sz.dw; camSt.dh = sz.dh; camSt.z = camPickZoom(sz.dw, sz.dh); c.setZoom(camSt.z); snap = true; }
+      if (nap && !nap.rm) {                             // the nap pans and zooms by itself; the vignette follows what it shows
+        const wv = c.worldView; if (world.vig && world.vig.visible && wv.width) world.vig.setPosition(wv.x, wv.y).setDisplaySize(wv.width, wv.height);
+        if (gemL) gemL.setVisible(false);
+        return;
+      }
+      if (gemL && !gemL.visible) gemL.setVisible(true);
+      const W = st.W, H = FlashSim.H, { vw, vh } = camView();
+      // the HUD covers the top and the bottom of the box: aim at the band in between
+      const b = gemBand(), u = vh / FlashSim.H, topU = b.top * u * 0.8, botU = b.bottom * u * 0.8;
+      const f = st.flash;
+      let tx = W / 2, ty = H / 2;
+      if (f && st.phase !== "start" && CAMS.on) {
+        const lead = +CAMS.lead || 0;
+        tx = f.x + (f.vx || 0) * lead; ty = f.y + (f.vy || 0) * lead - (topU - botU) / 2;
+      }
+      // keep the arena filling the view (the strips under the HUD may show past its edge)
+      const xMin = vw / 2, xMax = W - vw / 2, yMin = vh / 2 - topU, yMax = H - vh / 2 + botU;
+      tx = xMin > xMax ? W / 2 : Math.max(xMin, Math.min(xMax, tx));
+      ty = yMin > yMax ? (H + botU - topU) / 2 : Math.max(yMin, Math.min(yMax, ty));
+      if (snap || camSt.x < 0) { camSt.x = tx; camSt.y = ty; }
+      else { const k = 1 - Math.pow(1 - Math.max(0.01, Math.min(1, +CAMS.follow || 0.12)), Math.min(0.1, dt) * 60); camSt.x += (tx - camSt.x) * k; camSt.y += (ty - camSt.y) * k; }
+      if (c.zoom !== camSt.z && !(c.zoomEffect && c.zoomEffect.isRunning)) c.setZoom(camSt.z);
+      c.centerOn(camSt.x, camSt.y);
+      // whole device pixels, so the art never swims between pixels
+      c.scrollX = Math.round(c.scrollX * camSt.z) / camSt.z; c.scrollY = Math.round(c.scrollY * camSt.z) / camSt.z;
+      const v = camView();
+      if (world.vig && world.vig.visible) world.vig.setPosition(v.x0, v.y0).setDisplaySize(v.vw, v.vh);
+      if (gemL) gemL.setPosition(v.x0, v.y0).setScale(v.vh / FlashSim.H);
+      camEdge(v);
+    }
+    // When the view is bigger than the arena (a big screen at 1x), the ground past its
+    // edge is dark, and skellies walking in out there come out of the dark.
+    let edgeG = null, edgeKey = "";
+    function camEdge(v) {
+      const W = st.W, H = FlashSim.H, show = v.x0 < 0 || v.y0 < 0 || v.x1 > W || v.y1 > H;
+      if (!edgeG) { if (!show) return; edgeG = scene.add.graphics().setDepth(30); }
+      edgeG.setVisible(show); if (!show) return;
+      const key = W + "x" + H; if (key === edgeKey) return; edgeKey = key;
+      const g = edgeG, C = 0x0c0a10, P = 3000, F = 56;
+      g.clear(); g.fillStyle(C, 1);
+      g.fillRect(-P, -P, W + 2 * P, P); g.fillRect(-P, H, W + 2 * P, P); g.fillRect(-P, 0, P, H); g.fillRect(W, 0, P, H);
+      for (let i = 0; i < 8; i++) {                       // a soft edge just inside the arena
+        const a = 0.55 * (1 - i / 8), d = i * F / 8, t = F / 8;
+        g.fillStyle(C, a);
+        g.fillRect(0, d, W, t); g.fillRect(0, H - d - t, W, t); g.fillRect(d, 0, t, H); g.fillRect(W - d - t, 0, t, H);
+      }
+    }
+    // Word gems, the mini tests and the learn cards stay put on the screen while the
+    // arena moves under them: they live in one layer that rides with the camera. Their
+    // coordinates are the old ones (a box gemVW() wide and 1000 tall, whatever the zoom),
+    // so their sizes and the gem band didn't change.
+    let gemL = null;
+    function gemLayer() { if (!gemL && scene) gemL = scene.add.container(0, 0).setDepth(40); camUpdate(0); return gemL; }
+    const gemVW = () => { const v = camView(); return FlashSim.H * v.vw / v.vh; };
+    const gemX = g => { const v = camView(); return v.x0 + g.x * v.vh / FlashSim.H; };
+    const gemY = g => { const v = camView(); return v.y0 + g.y * v.vh / FlashSim.H; };
     const game = new Phaser.Game({
-      type: Phaser.AUTO, parent: canvasBox, width: st.W, height: FlashSim.H, backgroundColor: "#14111a",
+      type: Phaser.AUTO, parent: canvasBox, width: camSize().dw, height: camSize().dh, backgroundColor: "#0c0a10",
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-      scene: { create: sceneCreate, update: sceneUpdate }, banner: false, audio: { noAudio: true },
+      scene: { preload: scenePreload, create: sceneCreate, update: sceneUpdate }, banner: false, audio: { noAudio: true },
     });
 
     // ------------------------------------------------------------ word gems
@@ -1411,7 +2002,7 @@
       } catch (e) {}
       return band;
     }
-    const gemBox = g => { const b = gemBand(); return { x0: 30 + g.w / 2, x1: st.W - 30 - g.w / 2, y0: b.top + g.h / 2, y1: FlashSim.H - b.bottom - g.h / 2 }; };
+    const gemBox = g => { const b = gemBand(); return { x0: 30 + g.w / 2, x1: gemVW() - 30 - g.w / 2, y0: b.top + g.h / 2, y1: FlashSim.H - b.bottom - g.h / 2 }; };
     // ------------------------------------------------------------ the voice
     // Dan: "we need to absolutely guarantee sound with words/sentences works
     // perfectly." Every word and sentence the card, the gems and the
@@ -1699,7 +2290,8 @@
     const hintOn = g => mode === "learn" && !g.learn && !g.test && !g.noHint && (showAll || (!g.decoy && needsHint(g.word)));
     function makeGem(word, side, o = {}) {
       const s = scene;
-      const c = s.add.container(0, 0).setDepth(40);
+      const c = s.add.container(0, 0);
+      gemLayer().add(c);
       // in Learn mode a Thai gem keeps room for its English underneath
       const room = side === "th" && mode === "learn" && !o.noHint;
       const off = room ? -10 : 0;
@@ -1768,7 +2360,7 @@
     }
     function spawnMiniTest(w) {
       if (!scene) return false;
-      const b = gemBand(), x = st.W / 2;
+      const b = gemBand(), x = gemVW() / 2;
       const thai = makeGem(w, "th", { noHint: true });
       thai.c.add(scene.add.text(0, -thai.h / 2 - 13, "✍ MINI TEST", { fontFamily: "Segoe UI, system-ui, sans-serif", fontSize: "15px",
         fontStyle: "bold", color: "#ffd23a" }).setOrigin(0.5));
@@ -1804,7 +2396,7 @@
       thai.done = true;
       if (!en.decoy && en.word.id === w.id) {
         SFX.play("right"); ladderRight(w, false); logWord(w, "right"); matchesRun++;
-        for (const x of [thai, en]) for (let i = 0; i < 18; i++) burst(x.x, x.y, 0xffd23a, 300);
+        for (const x of [thai, en]) for (let i = 0; i < 18; i++) burst(gemX(x), gemY(x), 0xffd23a, 300);
         floatText(`✅ Passed! ${w.th} = ${short(w.en)}`, false, true);
         sim.applyReward({ v: 1, kind: "reward", source: "match", strength: 1, streak: ++matchRun, word: w.th });
         if (opts.onWord) try { opts.onWord({ result: "match", id: w.id }); } catch (e) {}
@@ -1841,7 +2433,7 @@
     }
     let teach = null, teachG = null;
     function drawTeach(dt) {
-      if (!teachG && scene) teachG = scene.add.graphics().setDepth(41);
+      if (!teachG && scene) { teachG = scene.add.graphics(); gemLayer().add(teachG); }
       if (!teachG) return;
       teachG.clear();
       if (!teach) return;
@@ -1880,7 +2472,7 @@
         if (!helped) a.word.level = Math.min(5, (a.word.level || 0) + 1);
         ladderRight(a.word, helped);
         matchRun++; matchesRun++;
-        for (const x of [a, g]) for (let i = 0; i < 14; i++) burst(x.x, x.y, x.side === "th" ? 0xc58aff : 0x6cc8ff, 260);
+        for (const x of [a, g]) for (let i = 0; i < 14; i++) burst(gemX(x), gemY(x), x.side === "th" ? 0xc58aff : 0x6cc8ff, 260);
         floatText(`${a.word.th} = ${short(a.word.en)}${matchRun >= 3 ? `  ×${matchRun}!` : ""}`);
         sim.applyReward({ v: 1, kind: "reward", source: "match", strength: helped ? MS.learn_helped_strength : 1, streak: matchRun, word: a.word.th });
         dropGem(a); dropGem(g);
@@ -2745,7 +3337,7 @@
       learn.i++;
       if (learn.i >= learn.queue.length) return startTest();
       const it = learn.queue[learn.i], w = it.r.w, first = it.rep % 2 ? "en" : "th";
-      const b = gemBand(), mid = (b.top + FlashSim.H - b.bottom) / 2, x = st.W / 2;
+      const b = gemBand(), mid = (b.top + FlashSim.H - b.bottom) / 2, x = gemVW() / 2;
       const g1 = makeGem(w, first, { noHint: true }), g2 = makeGem(w, first === "th" ? "en" : "th", { noHint: true });
       Object.assign(g1, { x, y: mid - 85, fixed: true, learn: true }); Object.assign(g2, { x, y: mid + 85, fixed: true, learn: true, delay: 0.9 });
       for (const g of [g1, g2]) { g.paint(true); g.c.setAlpha(0); gems.push(g); }
@@ -2759,7 +3351,7 @@
       const it = learn.item; if (!it || it.done) return;
       if (g.side === "th") return;                              // it has just spoken
       it.done = true; ladderRight(it.w, true);
-      for (const x of [it.g1, it.g2]) for (let i = 0; i < 10; i++) burst(x.x, x.y, x.side === "th" ? 0xc58aff : 0x6cc8ff, 200);
+      for (const x of [it.g1, it.g2]) for (let i = 0; i < 10; i++) burst(gemX(x), gemY(x), x.side === "th" ? 0xc58aff : 0x6cc8ff, 200);
       setTimeout(nextLearn, 250);
     }
     function startTest() {
@@ -2785,7 +3377,7 @@
         if (!learn.bad.has(a.word.id)) { learn.right++; logWord(a.word, "right"); ladderRight(a.word, false); }
         SFX.play("match");
         learn.done++;
-        for (const x of [a, g]) for (let i = 0; i < 14; i++) burst(x.x, x.y, x.side === "th" ? 0xc58aff : 0x6cc8ff, 260);
+        for (const x of [a, g]) for (let i = 0; i < 14; i++) burst(gemX(x), gemY(x), x.side === "th" ? 0xc58aff : 0x6cc8ff, 260);
         floatText(`${a.word.th} = ${short(a.word.en)}`);
         if (opts.onWord) try { opts.onWord({ result: "match", id: a.word.id }); } catch (e) {}
         dropGem(a); dropGem(g);
@@ -2918,6 +3510,373 @@
         if (left <= 0) { clearInterval(q._tick); timeUp(q); }
       }, 250);
     }
+
+    // ------------------------------------------------------------ 🎁 finds (steps 3 and 4)
+    // The sim drops finds and walks Flash to them (flash-sim.js, "finds"). Here they're
+    // drawn (a glow, a bob, an arrow at the edge of the view when they're out of sight),
+    // and when Flash reaches one a question card opens (Run Design doc, "Questions on
+    // finds"): the fight slows right down, the reward shrinks gold -> silver -> bronze as
+    // the seconds pass, and the answer goes to the learning engine like any card answer.
+    // The timer follows the word: a new word gets no timer (it's a learn card), a word
+    // still being learned gets about 5 s / 10 s, a strong word the fast 3 s / 6 s.
+    // A wrong answer still pays a little and never costs Flash anything.
+    // Game settings -> finds: slow_motion, card (0 = claim without a question),
+    // strong_gold/strong_silver, learning_gold/learning_silver (seconds), max_factor.
+    const FDS = Object.assign({ slow_motion: 0.2, card: 1, strong_gold: 3, strong_silver: 6, learning_gold: 5, learning_silver: 10, max_factor: 2.5 },
+                              ((sim.D.settings || {}).finds || {}).values || {});
+    const FIND_NAME = { chest: "Chest", xp: "Bone dust", food: "Street food", lucky: "Lucky find", gamble: "Night market gamble", nap: "Nap-time review", stall: "Food stall" };
+    const FIND_ICON = { chest: "🎁", xp: "✨", food: "🍽", lucky: "🍀", gamble: "🎲", nap: "💤", stall: "🍜" };
+
+    // ------------------------------------------------------------ 👕 Flash's outfits (layers)
+    // Made in wip-flash2 (28 Nov): each outfit is a layer of frames holding only the pixels that
+    // differ from Flash (flash_scarf/idle2 over flash/idle2), drawn over him with the same frame,
+    // position and flip; they stack, bottom first. Dan: keep them all as unlockables earned by
+    // playing. The counts live in this browser (prefs.life), and the picks in ⚙ Options.
+    const OUTFITS = [
+      { id: "flash_bolt_fur", name: "⚡ Bolt (fur)", need: { kills: 0 } },
+      { id: "flash_shorts", name: "🩳 Muay Thai shorts", need: { kills: 2000 } },
+      { id: "flash_shirt", name: "👕 Flower shirt", need: { rounds: 15 } },
+      { id: "flash_bolt_collar", name: "⚡ Bolt collar", need: { bosses: 1 } },
+      { id: "flash_scarf", name: "🧣 Pha khao ma scarf", need: { kills: 15000 } },
+      { id: "flash_prajied", name: "🎗 Prajied armband", need: { rounds: 40 } },
+      { id: "flash_headband", name: "🥊 Mongkhon headband", need: { bosses: 5 } },
+    ];
+    const life = prefs.life || (prefs.life = { kills: 0, rounds: 0, bosses: 0 });
+    const needText = n => n.kills ? `${n.kills.toLocaleString()} skellies` : n.rounds ? `${n.rounds} rounds` : n.bosses ? `${n.bosses} boss${n.bosses > 1 ? "es" : ""}` : "";
+    const outfitOpen = o => Object.entries(o.need).every(([k, v]) => (life[k] || 0) >= v);
+    const worn = () => (prefs.outfit || []).filter(id => { const o = OUTFITS.find(x => x.id === id); return o && outfitOpen(o); });
+    let lifeSaveT = 0;
+    function lifeCount(k, n) {
+      const before = OUTFITS.filter(outfitOpen).length;
+      life[k] = (life[k] || 0) + (n || 1);
+      const now = OUTFITS.filter(outfitOpen);
+      if (now.length > before) { const o = now[now.length - 1]; floatText(`👕 New outfit unlocked: ${o.name}! Wear it from ⚙ Options`); savePrefs(); }
+      else if (performance.now() - lifeSaveT > 15000) { lifeSaveT = performance.now(); savePrefs(); }
+    }
+    function drawOutfit(s) {
+      const ids = ARTOK ? worn() : [];
+      s.outfit = s.outfit || [];
+      const fr = s.flash.frame && s.flash.frame.name, base = s.flash.texture.key === FL.key && fr && fr.startsWith("flash/") ? fr.slice(6) : null;
+      let i = 0;
+      if (base && s.flash.visible) for (const id of ids) {
+        const name = id + "/" + base; if (!s.textures.get(FL.key).has(name)) continue;
+        const im = s.outfit[i] || (s.outfit[i] = s.add.image(0, 0, FL.key, name)); i++;
+        im.setFrame(name).setOrigin(s.flash.originX, s.flash.originY).setFlipX(s.flash.flipX).setPosition(s.flash.x, s.flash.y)
+          .setScale(s.flash.scaleX, s.flash.scaleY).setRotation(s.flash.rotation).setDepth(s.flash.depth + 0.001 * i).setVisible(true).setAlpha(s.flash.alpha)
+          .setTint(s.flash.tintTopLeft);
+      }
+      for (; i < s.outfit.length; i++) s.outfit[i].setVisible(false);
+    }
+    // ☠️ a boss: its own drawing (bosses.png, 1x art shown at 2x) if there is one, facing Flash, breathing
+    function bossLook(s, bi, e, x, y, now) {
+      const tex = s.textures.exists("ftc-bosses") && s.textures.get("ftc-bosses"), has = tex && tex.has(e.type);
+      if (has) {
+        if (bi.texture.key !== "ftc-bosses" || bi.frame.name !== e.type) bi.setTexture("ftc-bosses", e.type).setOrigin(0.5, 76 / 80);
+        bi.setVisible(true).setPosition(Math.round(x), Math.round(y + 40)).setFlipX(st.flash && st.flash.x < x).setScale(2, 2 * (1 + Math.sin(now / 420) * 0.015));
+        if (s.textures.get("ftc-bosses").source[0].filterMode !== 1) s.textures.get("ftc-bosses").setFilter(Phaser.Textures.FilterMode.NEAREST);
+      } else bi.setVisible(true).setPosition(x, y).setScale(1 + Math.sin(now / 300) * 0.02);
+    }
+
+    // ------------------------------------------------------------ 🎳 the Strike Ball
+    // A thin lane lights up for a moment, then the ball rolls down it, spinning, leaving a
+    // streak; everything in the lane flies (the sim makes them skittles bodies). "STRIKE!"
+    // when it took 10 or more.
+    let laneG = null;
+    const laneAimAt = {};
+    function ballTexture(s) {
+      if (s.textures.exists("ftc-sball")) return;
+      const N = 30, t = s.textures.createCanvas("ftc-sball", N * 4, N), c = t.getContext(), R = N / 2 - 1;
+      const col = { out: "#121a38", lo: "#2c3c78", base: "#4a64b0", hi: "#7f9ee0", hole: "#0b0f22", shine: "#e8f0ff" };
+      for (let f = 0; f < 4; f++) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const dx = x + 0.5 - N / 2, dy = y + 0.5 - N / 2, d = Math.hypot(dx, dy);
+        if (d > R) continue;
+        let k = d > R - 1.2 ? "out" : (-0.6 * dx - 0.7 * dy) / R > 0.35 ? "hi" : (-0.6 * dx - 0.7 * dy) / R > -0.35 ? "base" : "lo";
+        // three finger holes, turning with the frame (the roll)
+        const a0 = f * Math.PI / 2;
+        for (const [ox, oy] of [[-3, -4], [3, -4], [0, 3]]) {
+          const hx = ox * Math.cos(a0) - oy * Math.sin(a0), hy = ox * Math.sin(a0) + oy * Math.cos(a0);
+          if (Math.hypot(dx - hx, dy - hy) < 1.9) k = "hole";
+        }
+        if (Math.hypot(dx + 5, dy + 6) < 1.6) k = "shine";
+        c.fillStyle = col[k]; c.fillRect(f * N + x, y, 1, 1);
+      }
+      t.refresh();
+      for (let f = 0; f < 4; f++) t.add("f" + f, 0, f * N, 0, N, N);
+      t.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    }
+    function drawLanes(s, now) {
+      const ls = (st.phase === "fight" && st.lanes) || [];
+      if (!laneG) laneG = s.add.graphics().setDepth(5.1);
+      laneG.clear();
+      pools.balls = pools.balls || [];
+      let i = 0;
+      for (const L of ls) {
+        if (L.t < 0) {                           // the lane lights up while Flash winds up
+          const k = 1 + L.t / 0.35, a = 0.25 + 0.45 * Math.max(0, k);
+          laneG.lineStyle(L.r * 2 + 6, 0x7f9ee0, a * 0.25).lineBetween(L.x, L.y, L.x + L.ux * L.len, L.y + L.uy * L.len);
+          laneG.lineStyle(2, 0xe8f0ff, a).lineBetween(L.x, L.y, L.x + L.ux * L.len, L.y + L.uy * L.len);
+          continue;
+        }
+        ballTexture(s);
+        // the streak behind it
+        const tail = Math.min(L.gone, 220);
+        laneG.lineStyle(L.r * 2, 0x7f9ee0, 0.22).lineBetween(L.x - L.ux * tail, L.y - L.uy * tail, L.x, L.y);
+        laneG.lineStyle(L.r * 0.8, 0xe8f0ff, 0.35).lineBetween(L.x - L.ux * tail * 0.5, L.y - L.uy * tail * 0.5, L.x, L.y);
+        const b = pools.balls[i] || (pools.balls[i] = s.add.image(0, 0, "ftc-sball", "f0").setDepth(5.2)); i++;
+        const sc = (L.r * 2 + 4) / 30;
+        b.setFrame("f" + (Math.floor(L.gone / 9) % 4)).setPosition(Math.round(L.x), Math.round(L.y - L.r * 0.4)).setScale(Math.max(1, Math.round(sc))).setVisible(true);
+      }
+      for (; i < pools.balls.length; i++) pools.balls[i].setVisible(false);
+    }
+    function laneEvent(e) {
+      if (e.k === "aim") { if (A("skittles")) floatTextOnce("strike", "🎳 Strike Ball! It rolls down the line with the most skellies"); }
+      else if (e.k === "go") { SFX.play("dash"); shake(120, 0.003); }
+      else if (e.k === "end" && e.n >= 10 && st.flash) {
+        const big = e.n >= 50;
+        SFX.play(big ? "level" : "helped");
+        spawnText(st.flash.x, st.flash.y - 70, big ? `🎳 MEGA STRIKE ×${e.n}!` : `🎳 STRIKE! ×${e.n}`, big ? "#ffd23a" : "#e8f0ff", big ? 28 : 22);
+        if (big) shake(260, 0.008);
+      }
+    }
+    const onceShown = {};
+    function floatTextOnce(k, t) { if (onceShown[k]) return; onceShown[k] = 1; floatText(t); }
+    // ------------------------------------------------------------ 🦴 bone explosions + 😹 funny kills
+    // funny-kills.js (made in wip-flash2, 28 Nov) is the engine: baked poses and the 18 rig bones at
+    // 16 spin angles, drawn on two Blitters. Every kill in view bursts into bones (a budget per frame);
+    // now and then one near Flash dies a funny death instead.
+    let FK = null, FKB = null, FKS = null, boomN = 0;
+    const BOOM_MAX = 6;                       // bursts started per frame
+    const inView = (x, y, m) => { const v = camView(); return x > v.x0 - m && x < v.x1 + m && y > v.y0 - m && y < v.y1 + m; };
+    function fkLight(x, y, kind) {
+      if (!scene || !scene.textures.exists("ftc-glow")) return;
+      const b = kind === "boom", g = scene.add.image(x, y, "ftc-glow").setBlendMode(Phaser.BlendModes.ADD).setTint(0xffe1aa).setScale(b ? 0.8 : 0.42).setAlpha(0.9).setDepth(5.7);
+      scene.tweens.add({ targets: g, alpha: 0, scale: g.scale * 1.4, duration: b ? 320 : 220, onComplete: () => g.destroy() });
+    }
+    function funnyKills() {
+      if (FK || !scene || !window.FunnyKills || !scene.textures.exists("ftc-funny")) return FK;
+      try {
+        const ftx = scene.textures.get("ftc-funny"), fframes = {};
+        for (const n of ftx.getFrameNames()) { const f = ftx.get(n); fframes[n] = { frame: { w: f.width, h: f.height } }; }
+        ftx.setFilter(Phaser.Textures.FilterMode.NEAREST);
+        FKS = scene.add.blitter(0, 0, "ftc-funny").setDepth(2.62);
+        FKB = scene.add.blitter(0, 0, "ftc-funny").setDepth(4.95);
+        FK = new FunnyKills({ meta: ftx.customData.meta, frames: fframes }, {
+          flash: () => st.flash || { x: 0, y: 0 },
+          swat: dir => { flashA.thr = 0.24; flashA.face = dir < 0 ? -1 : 1; },
+          findTarget: (fx0, fy0, kx, ky) => {
+            let best = null, bd = 1e9;
+            for (const o of st.enemies) {
+              if (!o.alive || o.boss || (o.x - fx0) * (kx - fx0) >= 0) continue;
+              const d = Math.hypot(o.x - fx0, o.y - fy0);
+              if (d > 36 && d < 220 && d < bd) { bd = d; best = o; }
+            }
+            return best && { x: best.x, y: best.y + FOOT_E, flip: best.x > fx0, get alive() { return best.alive; }, id: best.id };
+          },
+          killTarget: t => sim.killEnemy(t.id, "swat"),
+          light: (x, y, kind) => fkLight(x, y, kind),
+        }, { maxPieces: 900 });
+      } catch (err) { console.warn("funny kills off:", err); FK = null; }
+      return FK;
+    }
+    function drawFunny(dt) {
+      boomN = 0;
+      if (!FK) return;
+      FK.update(Math.min(0.05, dt * (slowF || 1)));
+      FK.renderTo(FKS, FKB);
+    }
+    // the gear frames per skellie type, from gear.json (filled when the sheet loads)
+    const GEAR_FR = {};
+    // about 1 in 10 plain skellies wears a hat (by its id, so it keeps it): ngob, mongkhon, garland, head wrap, fisherman's hat, chada
+    const GEAR_HAND = [0, 0, -1, 0, 0, 0, -1, -1];      // where the hands are, frame by frame (skel64 walk)
+    const HATS = ["hat_ngob", "hat_mongkhon", "hat_garland", "hat_wrap", "hat_fisher", "hat_chada"];
+    const gearOf = e => GEAR_FR[e.type] ? e.type : !e.elite && (e.id % 10) === 3 && (!e.beh) ? (GEAR_FR[HATS[((e.id / 10) | 0) % HATS.length]] ? HATS[((e.id / 10) | 0) % HATS.length] : null) : null;
+    let findCard = null, findG = null, spicyT = 0, findSeen = 0, findForce = null;     // findForce: the bench's "strong / learning / new" test
+    const findFrame = (x, now) => {
+      if (x.kind === "chest") return x.state === "open" ? "chest/2" : Math.floor(now / 900 + x.id) % 4 === 0 ? "chest/2" : "chest/1";
+      if (x.kind === "xp") return "xp/" + (1 + Math.floor(now / 220 + x.id) % 3);
+      if (x.kind === "lucky") return "lucky/" + (1 + Math.floor(now / 260 + x.id) % 3);
+      if (x.kind === "gamble" || x.kind === "nap") return "xp/1";
+      return "food_" + (x.food || "moo_ping") + "/1";
+    };
+    function drawFinds(s, now) {
+      if (!s.textures.exists("ftc-finds")) return;
+      if (!findG) findG = s.add.graphics().setDepth(2.55);
+      findG.clear();
+      const list = (st.phase === "fight" && st.finds) || [], v = camView();
+      let i = 0;
+      for (const x of list) {
+        if (x.state === "gone") continue;
+        const sp = pools.finds[i] || (pools.finds[i] = s.add.image(0, 0, "ftc-finds", "chest/1"));
+        i++;
+        const left = x.until - st.t, blink = x.state === "floor" && left < 4 && Math.floor(left * 3) % 2 === 0;
+        const bob = x.state === "open" ? 0 : Math.round(Math.sin(now / 300 + x.id) * 2);
+        sp.setFrame(findFrame(x, now)).setOrigin(0.5, 0.92).setPosition(Math.round(x.x), Math.round(x.y + 18 + bob))
+          .setDepth(bandDepth(bandOf(x.y + 18 - HB.BH / 2)) + 0.0003).setVisible(true).setAlpha(blink ? 0.4 : 1)
+          .setScale((x.big ? 1.5 : 1) * (x.state === "open" ? 2 : 1.5));
+        // the glow under it: gold for chests, blue for XP, warm for food
+        const c = x.kind === "xp" ? 0x7cc4ff : x.kind === "food" ? 0xffb35c : 0xffd23a, pulse = 0.5 + 0.5 * Math.sin(now / 240 + x.id);
+        findG.fillStyle(c, 0.10 + 0.10 * pulse).fillEllipse(x.x, x.y + 18, 70, 26);
+        findG.lineStyle(2, c, 0.35 + 0.3 * pulse).strokeEllipse(x.x, x.y + 18, 46 + 8 * pulse, 16 + 3 * pulse);
+        // out of sight: an arrow at the edge of the view pointing to it
+        if (x.state === "floor" && (x.x < v.x0 + 10 || x.x > v.x1 - 10 || x.y < v.y0 + 10 || x.y > v.y1 - 10)) {
+          const cx = (v.x0 + v.x1) / 2, cy = (v.y0 + v.y1) / 2, dx = x.x - cx, dy = x.y - cy, a = Math.atan2(dy, dx);
+          const m = 26, hw = v.vw / 2 - m, hh = v.vh / 2 - m - 40;
+          const k = Math.min(hw / Math.abs(dx || 1e-6), hh / Math.abs(dy || 1e-6));
+          const ax = cx + dx * k, ay = cy + dy * k + 10;
+          findG.fillStyle(0x000000, 0.45).fillCircle(ax, ay, 15);
+          findG.fillStyle(c, 0.95).fillTriangle(ax + Math.cos(a) * 20, ay + Math.sin(a) * 20, ax + Math.cos(a + 2.5) * 11, ay + Math.sin(a + 2.5) * 11, ax + Math.cos(a - 2.5) * 11, ay + Math.sin(a - 2.5) * 11);
+          const ic = pools.finds[i] || (pools.finds[i] = s.add.image(0, 0, "ftc-finds", "chest/1")); i++;
+          ic.setFrame(findFrame(x, now)).setOrigin(0.5).setPosition(Math.round(ax), Math.round(ay)).setDepth(39).setVisible(true).setAlpha(0.95).setScale(x.kind === "food" ? 1 : 0.8);
+        }
+      }
+      for (; i < pools.finds.length; i++) pools.finds[i].setVisible(false);
+      if (spicyT > 0) spicyT -= 1 / 60;
+    }
+    function findEvent(e) {
+      if (e.k === "drop") {
+        SFX.play("helped");
+        if (findSeen++ < 2 || e.kind === "lucky") floatText(`${FIND_ICON[e.kind]} ${e.kind === "food" ? (sim.food(e.food) || {}).th || "Food" : FIND_NAME[e.kind]}! Flash is going for it`, false, true);
+        for (let i = 0; i < 10; i++) burst(e.x, e.y + 10, e.kind === "xp" ? 0x7cc4ff : 0xffd23a, 160);
+      } else if (e.k === "open") openFindCard(e);
+      else if (e.k === "fade") { /* gone quietly */ }
+      else if (e.k === "claim") {
+        const gold = e.tier === "gold", miss = e.tier === "miss";
+        SFX.play(miss ? "helped" : gold ? "learned" : "levelup");
+        const col = gold ? "#ffd23a" : e.tier === "silver" ? "#e8eaee" : e.tier === "bronze" ? "#e0a070" : "#9aa2af";
+        spawnText(e.x, e.y - 30, `${gold ? "🥇" : e.tier === "silver" ? "🥈" : e.tier === "bronze" ? "🥉" : ""} ${e.text}`, col, gold ? 24 : 19);
+        if (!miss) { fx.push({ k: "ring", x: e.x, y: e.y + 10, r: gold ? 90 : 60, life: 0.5, max: 0.5, c: gold ? 0xffd23a : 0xe8eaee }); for (let i = 0; i < (gold ? 30 : 16); i++) burst(e.x, e.y, gold ? 0xffd23a : 0xfff4d6, gold ? 320 : 220); }
+        if (gold) shake(160, 0.004);
+        // the chest stays open a moment where it stood
+        if (e.kind === "chest" || e.kind === "lucky") fx.push({ k: "find_open", x: e.x, y: e.y + 18, life: 1.1, max: 1.1, frame: e.kind === "chest" ? "chest/3" : "lucky/1" });
+        if (e.item) updateHud();
+      }
+    }
+    // the word a find asks about, and how strong it is (that sets the timer)
+    function strengthOf(id) {
+      const lab = LE ? LE.label(id) : "met";
+      if (lab === "new") return "new";
+      return ["recalls", "learned", "longterm"].includes(lab) ? "strong" : "learning";
+    }
+    function findPool() {
+      let ws = [];
+      try { if (LE && cardOn()) ws = LE.level().ids.map(id => LE.word(id)).filter(w => w && w.th && w.en); } catch (e) {}
+      if (!ws.length) ws = words.filter(w => w && w.th && w.en);
+      return ws;
+    }
+    function buildFindQ(e) {
+      const pool = findPool();
+      let w = null, others = [];
+      if (e.kind === "food") {
+        const fd = sim.food(e.food); if (!fd) return null;
+        w = { id: "food_" + fd.id, th: fd.th, rom: fd.rom, en: fd.en || fd.name, audio: fd.audio || "", food: true, icon: fd.icon };
+        others = sim.foods().filter(f => f.id !== fd.id).map(f => ({ id: "food_" + f.id, th: f.th, rom: f.rom, en: f.en || f.name }));
+      } else {
+        if (!pool.length) return null;
+        // known words first (strong and learning), a new word now and then
+        const seen = pool.filter(x => strengthOf(x.id) !== "new");
+        let from = seen.length && Math.random() < 0.85 ? seen : pool;
+        if (e.hard) {          // 💤 the nap review: the words that went wrong most this run first
+          const bad = Object.values(runWords).filter(r => r.wrong + r.missed > 0 && pool.some(p => p.id === r.w.id)).sort((a, b) => (b.wrong + b.missed) - (a.wrong + a.missed));
+          const pick = bad[e.hard - 1]; if (pick) from = [pool.find(p => p.id === pick.w.id)];
+        }
+        w = from[Math.floor(Math.random() * from.length)];
+        others = pool.filter(x => x.id !== w.id);
+      }
+      const str = findForce || (w.food ? (LE && LE.label(w.id) !== "new" ? strengthOf(w.id) : "new") : strengthOf(w.id));
+      const n = str === "new" ? 1 : str === "learning" ? 3 : 4;
+      const used = new Set([short(w.en)]), opts2 = [w];
+      for (const o of shuffle(others.slice())) { if (opts2.length >= n) break; const k = short(o.en); if (used.has(k)) continue; used.add(k); opts2.push(o); }
+      const dir = str === "strong" && !w.food && Math.random() < 0.5 ? "en" : "th";
+      const times = str === "strong" ? [FDS.strong_gold, FDS.strong_silver] : str === "learning" ? [FDS.learning_gold, FDS.learning_silver] : null;
+      return { w, dir, str, choices: shuffle(opts2), times };
+    }
+    const claimOf = (e, tier) => e.claim ? e.claim(tier) : sim.claimFind(tier, e.id);
+    function openFindCard(e) {
+      if (!FDS.card) { claimOf(e, "silver"); return; }
+      if (qOpen || findCard) { setTimeout(() => { if (!findCard && (e.claim ? !e.done : st.findOpen && st.findOpen.id === e.id)) openFindCard(e); }, 600); return; }
+      const q = buildFindQ(e);
+      if (!q) { e.done = true; claimOf(e, "silver"); floatText(`${FIND_ICON[e.kind]} ${FIND_NAME[e.kind]}!`); return; }
+      findCard = { e, q, t0: performance.now(), done: false };
+      slowTo = Math.max(0.05, Math.min(1, +FDS.slow_motion || 0.2)); root.classList.add("ftc-slowmo");
+      SFX.play("question");
+      const w = q.w, frame = findFrame(Object.assign({ state: "floor", id: 0 }, { kind: e.kind, food: e.food }), 0);
+      const prompt = q.dir === "th"
+        ? `<div class="ftc-q-th" lang="th">${esc(w.th)}</div>${w.rom ? `<div class="ftc-q-rom">${esc(w.rom)}</div>` : ""}<div class="ftc-q-ask">${q.str === "new" ? "a new word: it means" : "means…?"}</div>`
+        : `<div class="ftc-q-en">${esc(short(w.en, 40))}</div><div class="ftc-q-ask">in Thai is…?</div>`;
+      const tierBar = q.times ? `<div class="ftc-find-tiers"><b class="g" style="flex:${q.times[0]}">🥇 ${q.times[0]}s</b><b class="s" style="flex:${q.times[1] - q.times[0]}">🥈 ${q.times[1]}s</b><b class="b" style="flex:${q.times[1] * (FDS.max_factor - 1)}">🥉</b><i></i></div>`
+                               : `<div class="ftc-find-tiers none"><span>✨ New word: no timer. Take your time.</span></div>`;
+      qEl.innerHTML = `<div class="ftc-q-card ftc-find k-${e.kind}"><button class="ftc-q-x" title="Skip (Esc)">✕</button>
+        <div class="ftc-find-top"><canvas class="ftc-find-pic" width="32" height="28"></canvas><div class="ftc-q-head">${FIND_ICON[e.kind]} ${e.kind === "food" ? esc((sim.food(e.food) || {}).name || "Food") : e.big ? "Big chest" : FIND_NAME[e.kind]}! <small>${e.note || "Answer fast for a bigger reward"}</small></div></div>
+        ${tierBar}${prompt}<div class="ftc-q-opts${q.choices.length === 1 ? " one" : ""}"></div></div>`;
+      // the find itself, drawn from the sheet (it shrinks as the reward drains)
+      try {
+        const fr = scene.textures.getFrame("ftc-finds", frame), cv = qEl.querySelector(".ftc-find-pic"), c = cv.getContext("2d");
+        cv.width = fr.cutWidth; cv.height = fr.cutHeight; c.imageSmoothingEnabled = false;
+        c.drawImage(fr.source.image, fr.cutX, fr.cutY, fr.cutWidth, fr.cutHeight, 0, 0, fr.cutWidth, fr.cutHeight);
+      } catch (err) {}
+      const box = qEl.querySelector(".ftc-q-opts");
+      q.choices.forEach((o, i) => {
+        const lab = q.dir === "th" ? `<span class="en">${esc(short(o.en, 34))}</span>` : `<span lang="th">${esc(o.th)}</span>${o.rom ? `<small>${esc(o.rom)}</small>` : ""}`;
+        const b = h("button", "ftc-q-opt", `<i>${i + 1}</i>` + lab);
+        b.onclick = () => findAnswer(i, b);
+        box.append(b);
+      });
+      qEl.querySelector(".ftc-q-x").onclick = () => findAnswer(-1, null);
+      qEl.classList.add("show", "find");
+      if (q.dir === "th" && !w.food) sayWord(w, true);
+      findCard.tick = setInterval(findTick, 100);
+      findTick();
+    }
+    function findTier(secs) {
+      const q = findCard.q; if (!q.times) return "gold";
+      return secs <= q.times[0] ? "gold" : secs <= q.times[1] ? "silver" : "bronze";
+    }
+    function findTick() {
+      if (!findCard || findCard.done) return;
+      const q = findCard.q, secs = (performance.now() - findCard.t0) / 1000;
+      if (!q.times) return;
+      const maxT = q.times[1] * FDS.max_factor, tier = findTier(secs);
+      const bar = qEl.querySelector(".ftc-find-tiers i"); if (bar) bar.style.left = Math.min(100, secs / maxT * 100) + "%";
+      const pic = qEl.querySelector(".ftc-find-pic"); if (pic) pic.style.transform = `scale(${tier === "gold" ? 1 : tier === "silver" ? 0.78 : 0.56})`;
+      const card = qEl.querySelector(".ftc-find"); if (card) card.dataset.tier = tier;
+      if (secs >= maxT) findAnswer(-2, null);
+    }
+    function findAnswer(i, btn) {
+      if (!findCard || findCard.done) return;
+      const fc = findCard, q = fc.q, ms = Math.round(performance.now() - fc.t0);
+      fc.done = true; clearInterval(fc.tick);
+      const c = i >= 0 ? q.choices[i] : null, right = !!c && c.id === q.w.id;
+      const tier = right ? findTier(ms / 1000) : "miss";
+      qEl.querySelectorAll(".ftc-q-opt").forEach((b, k) => { b.disabled = true; if (q.choices[k].id === q.w.id) b.classList.add("ok"); });
+      if (btn && !right) btn.classList.add("no");
+      // the answer counts for the word like any card answer (a new word's learn card only "meets" it)
+      try {
+        if (LE) {
+          if (q.str === "new" && right) LE.met(q.w.id, q.w);
+          else if (i !== -1) LE.record(q.w.id, q.dir, "pick", right, { ms, choices: q.choices.length, word: q.w, src: "find" });
+        }
+      } catch (err) {}
+      logWord(q.w, right ? "right" : i === -2 ? "missed" : "wrong");
+      if (right) { SFX.play("right"); if (q.dir === "en" || q.w.food) sayWord(q.w, true); } else if (i !== -1) SFX.play("wrong");
+      if (opts.onWord) try { opts.onWord({ result: right ? "find" : "find_miss", id: q.w.id, tier, ms }); } catch (err) {}
+      const head = qEl.querySelector(".ftc-q-head");
+      if (head) head.innerHTML = right ? `${tier === "gold" ? "🥇 Gold!" : tier === "silver" ? "🥈 Silver" : "🥉 Bronze"} <small>${(ms / 1000).toFixed(1)} s</small>`
+                                       : `${i === -1 ? "Skipped" : i === -2 ? "Too slow" : "Not quite"}: <b lang="th">${esc(q.w.th)}</b> = ${esc(short(q.w.en, 30))} <small>a small reward anyway</small>`;
+      fc.e.done = true; claimOf(fc.e, tier);
+      setTimeout(() => { if (findCard === fc) closeFindCard(); if (fc.e.after) fc.e.after(); }, right ? 700 : 1700);
+    }
+    function closeFindCard() {
+      if (!findCard) return;
+      clearInterval(findCard.tick); findCard = null;
+      qEl.classList.remove("find");
+      if (!qOpen) { qEl.classList.remove("show"); qEl.innerHTML = ""; slowTo = 1; root.classList.remove("ftc-slowmo"); }
+    }
+    window.addEventListener("keydown", e => {
+      if (!findCard || findCard.done || qOpen) return;
+      const tg = e.target; if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
+      if (e.key === "Escape") { e.preventDefault(); findAnswer(-1, null); return; }
+      const n = +e.key; if (n >= 1 && n <= findCard.q.choices.length) { e.preventDefault(); e.stopImmediatePropagation(); findAnswer(n - 1, qEl.querySelectorAll(".ftc-q-opt")[n - 1]); }
+    }, true);
     const qWord = q => ({ id: q.right || q.id, th: q.th, rom: q.rom, en: q.en, audio: q.audio });
     function timeUp(q) {
       if (qOpen !== q) return;
@@ -2966,10 +3925,11 @@
     const ro = window.ResizeObserver ? new ResizeObserver(() => {
       clearTimeout(resizeT);
       resizeT = setTimeout(() => {
+        camResize();
         const w = fitW();
         if (Math.abs(w - st.W) < 6) return;
         sim.setWidth(w);
-        try { game.scale.setGameSize(st.W, FlashSim.H); if (scene) scene.cameras.resize(st.W, FlashSim.H); } catch (e) {}
+        camUpdate(0, true);
       }, 120);
     }) : null;
     if (ro) { ro.observe(el); ro.observe(arena); }
@@ -3067,7 +4027,7 @@
         hpBar.querySelector("span").textContent = `${Math.max(0, Math.ceil(f.hp))} / ${Math.round(mx)}`;
       }
       xpBar.querySelector("i").style.width = `${st.xp / st.xpNext * 100}%`;
-      xpBar.querySelector("span").textContent = st.pending ? `Lv ${st.level} · ${st.pending} pick${st.pending > 1 ? "s" : ""} waiting` : `Lv ${st.level}`;
+      xpBar.querySelector("span").textContent = `Lv ${st.level}`;
       bars.style.visibility = st.phase === "start" ? "hidden" : "visible";
       // study buffs
       const groups = {};
@@ -3248,9 +4208,19 @@
       const best = SAVE.get().best || {};
       const kits = sim.kits ? sim.kits() : [];
       overlay.append(h("p", "", `${kits.length ? "Pick a class" : "Pick a starting weapon"}. Study to keep Flash alive!${best[mode] ? ` <span class="ftc-small">Best (${mode === "learn" ? "Learn" : "Test"}): round ${best[mode]}</span>` : ""}`));
+      { const lp = sim.locations ? sim.locations().length : 0, bp = SAVE.get().best_places || 0;
+        if (lp > 1) overlay.append(h("p", "ftc-small ftc-goal", life.wins ? `🏆 Won ${life.wins === 1 ? "once" : life.wins + " times"}. Beat all ${lp} places again, or keep going for loops.`
+          : `🏆 The goal: beat the boss of all ${lp} places in one run${bp ? ` (best so far: ${bp} of ${lp})` : ""}.`)); }
       const waiting = bonusWaiting();
       if (waiting.length) overlay.append(h("p", "ftc-learn-prize", `🎁 Study bonus for this run: <b>${icon("items", waiting[0].id, "🎁")} ${esc(waiting[0].name || waiting[0].id)}</b>`));
-      const begin = (wid, kid) => { cRun = { right: 0, wrong: 0, up: {}, best: 0 }; cStreak = 0; saveSet("run", null); sim.startRun(wid, kid); resetRunHud(); };
+      // 📅 daily run (29 Nov): today's seed is the same for everyone, so the map, the finds and the fight
+      // come out the same; a new one at midnight
+      const dly = h("label", "ftc-small ftc-showall", `<input type="checkbox" ${prefs.daily ? "checked" : ""}> 📅 Daily run: today's map is the same for everyone (${dayKey()})`);
+      dly.querySelector("input").onchange = e => { prefs.daily = e.target.checked; savePrefs(); };
+      overlay.append(dly);
+      const begin = (wid, kid) => { cRun = { right: 0, wrong: 0, up: {}, best: 0, daily: prefs.daily ? dayKey() : null }; cStreak = 0; saveSet("run", null);
+        sim.startRun(wid, kid, prefs.daily ? dailySeed() : undefined); resetRunHud();
+        if (!prefs.tutDone) setTimeout(() => { if (st.phase === "fight" && !optsOpen) showTutorial(0); }, 700); };
       // classes (data type: kits): a weapon, usually a spell, a tag and a perk that point at a build
       if (kits.length) {
         const kc = h("div", "ftc-cards ftc-kits"); let grp = null;
@@ -3336,8 +4306,158 @@
       box.innerHTML = html;
       return box;
     }
+
+    // ------------------------------------------------------------ 🗺 the route map (step 5)
+    // In the break: the map (8 columns and the boss), the stops you can go to next, and
+    // a countdown: after route.auto_pick seconds Flash picks the safest stop himself
+    // (Dan: "Flash auto-picks the next stop after 10 s"). After the boss: a new map, or
+    // the same one again with tougher skellies (a loop).
+    const STOPI = () => sim.stopInfo ? sim.stopInfo() : {};
+    const EVI = () => sim.eventInfo ? sim.eventInfo() : {};
+    const EL_ICON = { fire: "🔥", ice: "🧊", storm: "⚡", toxic: "☣️" };
+    const stopLabel = nd => { const i = (nd.kind === "event" && EVI()[nd.event]) || STOPI()[nd.kind] || {}; return `${i.icon || ""} ${i.name || nd.kind}${nd.el ? " " + EL_ICON[nd.el] : ""}`; };
+    let routeT = null;
+    function routePanel() {
+      clearInterval(routeT); routeT = null;
+      if (!st.map || !sim.routeChoices) return null;
+      const m = st.map, ch = sim.routeChoices(), nodes = Object.values(m.nodes), C = m.cols;
+      const box = h("div", "ftc-route");
+      const L = (sim.locations() || []).find(l => l.id === m.loc);
+      const nPl = (st.beaten || []).length, tPl = (sim.locations() || []).length;
+      box.append(h("div", "ftc-route-h", `<b>🗺 ${esc(L ? L.name : "The map")}${m.loop ? ` · loop ${m.loop}` : ""}${tPl > 1 ? ` · 🏆 ${nPl}/${tPl} places` : ""}</b><span class="ftc-route-t"></span>`));
+      const cw = 52, rh = 40, W = (C + 1) * cw + 20, H = 4 * rh + 16;
+      const X = nd => 10 + nd.col * cw + cw / 2, Y = nd => 8 + nd.row * rh + rh / 2;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="ftc-route-svg">`;
+      const visited = new Set(st.visited || []);
+      for (const nd of nodes) for (const nx of nd.next) { const b = m.nodes[nx]; if (!b) continue;
+        const on = visited.has(nd.id) && (visited.has(b.id) || ch.includes(b.id));
+        svg += `<line x1="${X(nd)}" y1="${Y(nd)}" x2="${X(b)}" y2="${Y(b)}" class="${on ? "on" : ""}"/>`; }
+      svg += `</svg>`;
+      const map = h("div", "ftc-route-map", svg); map.style.aspectRatio = `${W} / ${H}`;
+      for (const nd of nodes) {
+        const can = ch.includes(nd.id), here = st.stopId === nd.id, picked = st.nextStop === nd.id;
+        const i = (nd.kind === "event" && EVI()[nd.event]) || STOPI()[nd.kind] || {};
+        const b = h("button", "ftc-stop k-" + nd.kind + (can ? " can" : "") + (here ? " here" : "") + (picked ? " picked" : "") + (visited.has(nd.id) && !here ? " done" : "") + (nd.kind === "event" && !visited.has(nd.id) && !can ? " hidden" : ""),
+          `${nd.kind === "event" && !visited.has(nd.id) && !can ? "❓" : i.icon || "•"}${nd.el ? `<em>${EL_ICON[nd.el]}</em>` : ""}`);
+        b.style.left = (X(nd) / W * 100) + "%"; b.style.top = (Y(nd) / H * 100) + "%";
+        b.title = `${i.name || nd.kind}: ${i.about || ""}${nd.el ? ` · leans ${nd.el}` : ""}`;
+        b.disabled = !can;
+        b.onclick = () => { if (sim.pickStop(nd.id)) { SFX.play("helped"); showBreak(); } };
+        map.append(b);
+      }
+      box.append(map);
+      if (ch[0] === "next") {
+        const nx = sim.nextPlace ? (sim.locations() || []).find(l => l.id === sim.nextPlace()) : null;
+        const row = h("div", "ftc-row");
+        const a = h("button", "ftc-btn" + (st.nextStop === "next" ? " primary" : ""), `➡ On to ${nx ? esc((nx.icon || "") + " " + nx.name) : "the next place"}`); a.onclick = () => { sim.pickStop("next"); showBreak(); };
+        const b = h("button", "ftc-btn" + (st.nextStop === "loop" ? " primary" : ""), `🔁 Loop ${esc(L ? L.name : "this place")} again: loop ${m.loop + 1} (tougher, better loot)`); b.onclick = () => { sim.pickStop("loop"); showBreak(); };
+        row.append(a, b); box.append(row);
+      }
+      if (ch[0] === "new") {
+        const row = h("div", "ftc-row");
+        const a = h("button", "ftc-btn" + (st.nextStop === "new" ? " primary" : ""), "🗺 A new map"); a.onclick = () => { sim.pickStop("new"); showBreak(); };
+        const b = h("button", "ftc-btn" + (st.nextStop === "loop" ? " primary" : ""), `🔁 Round again: loop ${m.loop + 1} (tougher, better loot)`); b.onclick = () => { sim.pickStop("loop"); showBreak(); };
+        row.append(a, b); box.append(row);
+      }
+      const pickedNd = st.nextStop && sim.stopOf(st.nextStop);
+      box.append(h("div", "ftc-route-d", pickedNd ? `Next: <b>${stopLabel(pickedNd)}</b> · ${esc(((pickedNd.kind === "event" && EVI()[pickedNd.event]) || STOPI()[pickedNd.kind] || {}).about || "")}`
+                                                    : st.nextStop ? "" : `Pick where Flash goes next${ch.length > 1 ? "" : ""}.`));
+      // Flash picks if you don't (you're probably busy studying)
+      if (!st.nextStop && ch.length) {
+        const auto = +(sim.route().auto || 10), t0 = performance.now(), tEl = box.querySelector(".ftc-route-t");
+        routeT = setInterval(() => {
+          if (st.phase !== "break" || st.nextStop) { clearInterval(routeT); return; }
+          const left = Math.ceil(auto - (performance.now() - t0) / 1000);
+          if (tEl) tEl.textContent = `Flash picks in ${Math.max(0, left)} s`;
+          if (left <= 0) { clearInterval(routeT); const id = sim.autoPick(); if (id && sim.pickStop(id)) { floatText(`😺 Flash picked: ${id === "new" ? "a new map" : id === "next" ? "on to the next place" : stopLabel(sim.stopOf(id))}`); showBreak(); } }
+        }, 250);
+      }
+      return box;
+    }
+    // 🍜 the food stall: pick 1 of 3 dishes; answering its Thai name fast gets a bigger portion
+    function stallPanel() {
+      if (!st.stall || st.stall.done) return null;
+      const box = h("div", "ftc-stall");
+      box.append(h("div", "ftc-route-h", `<b>🍜 Food stall</b><span>Pick a dish. Name it fast in Thai for a bigger portion.</span>`));
+      const row = h("div", "ftc-stall-row");
+      st.stall.dishes.forEach((id, i) => {
+        const f = sim.food(id); if (!f) return;
+        const eff = f.desc || (f.heal ? `Heal ${Math.round(f.heal * 100)}%` : f.carry ? `+${f.carry} to carry` : f.flee ? `Skellies flee ${f.flee}s` : (f.buff || []).map(b => `${b.op === "add_pct" ? "+" + Math.round(b.value * 100) + "%" : "+" + b.value} ${b.stat.replace(/_/g, " ")}`).join(", ") + ` · ${f.rounds || 2} rounds`);
+        const b = h("button", "ftc-dish", `<canvas width="24" height="20"></canvas><b lang="th">${esc(f.th)}</b><small>${esc(f.name)}</small><span>${esc(eff)}</span>`);
+        try { const fr = scene.textures.getFrame("ftc-finds", "food_" + id + "/1"), cv = b.querySelector("canvas"), c = cv.getContext("2d"); c.imageSmoothingEnabled = false; c.drawImage(fr.source.image, fr.cutX, fr.cutY, fr.cutWidth, fr.cutHeight, 0, 0, 24, 20); } catch (e) {}
+        b.onclick = () => {
+          overlay.classList.remove("show");
+          openFindCard({ kind: "food", food: id, note: "Name it fast for a bigger portion", claim: tier => sim.stallPick(i, tier), after: () => { if (st.phase === "break") showBreak(); } });
+        };
+        row.append(b);
+      });
+      box.append(row);
+      return box;
+    }
+    let tukImgs = [];
+    function routeEvent(e) {
+      if (e.t === "route" && e.k === "enter") {
+        const nd = sim.stopOf(e.id), i = nd && ((nd.kind === "event" && EVI()[nd.event]) || STOPI()[nd.kind]);
+        if (i && nd.kind !== "fight" && A("banners")) banner(`${i.icon} ${i.name}${e.el ? " " + EL_ICON[e.el] : ""}`, i.about);
+      } else if (e.t === "route" && e.k === "map") {
+        if (A("banners") && !e.place) banner(e.loop ? `🔁 Loop ${e.loop}` : `🗺 Map ${e.n}`, e.loop ? "Same map, tougher skellies, better loot" : "A new route");
+      } else if (e.t === "event") {
+        if (e.kind === "songkran") { floatText("💦 Songkran! Every skellie is soaked and slow this round"); screenFlash(0x7cc4ff, 0.25); }
+        else if (e.kind === "monsoon") floatText("⛈ Monsoon! Lightning hits everyone, Flash too: keep moving");
+        else if (e.kind === "soi_dog") floatText("🐕 A lost soi dog joins Flash for 3 rounds");
+        else if (e.kind === "tuktuk") floatText("🛺 Tuk-tuk ride! Hold on, and mind the skellies in the lane");
+        else if (e.kind === "tuktuk_hit") { if (e.n >= 10) spawnText(st.flash.x, st.flash.y - 60, `🛺 ×${e.n}`, "#ffe7a8", 22); }
+        else if (e.kind === "gamble") openFindCard({ kind: "gamble", note: "Bet XP on a fast answer: gold doubles it, wrong loses half a level", claim: tier => sim.settleGamble(tier) });
+        else if (e.kind === "gamble_done") floatText(e.xp >= 0 ? `🎲 Won ${e.xp} XP!` : `🎲 Lost ${-e.xp} XP`, e.xp < 0);
+      } else if (e.t === "nap_spot") {
+        floatText("💤 Nap spot: Flash wakes fully healed. Now review your hardest words");
+        let k = 0;
+        const next = () => { if (k >= 3 || st.phase !== "fight") return; k++;
+          openFindCard({ kind: "nap", hard: k, note: `Review ${k} of 3: XP for each right answer`, claim: tier => { const n = sim.bonusXp({ gold: 0.25, silver: 0.18, bronze: 0.1 }[tier] || 0); if (n) spawnText(st.flash.x, st.flash.y - 50, `+${Math.round(n)} XP`, "#7cc4ff", 18); }, after: () => setTimeout(next, 2500) }); };
+        setTimeout(next, 2500);
+      } else if (e.t === "tuktuk" && scene) {
+        // a tuk-tuk tears across the view in its lane
+        SFX.play("dash");
+        const v = camView(), t = scene.add.text(e.dir > 0 ? v.x0 - 40 : v.x1 + 40, e.y, "🛺", { fontSize: "54px" }).setOrigin(0.5).setDepth(8).setScale(e.dir > 0 ? -1 : 1, 1);
+        scene.tweens.add({ targets: t, x: e.dir > 0 ? v.x1 + 60 : v.x0 - 60, duration: 650, onComplete: () => t.destroy() });
+        fx.push({ k: "arc", x: st.flash.x, y: e.y, r: 0, a: 0, w: 0, life: 0.01, max: 0.01, c: 0xffffff });
+        shake(220, 0.006);
+      }
+    }
+    let roundsCounted = -1;
+    // ---- 🏆 the end of the game (29 Nov): beat a place's boss to move on to the next place; beat all six to win.
+    // After that the run can keep going (endless loops) or finish here as a win.
+    let winSeen = false;
+    function placeEvent(e) {
+      const L = e.loc && sim.locations ? sim.locations().find(l => l.id === e.loc) : null, nm = L ? `${L.icon || ""} ${L.name}` : "This place";
+      if (e.k === "beaten") {
+        SFX.play("boss_down");
+        if (e.first) { banner(`🏆 ${nm} beaten!`, `${e.n} of ${e.total} places${e.n < e.total ? ": on to the next one" : ""}`); if (!st.practice) lifeCount("places"); }
+        else banner(`🏆 ${nm}, loop ${e.loop} beaten!`, "");
+        const best = SAVE.get().best_places || 0; if (e.n > best) saveSet("best_places", e.n);
+      } else if (e.k === "won") {
+        if (!st.practice) lifeCount("wins");
+        screenFlash(0xffe08a, 0.6); shake(300, 0.008);
+      }
+    }
+    function showWin() {
+      uiScreen = "won";
+      overlay.innerHTML = ""; bannerEl.classList.remove("show");
+      const L = sim.locations ? sim.locations() : [];
+      overlay.append(h("h2", "ftc-wavewin", `🏆 Flash beat all ${L.length} places!`),
+        h("p", "", `Every boss is down: ${L.map(l => esc(l.icon || "")).join(" ")}`),
+        h("div", "ftc-statgrid", `<span>Rounds</span><b>${st.round}</b><span>Level</span><b>${st.level}</b><span>Skeletons</span><b>${st.kills.toLocaleString()}</b>
+          <span>Time</span><b>${fmtT(st.fightT || 0)}</b><span>Bosses</span><b>${st.bossesKilled || 0}</b><span>Wins so far</span><b>${life.wins || 1}</b>`),
+        h("p", "ftc-small", "You can stop here with the win, or keep going: the places come round again, tougher every time (endless)."));
+      const row = h("div", "ftc-row");
+      const keep = h("button", "ftc-btn big primary", "🔁 Keep going (endless)"); keep.onclick = () => showBreak();
+      const fin = h("button", "ftc-btn big", "🏁 Finish with the win"); fin.onclick = () => { if (st.offer) { showBreak(); floatText("Pick your level-up first"); return; } sim.finishRun(); };
+      row.append(keep, fin); overlay.append(row);
+      overlay.classList.add("show");
+    }
     function showBreak() {
       if (st.phase === "break") saveRun();
+      if (st.phase === "break" && roundsCounted !== st.round && !st.practice) { roundsCounted = st.round; lifeCount("rounds"); }
       uiScreen = "break";
       overlay.innerHTML = "";
       bannerEl.classList.remove("show");
@@ -3347,6 +4467,8 @@
       overlay.append(h("p", "", `${st.kills.toLocaleString()} skeletons · Level ${st.level} · 💰 ${st.gold}${dpsBest ? ` · best ⚔ ${fmtN(dpsBest)}/s` : ""}`));
       overlay.append(dmgBreakdown());
       overlay.append(buildPanel());
+      const rp0 = routePanel(); if (rp0) overlay.append(rp0);
+      const sp0 = stallPanel(); if (sp0) overlay.append(sp0);
       if (st.offer) {
         overlay.append(h("p", "", `<b>Level up!</b> Pick ${st.pending > 1 ? `(${st.pending} picks)` : "one"}:`));
         const cards = h("div", "ftc-cards");
@@ -3358,7 +4480,8 @@
       } else {
         const next = (data.mega_waves || []).filter(w => st.round + 1 === w.from_round || (w.every_rounds > 0 && st.round + 1 > w.from_round && (st.round + 1 - w.from_round) % w.every_rounds === 0)).sort((a, b) => b.total - a.total)[0];
         if (next) overlay.append(h("p", "ftc-tease", `${icon("mega_waves", next.id, "💀")} Next: <b>${esc(next.name)}</b> · ${next.total.toLocaleString()} skeletons`));
-        const go = h("button", "ftc-btn big", `Start round ${st.round + 1}`); go.onclick = () => { if (autoBuyOn()) autoShop(); saveRun(); lastWave = null; sim.nextRound(); };
+        const nx = st.map && st.nextStop ? sim.stopOf(st.nextStop) : null;
+        const go = h("button", "ftc-btn big", `Start round ${st.round + 1}${nx ? ` · ${stopLabel(nx)}` : st.nextStop === "loop" ? " · 🔁 round again" : st.nextStop === "new" ? " · 🗺 new map" : st.nextStop === "next" ? " · ➡ the next place" : ""}`); go.onclick = () => { if (autoBuyOn()) autoShop(); saveRun(); lastWave = null; sim.nextRound(); };
         overlay.append(go);
       }
       // the shop: spend gold between rounds
@@ -3438,7 +4561,9 @@
       overlay.innerHTML = "";
       // the kitty death's ending: he's curled up for a nap, and here's what you learned together
       const learned = Object.values(runWords).filter(x => (x.right || 0) + (x.helped || 0) > 0).sort((a, b) => (b.right || 0) - (a.right || 0));
-      overlay.append(h("h2", "ftc-naph", "Flash curled up for a nap 💤"),
+      if (r.won) overlay.append(h("h2", "ftc-wavewin", "🏆 Flash won!"),
+        h("p", "ftc-small ftc-napsub", `All ${r.placesTotal || 6} places beaten in ${r.round} round${r.round === 1 ? "" : "s"}.${learned.length ? " And look what you learned together:" : ""}`));
+      else overlay.append(h("h2", "ftc-naph", "Flash curled up for a nap 💤"),
         h("p", "ftc-small ftc-napsub", `He fell in round ${r.round || 1}${st.livesUsed ? ` (after using ${st.livesUsed === 1 ? "one of his nine lives" : st.livesUsed + " of his nine lives"})` : ""}. ${learned.length ? "Look what you learned together:" : "Sweet dreams, little warrior."}`));
       if (learned.length) {
         const box = h("div", "ftc-napwords", learned.slice(0, 12).map((x, i) => `<button class="ftc-napw" data-i="${i}" style="animation-delay:${reducedMotion() ? 0 : i * 70}ms"><b lang="th">${esc(x.w.th)}</b>${x.w.rom ? `<i>${esc(x.w.rom)}</i>` : ""}<small>${esc(short(x.w.en, 28))}</small></button>`).join("")
@@ -3450,7 +4575,7 @@
         h("div", "ftc-statgrid", `<span>Round</span><b>${r.round}</b><span>Stage</span><b>${r.stage}</b><span>Level</span><b>${r.level}</b>
           <span>Skeletons</span><b>${r.kills}</b><span>Gold</span><b>${r.gold}</b><span>Time</span><b>${fmtT(r.time || 0)}</b>
           <span>Damage</span><b>${(r.damage || 0).toLocaleString()}</b><span>Best combo</span><b>×${(r.comboMax || 0).toLocaleString()}</b>
-          <span>Mega waves</span><b>${r.waves || 0}</b>`),
+          <span>Mega waves</span><b>${r.waves || 0}</b>${r.placesTotal > 1 ? `<span>Places beaten</span><b>🏆 ${r.places || 0}/${r.placesTotal}</b>` : ""}`),
         h("p", "ftc-small", esc((r.weapons || []).join(" · "))));
       if (cardOn()) {
         const up = Object.entries(cRun.up).slice(0, 10).map(([id, lab]) => { const w = LE.word(id); return w ? `<li><b lang="th">${esc(w.th)}</b> = ${esc(short(w.en))}<em>${LABEL_TXT[lab]}</em></li>` : ""; }).filter(Boolean);
@@ -3599,8 +4724,22 @@
         box.querySelector("[data-sndsent]").onclick = () => { const x = sRec[0] || sents[0]; if (x) { if (x.audio) say(x.audio, x.th, 1); else speak(x.th, 1); } };
         grid.append(box);
       }
-      grid.append(seg("Effects", [["auto", "Auto"], ["high", "High"], ["medium", "Medium"], ["low", "Low"]], qPick(), v => { prefs.quality = v === "auto" ? null : v; savePrefs(); applyQuality(); showOptions(true); },
+      grid.append(seg("Effects", [["auto", "Auto"], ["ultra", "Ultra"], ["high", "High"], ["medium", "Medium"], ["low", "Low"]], qPick(), v => { prefs.quality = v === "auto" ? null : v; savePrefs(); applyQuality(); showOptions(true); },
         `How many skeletons on screen at once and how many effects. Auto${qPick() === "auto" ? ` (now ${QUAL[qAuto].label}, ${Math.round(game.loop.actualFps || 0)} fps)` : ""} follows the frame rate.`));
+      {
+        const box = h("div", "ftc-opt", `<label class="t">Flash's outfit</label>`), row = h("div", "ftc-seg ftc-wrap");
+        for (const o of OUTFITS) {
+          const open = outfitOpen(o), on = (prefs.outfit || []).includes(o.id) && open;
+          const b = h("button", "ftc-seg-b" + (on ? " on" : "") + (open ? "" : " locked"), open ? o.name : `🔒 ${o.name.replace(/^\S+ /, "")} · ${needText(o.need)}`);
+          b.disabled = !open;
+          b.onclick = () => { const cur = new Set(prefs.outfit || []); if (cur.has(o.id)) cur.delete(o.id); else cur.add(o.id); prefs.outfit = OUTFITS.map(x => x.id).filter(id => cur.has(id)); savePrefs(); showOptions(true); };
+          row.append(b);
+        }
+        box.append(row, h("small", "", `Earned by playing: ${life.kills.toLocaleString()} skellies, ${life.rounds} rounds, ${life.bosses} bosses so far. They stack.`));
+        grid.append(box);
+      }
+      grid.append(seg("View", [["0", "Auto"], ["1", "1x"], ["2", "2x close"], ["3", "3x closer"]], String(viewPick()), v => { prefs.view = +v || null; savePrefs(); camResize(); showOptions(true); },
+        `How close the camera is. The art is always drawn at a whole size so it stays pixel-sharp; the camera follows Flash when the arena is bigger than the view.${viewPick() ? "" : ` Auto is ${camZ()}x here.`}`));
       // Round 3 step 3: screen flashes (seizure-safe), motion, fish
       grid.append(seg("Screen flashes", [["full", "Full"], ["soft", "Soft"], ["off", "Off (reduce flashing)"]], flashMode(), v => { prefs.flashes = v; savePrefs(); },
         "A gentle flash on big hits: a nuke, a strike, a boss blow. Never more than about one a second, never a strobe, never red."));
@@ -3620,6 +4759,11 @@
         <small>With it on, Flash picks his own upgrades, spends his gold in the shop, and you can keep answering words without stopping.</small>`);
       ap.querySelector("input").onchange = e => { prefs.auto = e.target.checked; savePrefs(); };
       grid.append(ap);
+      // 🎓 the first-run tutorial (30 Nov), again
+      const tu = h("div", "ftc-opt", `<label class="t">🎓 How to play</label><div class="ftc-row"><button class="ftc-btn">▶ Show the tutorial again</button></div>
+        <small>The six short cards a new player sees at the start of their first run.</small>`);
+      tu.querySelector("button").onclick = () => showTutorial(0);
+      grid.append(tu);
       overlay.append(grid);
       // what the learner knows, by direction, in words that mean something
       if (LE) {
@@ -3745,10 +4889,25 @@
       return { learned, met, recognised: sm.th.recognises, days: daysInRow(), words: ws.length ? ws : LE.recent("met", 6),
                best: cRun.best, url: String(opts.siteUrl || location.origin + "/").replace(/\/+$/, "") };
     }
+    function dailySeed(k) { return sim.hashSeed ? sim.hashSeed(0x0F1A5C47, "daily:" + (k || dayKey())) : 0; }
+    // the run in one line for the share post: where, which loop, how far, how many (29 Nov, Dan: "Temple, loop 3")
+    function runLine() {
+      const st = sim.st; if (!st || !st.round) return "";
+      const L = sim.location ? sim.location() : null, loop = st.loop || 0;
+      const where = L ? `${L.icon || ""} ${L.name}${loop ? `, loop ${loop + 1}` : ""}`.trim() : "";
+      const pl = (st.beaten || []).length, tp = sim.locations ? sim.locations().length : 0;
+      return ["🐈 Flash the Cat", st.won ? `🏆 won (all ${tp} places)` : "", where, `round ${st.round}`, tp > 1 && pl && !st.won ? `🏆 ${pl}/${tp} places` : "", st.kills ? `💀 ${st.kills.toLocaleString()} skellies` : "",
+              cRun && cRun.daily ? `📅 daily ${cRun.daily}` : st.seed ? `seed ${(st.seed >>> 0).toString(36)}` : ""].filter(Boolean).join(" · ");
+    }
     function shareText(f) {
       const what = f.learned ? `I've learned ${f.learned} Thai word${f.learned === 1 ? "" : "s"}` : `I've practised ${f.met} Thai word${f.met === 1 ? "" : "s"}`;
       return `${what} playing Flash the Cat 🐈⚡${f.days >= 2 ? ` · ${f.days} days in a row 🔥` : ""} · ${PUN.slogan}: ${f.url.replace(/^https?:\/\//, "")}`;
     }
+    // a word's romanization for the share card and posts: the first spelling
+    // when the course gives two ("sàp-daa / sàp-bpà-daa"). Shown even when the
+    // player has turned romanization off for himself: the card is for people
+    // who can't read Thai yet.
+    function shareRom(w) { return String((w && w.rom) || "").split(/\s*[/;]\s*/)[0].trim(); }
     function drawShare(f) {
       const S = 1080, c = document.createElement("canvas"); c.width = S; c.height = S;
       const g = c.getContext("2d"), TH = '"Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif', UI = '"Segoe UI", system-ui, sans-serif';
@@ -3767,13 +4926,17 @@
       g.fillStyle = "#ffb57d"; g.font = `600 40px ${UI}`; g.fillText(f.learned ? "learned, and remembered" : "practised so far", 370, 305);
       g.fillStyle = "#c9c2b8"; g.font = `500 32px ${UI}`;
       g.fillText([f.days >= 2 ? `🔥 ${f.days} days in a row` : "", f.recognised ? `👀 ${f.recognised} recognised` : ""].filter(Boolean).join("   "), 370, 360);
-      // the words: Thai big, English under it
+      // the words: Thai big, its romanization, then the English. Dan: "We need
+      // the romanization of words here also" - a reader who can't read Thai
+      // yet can still say the word. Long ones are shrunk to fit the box.
       const ws = f.words.slice(0, 6);
+      const fit = (text, weight, px, fam, max) => { g.font = `${weight} ${px}px ${fam}`; while (px > 16 && g.measureText(text).width > max) { px -= 2; g.font = `${weight} ${px}px ${fam}`; } };
       ws.forEach((w, i) => {
-        const col = i % 2, row = Math.floor(i / 2), x = 70 + col * 480, y = 470 + row * 160;
-        g.fillStyle = "rgba(255,255,255,.06)"; g.beginPath(); (g.roundRect ? g.roundRect(x, y, 450, 135, 22) : g.rect(x, y, 450, 135)); g.fill();
-        g.fillStyle = "#fff7e0"; g.font = `500 54px ${TH}`; g.fillText(w.th, x + 28, y + 66);
-        g.fillStyle = "#e6f3ff"; g.font = `600 28px ${UI}`; g.fillText(short(w.en, 26), x + 28, y + 112);
+        const col = i % 2, row = Math.floor(i / 2), x = 70 + col * 480, y = 466 + row * 160, rom = shareRom(w);
+        g.fillStyle = "rgba(255,255,255,.06)"; g.beginPath(); (g.roundRect ? g.roundRect(x, y, 450, 148, 22) : g.rect(x, y, 450, 148)); g.fill();
+        g.fillStyle = "#fff7e0"; fit(w.th, 500, 50, TH, 394); g.fillText(w.th, x + 28, y + (rom ? 58 : 66));
+        if (rom) { g.fillStyle = "#ffb57d"; fit(rom, 600, 30, UI, 394); g.fillText(rom, x + 28, y + 98); }
+        g.fillStyle = "#e6f3ff"; g.font = `600 ${rom ? 26 : 28}px ${UI}`; g.fillText(short(w.en, 26), x + 28, y + (rom ? 133 : 112));
       });
       g.fillStyle = "#3b82f6"; g.fillRect(0, S - 120, S, 120);
       g.fillStyle = "#fff"; g.font = `800 42px ${UI}`; g.fillText(`${PUN.slogan} 😺`, 70, S - 50);
@@ -3812,7 +4975,7 @@
     // document my language learning journey. Time spent, words learned, retention
     // etc, new words today". So: numbers and words only.
     function journeyPosts(f) {
-      const wl = ws => ws.map(w => `${w.th} (${short(w.en, 14)})`).join(" · ");
+      const wl = ws => ws.map(w => `${w.th} (${shareRom(w) ? shareRom(w) + ", " : ""}${short(w.en, 14)})`).join(" · ");
       const t = f.today, SPC = "\u0001";
       const words = f.learned ? `⭐ ${pl(f.learned, "word")} learned` : `🌱 ${pl(f.met, "word")} met`;
       const ret = f.retention != null ? `🧠 ${f.retention}% retention` : "";
@@ -3854,6 +5017,7 @@
       openMenu("share");
       const f = await journeyFacts(), c = drawShare(f), posts = journeyPosts(f);
       let text = posts[shareStyle] || posts.short;
+      if (kind === "run") { const rl = runLine(); if (rl) text = rl + "\n" + text; }
       overlay.innerHTML = ""; overlay.classList.add("show", "ftc-optsov");
       overlay.append(h("h2", "", "📣 Share my journey"), h("p", "ftc-small", "Made in your browser. Nothing is sent anywhere until you paste or post it."));
       // the numbers, at a glance
@@ -3911,6 +5075,32 @@
       row.append(ci, sv, close); overlay.append(row);
       overlay.scrollTop = 0;
     }
+    // ---------------------------------------------------------- 🎓 first-run tutorial (30 Nov)
+    // Six short cards over the paused game at the start of a player's first run (prefs.tutDone keeps
+    // it from coming back). ⚙ Options → How to play shows it again.
+    const TUTORIAL = [
+      ["🐈", "This is Flash", "He fights the skellies on his own. You don't steer him: your job is the words."],
+      ["📚", "Study keeps him alive", "Answer the word card under the game. Right answers heal Flash and power him up. When his health gets low, answer fast!"],
+      ["🎁", "Finds", "Chests, Thai food and treasure turn up in the arena. Flash runs for them; answer the question that pops up to grab them. Fast and right gets the best reward."],
+      ["⬆️", "Level up with a plan", "Between rounds you pick upgrades and visit the shop. Stick to a plan: a few weapons you build up beat a little of everything. Bad picks add up!"],
+      ["🗺️", "Choose your route", "After each round, pick the next stop on the map: fights, food stalls, treasure, a nap. Each place ends with its boss."],
+      ["🏆", "The goal", "Beat the boss of all 6 places in one run. Pause any time with ⏸ at the top. Good luck!"],
+    ];
+    function showTutorial(i) {
+      if (!optsOpen || uiScreen !== "tutorial") openMenu("tutorial");
+      const [ico, title, text] = TUTORIAL[i], last = i === TUTORIAL.length - 1;
+      overlay.innerHTML = ""; overlay.classList.add("show", "ftc-optsov");
+      overlay.append(h("h2", "", `${ico} ${esc(title)}`));
+      const tx = h("p", "ftc-tut-text", esc(text)); tx.style.cssText = "max-width:34em;margin:6px auto 12px;font-size:1.1em;line-height:1.45;text-align:center";
+      const dots = h("div", "ftc-tut-dots", TUTORIAL.map((_, k) => k === i ? "●" : "○").join(" ")); dots.style.cssText = "text-align:center;opacity:.7;margin-bottom:12px;letter-spacing:2px";
+      overlay.append(tx, dots);
+      const row = h("div", "ftc-row"); row.style.cssText = "justify-content:center;gap:10px";
+      const done = () => { prefs.tutDone = true; savePrefs(); closeOptions(); };
+      if (i > 0) { const back = h("button", "ftc-btn", "◀ Back"); back.onclick = () => showTutorial(i - 1); row.append(back); }
+      const next = h("button", "ftc-btn big", last ? "Let's go! ▶" : "Next ▶"); next.onclick = () => last ? done() : showTutorial(i + 1); row.append(next);
+      if (!last) { const skip = h("button", "ftc-btn", "Skip"); skip.onclick = done; row.append(skip); }
+      overlay.append(row);
+    }
     function closeOptions() {
       if (!optsOpen) return;
       optsOpen = false; overlay.classList.remove("ftc-optsov");
@@ -3956,6 +5146,10 @@
 
     return {
       sim, game,
+      dailySeed: k => dailySeed(k), runLine: () => runLine(),
+      findStrength: v => { findForce = v || null; },
+      funny: () => funnyKills(),
+      cam: () => Object.assign(camView(), { z: camZ(), edge: !!(edgeG && edgeG.visible), dw: camSt.dw, dh: camSt.dh }),
       reward: d => onReward({ detail: d }),
       pause: on => togglePause(on),
       setSpeed: n => { speed = Math.max(0.25, Math.min(8, n)); },
@@ -3983,6 +5177,8 @@
       skipNap: () => finishNap(),
       setGod: on => sim.setGod(on),
       // Round 3 step 5: the location on screen (its floor texture and how many lights are lit), for the tests
+      art: () => ({ ok: ARTOK, missing: artMissing.slice(), dir: ART_DIR, bands: HB.N, bobs: HB.bl.reduce((n, b) => n + b.children.list.filter(o => o.visible).length, 0),
+                    props: world.props.map(p => p.P.id), lights: world.lights.length, obstacles: sim.obstacles ? sim.obstacles().length : 0, floor: world.floorKey }),
       floor: () => ({ id: shownLoc || null, texture: scene && scene.floorImg ? scene.floorImg.texture.key : null, lights: scene ? scene.locLights.filter(o => o.visible).length : 0 }),
       setWeapons: on => sim.setWeapons(on),
       setMove: on => sim.setMove(on),

@@ -1307,5 +1307,12 @@
     "target": "rooftops",
     "icon": "🌃",
     "image": null
+  },
+  {
+    "id": "weapons.strike_ball",
+    "type": "weapons",
+    "target": "strike_ball",
+    "icon": "🎳",
+    "image": null
   }
 ]

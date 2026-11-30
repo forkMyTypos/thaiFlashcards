@@ -710,3 +710,49 @@ button.ftc-side-chip:hover { background: rgba(92,240,160,.22); }
 .ftc-side-mini .ftc-btn + .ftc-btn { margin-left: 0; }
 .ftc-locline b { color: #ffd27a; }
 @media (pointer: coarse) { .ftc-side-pick button, .ftc-side-acts .ftc-btn, button.ftc-side-chip { min-height: 32px; } }
+
+/* 🎁 find cards (step 4): the question when Flash reaches a chest, XP or food */
+.ftc-q-card.ftc-find { border-color: #ffd23a; box-shadow: 0 0 30px rgba(255,210,58,.35), 0 10px 30px rgba(0,0,0,.6); }
+.ftc-find .ftc-q-head { color: #ffd27a; margin: 0; text-align: left; }
+.ftc-find .ftc-q-head small { display: block; font-weight: 400; color: #9b93a8; font-size: 11.5px; }
+.ftc-find-top { display: flex; align-items: center; gap: 12px; margin: 0 22px 8px 2px; }
+.ftc-find-pic { width: 64px; height: auto; image-rendering: pixelated; transition: transform .35s ease-out; flex: none; }
+.ftc-find[data-tier="silver"] { border-color: #c8ccd4; box-shadow: 0 0 22px rgba(220,225,235,.25), 0 10px 30px rgba(0,0,0,.6); }
+.ftc-find[data-tier="bronze"] { border-color: #c07a4a; box-shadow: 0 0 16px rgba(192,122,74,.25), 0 10px 30px rgba(0,0,0,.6); }
+.ftc-find-tiers { position: relative; display: flex; gap: 2px; height: 16px; margin: 0 0 10px; border-radius: 4px; overflow: hidden; }
+.ftc-find-tiers b { display: flex; align-items: center; justify-content: center; font: 700 10px/1 "Segoe UI", system-ui, sans-serif; color: #1a1420; }
+.ftc-find-tiers b.g { background: #ffd23a; } .ftc-find-tiers b.s { background: #c8ccd4; } .ftc-find-tiers b.b { background: #c07a4a; }
+.ftc-find-tiers i { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: #fff; box-shadow: 0 0 6px #fff; }
+.ftc-find-tiers.none { height: auto; color: #9cc8ff; font-size: 12px; justify-content: center; }
+.ftc-q-opts.one { grid-template-columns: 1fr; }
+.ftc-q-opt span.en { font: 600 15px/1.25 "Segoe UI", system-ui, sans-serif; }
+.ftc-q.find { align-items: flex-end; padding-bottom: 70px; }
+.ftc.stack .ftc-q.find { padding-bottom: 50px; }
+
+/* 🗺 the route map in the break (step 5) */
+.ftc-route, .ftc-stall { background: rgba(255,255,255,.04); border: 1px solid #3a3348; border-radius: 12px; padding: 8px 10px 10px; margin: 8px auto; max-width: 560px; width: 100%; }
+.ftc-route-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; margin-bottom: 4px; text-align: left; }
+.ftc-route-h span { color: #9b93a8; font-size: 12px; }
+.ftc-route-t { color: #ffd27a !important; font-variant-numeric: tabular-nums; }
+.ftc-route-map { position: relative; width: 100%; }
+.ftc-route-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ftc-route-svg line { stroke: #4a3f5c; stroke-width: 2; stroke-dasharray: 3 3; }
+.ftc-route-svg line.on { stroke: #ffd27a; stroke-dasharray: none; }
+.ftc-stop { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; border: 2px solid #4a3f5c;
+  background: #241d30; color: #fff; font-size: 17px; line-height: 1; padding: 0; cursor: default; display: flex; align-items: center; justify-content: center; }
+.ftc-stop em { position: absolute; right: -6px; bottom: -6px; font-size: 11px; font-style: normal; }
+.ftc-stop.done { opacity: .45; } .ftc-stop.hidden { opacity: .7; }
+.ftc-stop.here { border-color: #ffd27a; box-shadow: 0 0 10px rgba(255,210,122,.6); opacity: 1; }
+.ftc-stop.can { cursor: pointer; border-color: #7cc4ff; animation: ftc-stoppulse 1.2s ease-in-out infinite; }
+.ftc-stop.can:hover { background: #33405a; }
+.ftc-stop.picked { border-color: #34c98e; background: #1f3a30; animation: none; box-shadow: 0 0 12px rgba(52,201,142,.7); }
+.ftc-stop.k-boss { width: 42px; height: 42px; font-size: 22px; border-color: #ff5a6a; }
+@keyframes ftc-stoppulse { 50% { box-shadow: 0 0 12px rgba(124,196,255,.8); } }
+.ftc-route-d { font-size: 12.5px; color: #c9c2d6; margin-top: 6px; min-height: 16px; }
+.ftc-stall-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ftc-dish { background: #2a2236; border: 1px solid #4a3f5c; color: #f2ede4; border-radius: 10px; padding: 8px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ftc-dish:hover { border-color: #ffb35c; }
+.ftc-dish canvas { width: 72px; height: 60px; image-rendering: pixelated; }
+.ftc-dish b { font: 400 20px/1.2 "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif; }
+.ftc-dish small { color: #9b93a8; font-size: 11.5px; } .ftc-dish span { color: #7dffb0; font-size: 11.5px; }
+.ftc-seg.ftc-wrap { flex-wrap: wrap; } .ftc-seg-b.locked { opacity: .5; font-size: 11px; }

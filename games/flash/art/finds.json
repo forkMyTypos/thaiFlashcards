@@ -1,0 +1,3409 @@
+{
+ "frames": {
+  "chest/1": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 30,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 30,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 30,
+    "h": 28
+   }
+  },
+  "chest/2": {
+   "frame": {
+    "x": 32,
+    "y": 0,
+    "w": 30,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 30,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 30,
+    "h": 28
+   }
+  },
+  "chest/3": {
+   "frame": {
+    "x": 64,
+    "y": 0,
+    "w": 30,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 30,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 30,
+    "h": 28
+   }
+  },
+  "xp/1": {
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 30,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 30,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 30,
+    "h": 22
+   }
+  },
+  "xp/2": {
+   "frame": {
+    "x": 128,
+    "y": 0,
+    "w": 30,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 30,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 30,
+    "h": 22
+   }
+  },
+  "xp/3": {
+   "frame": {
+    "x": 160,
+    "y": 0,
+    "w": 30,
+    "h": 22
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 30,
+    "h": 22
+   },
+   "sourceSize": {
+    "w": 30,
+    "h": 22
+   }
+  },
+  "food_plaa_thuu/1": {
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_moo_ping/1": {
+   "frame": {
+    "x": 218,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_kluay_tod/1": {
+   "frame": {
+    "x": 0,
+    "y": 30,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_niao_mamuang/1": {
+   "frame": {
+    "x": 26,
+    "y": 30,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_som_tam/1": {
+   "frame": {
+    "x": 52,
+    "y": 30,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_pad_kaphrao/1": {
+   "frame": {
+    "x": 78,
+    "y": 30,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_chaa_thai/1": {
+   "frame": {
+    "x": 104,
+    "y": 30,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_tom_yum/1": {
+   "frame": {
+    "x": 130,
+    "y": 30,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_maphrao/1": {
+   "frame": {
+    "x": 156,
+    "y": 30,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_thurian/1": {
+   "frame": {
+    "x": 182,
+    "y": 30,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_phat_thai/1": {
+   "frame": {
+    "x": 208,
+    "y": 30,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_phat_sii_iu/1": {
+   "frame": {
+    "x": 0,
+    "y": 52,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_raat_naa/1": {
+   "frame": {
+    "x": 26,
+    "y": 52,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_guay_tiao_ruea/1": {
+   "frame": {
+    "x": 52,
+    "y": 52,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_soi/1": {
+   "frame": {
+    "x": 78,
+    "y": 52,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_phat_khii_mao/1": {
+   "frame": {
+    "x": 104,
+    "y": 52,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_yen_dtaa_foo/1": {
+   "frame": {
+    "x": 130,
+    "y": 52,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_ba_mii/1": {
+   "frame": {
+    "x": 156,
+    "y": 52,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khanom_jiin/1": {
+   "frame": {
+    "x": 182,
+    "y": 52,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_guay_jap/1": {
+   "frame": {
+    "x": 208,
+    "y": 52,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_yam_maa_maa/1": {
+   "frame": {
+    "x": 0,
+    "y": 74,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_guay_tiao_tom_yam/1": {
+   "frame": {
+    "x": 26,
+    "y": 74,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_man_gai/1": {
+   "frame": {
+    "x": 52,
+    "y": 74,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_phat/1": {
+   "frame": {
+    "x": 78,
+    "y": 74,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_khaa_muu/1": {
+   "frame": {
+    "x": 104,
+    "y": 74,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_mok_gai/1": {
+   "frame": {
+    "x": 130,
+    "y": 74,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_johk/1": {
+   "frame": {
+    "x": 156,
+    "y": 74,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_dtom/1": {
+   "frame": {
+    "x": 182,
+    "y": 74,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_niao/1": {
+   "frame": {
+    "x": 208,
+    "y": 74,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_muu_daeng/1": {
+   "frame": {
+    "x": 0,
+    "y": 96,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_khluk_gapi/1": {
+   "frame": {
+    "x": 26,
+    "y": 96,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_yam/1": {
+   "frame": {
+    "x": 52,
+    "y": 96,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_laam/1": {
+   "frame": {
+    "x": 78,
+    "y": 96,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khao_jii/1": {
+   "frame": {
+    "x": 104,
+    "y": 96,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_gaeng_khiao_waan/1": {
+   "frame": {
+    "x": 130,
+    "y": 96,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_gaeng_phet/1": {
+   "frame": {
+    "x": 156,
+    "y": 96,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_gaeng_matsaman/1": {
+   "frame": {
+    "x": 182,
+    "y": 96,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_phanaeng/1": {
+   "frame": {
+    "x": 208,
+    "y": 96,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_gaeng_som/1": {
+   "frame": {
+    "x": 0,
+    "y": 118,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_gaeng_hang_lay/1": {
+   "frame": {
+    "x": 26,
+    "y": 118,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_gaeng_bpaa/1": {
+   "frame": {
+    "x": 52,
+    "y": 118,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_tom_khaa_gai/1": {
+   "frame": {
+    "x": 78,
+    "y": 118,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_tom_saep/1": {
+   "frame": {
+    "x": 104,
+    "y": 118,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_gaeng_juet/1": {
+   "frame": {
+    "x": 130,
+    "y": 118,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_gai_yaang/1": {
+   "frame": {
+    "x": 156,
+    "y": 118,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khaw_muu_yaang/1": {
+   "frame": {
+    "x": 182,
+    "y": 118,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_larb/1": {
+   "frame": {
+    "x": 208,
+    "y": 118,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_nam_tok/1": {
+   "frame": {
+    "x": 0,
+    "y": 140,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_sai_grawk_isaan/1": {
+   "frame": {
+    "x": 26,
+    "y": 140,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_sai_ua/1": {
+   "frame": {
+    "x": 52,
+    "y": 140,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_hawy_thawt/1": {
+   "frame": {
+    "x": 78,
+    "y": 140,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_thawt_man_bplaa/1": {
+   "frame": {
+    "x": 104,
+    "y": 140,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khai_jiao/1": {
+   "frame": {
+    "x": 130,
+    "y": 140,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khai_phaloo/1": {
+   "frame": {
+    "x": 156,
+    "y": 140,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_bplaa_phao/1": {
+   "frame": {
+    "x": 182,
+    "y": 140,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_bplaa_raat_phrik/1": {
+   "frame": {
+    "x": 208,
+    "y": 140,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_gung_op_wunsen/1": {
+   "frame": {
+    "x": 0,
+    "y": 162,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_bpuu_phat_phong_garii/1": {
+   "frame": {
+    "x": 26,
+    "y": 162,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_muu_krawp/1": {
+   "frame": {
+    "x": 52,
+    "y": 162,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_muu_grathaa/1": {
+   "frame": {
+    "x": 78,
+    "y": 162,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_sukii/1": {
+   "frame": {
+    "x": 104,
+    "y": 162,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_sa_te/1": {
+   "frame": {
+    "x": 130,
+    "y": 162,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_gai_thawt/1": {
+   "frame": {
+    "x": 156,
+    "y": 162,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_phat_phak_bung/1": {
+   "frame": {
+    "x": 182,
+    "y": 162,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_gai_phat_met_mamuang/1": {
+   "frame": {
+    "x": 208,
+    "y": 162,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_yam_wun_sen/1": {
+   "frame": {
+    "x": 0,
+    "y": 184,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_yam_bplaa_duk_fuu/1": {
+   "frame": {
+    "x": 26,
+    "y": 184,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_miang_kham/1": {
+   "frame": {
+    "x": 52,
+    "y": 184,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_bpaw_bpia_thawt/1": {
+   "frame": {
+    "x": 78,
+    "y": 184,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_nam_phrik_awng/1": {
+   "frame": {
+    "x": 104,
+    "y": 184,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_som_tam_bpuu_bplaa_raa/1": {
+   "frame": {
+    "x": 130,
+    "y": 184,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_roti/1": {
+   "frame": {
+    "x": 156,
+    "y": 184,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khanom_khrok/1": {
+   "frame": {
+    "x": 182,
+    "y": 184,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khanom_bueang/1": {
+   "frame": {
+    "x": 208,
+    "y": 184,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_bua_laawy/1": {
+   "frame": {
+    "x": 0,
+    "y": 206,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_thap_thim_grawp/1": {
+   "frame": {
+    "x": 26,
+    "y": 206,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_luuk_chup/1": {
+   "frame": {
+    "x": 52,
+    "y": 206,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_fawy_thawng/1": {
+   "frame": {
+    "x": 78,
+    "y": 206,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khanom_chan/1": {
+   "frame": {
+    "x": 104,
+    "y": 206,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_sang_khaa_yaa/1": {
+   "frame": {
+    "x": 130,
+    "y": 206,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_bpaa_thawng_goo/1": {
+   "frame": {
+    "x": 156,
+    "y": 206,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_gluay_buat_chii/1": {
+   "frame": {
+    "x": 182,
+    "y": 206,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_ai_dtim_gathi/1": {
+   "frame": {
+    "x": 208,
+    "y": 206,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_khanom_tokyo/1": {
+   "frame": {
+    "x": 0,
+    "y": 228,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_chaa_manaao/1": {
+   "frame": {
+    "x": 26,
+    "y": 228,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_oo_liang/1": {
+   "frame": {
+    "x": 52,
+    "y": 228,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_nam_manaao/1": {
+   "frame": {
+    "x": 78,
+    "y": 228,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_nam_takhrai/1": {
+   "frame": {
+    "x": 104,
+    "y": 228,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_chaa_khiao/1": {
+   "frame": {
+    "x": 130,
+    "y": 228,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_mang_khut/1": {
+   "frame": {
+    "x": 156,
+    "y": 228,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_ngaw/1": {
+   "frame": {
+    "x": 182,
+    "y": 228,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_lam_yai/1": {
+   "frame": {
+    "x": 208,
+    "y": 228,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_dtaeng_moo/1": {
+   "frame": {
+    "x": 0,
+    "y": 250,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_sap_bpa_rot/1": {
+   "frame": {
+    "x": 26,
+    "y": 250,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_ma_muang/1": {
+   "frame": {
+    "x": 52,
+    "y": 250,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "food_farang/1": {
+   "frame": {
+    "x": 78,
+    "y": 250,
+    "w": 24,
+    "h": 20
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 20
+   },
+   "sourceSize": {
+    "w": 24,
+    "h": 20
+   }
+  },
+  "lucky/1": {
+   "frame": {
+    "x": 104,
+    "y": 250,
+    "w": 30,
+    "h": 18
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 30,
+    "h": 18
+   },
+   "sourceSize": {
+    "w": 30,
+    "h": 18
+   }
+  },
+  "lucky/2": {
+   "frame": {
+    "x": 136,
+    "y": 250,
+    "w": 30,
+    "h": 18
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 30,
+    "h": 18
+   },
+   "sourceSize": {
+    "w": 30,
+    "h": 18
+   }
+  },
+  "lucky/3": {
+   "frame": {
+    "x": 168,
+    "y": 250,
+    "w": 30,
+    "h": 18
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 30,
+    "h": 18
+   },
+   "sourceSize": {
+    "w": 30,
+    "h": 18
+   }
+  }
+ },
+ "meta": {
+  "app": "flash_the_cat wip-basic foods_art.py",
+  "image": "finds.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 256,
+   "h": 270
+  },
+  "scale": "1",
+  "sprites": {
+   "chest": {
+    "frames": [
+     "chest/1",
+     "chest/2",
+     "chest/3"
+    ],
+    "size": [
+     30,
+     28
+    ],
+    "feet": [
+     15,
+     26
+    ]
+   },
+   "xp": {
+    "frames": [
+     "xp/1",
+     "xp/2",
+     "xp/3"
+    ],
+    "size": [
+     30,
+     22
+    ],
+    "feet": [
+     15,
+     20
+    ]
+   },
+   "lucky": {
+    "frames": [
+     "lucky/1",
+     "lucky/2",
+     "lucky/3"
+    ],
+    "size": [
+     30,
+     18
+    ],
+    "feet": [
+     15,
+     16
+    ]
+   },
+   "food_plaa_thuu": {
+    "frames": [
+     "food_plaa_thuu/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_moo_ping": {
+    "frames": [
+     "food_moo_ping/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_kluay_tod": {
+    "frames": [
+     "food_kluay_tod/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_niao_mamuang": {
+    "frames": [
+     "food_khao_niao_mamuang/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_som_tam": {
+    "frames": [
+     "food_som_tam/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_pad_kaphrao": {
+    "frames": [
+     "food_pad_kaphrao/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_chaa_thai": {
+    "frames": [
+     "food_chaa_thai/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_tom_yum": {
+    "frames": [
+     "food_tom_yum/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_maphrao": {
+    "frames": [
+     "food_maphrao/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_thurian": {
+    "frames": [
+     "food_thurian/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_phat_thai": {
+    "frames": [
+     "food_phat_thai/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_phat_sii_iu": {
+    "frames": [
+     "food_phat_sii_iu/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_raat_naa": {
+    "frames": [
+     "food_raat_naa/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_guay_tiao_ruea": {
+    "frames": [
+     "food_guay_tiao_ruea/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_soi": {
+    "frames": [
+     "food_khao_soi/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_phat_khii_mao": {
+    "frames": [
+     "food_phat_khii_mao/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_yen_dtaa_foo": {
+    "frames": [
+     "food_yen_dtaa_foo/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_ba_mii": {
+    "frames": [
+     "food_ba_mii/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khanom_jiin": {
+    "frames": [
+     "food_khanom_jiin/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_guay_jap": {
+    "frames": [
+     "food_guay_jap/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_yam_maa_maa": {
+    "frames": [
+     "food_yam_maa_maa/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_guay_tiao_tom_yam": {
+    "frames": [
+     "food_guay_tiao_tom_yam/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_man_gai": {
+    "frames": [
+     "food_khao_man_gai/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_phat": {
+    "frames": [
+     "food_khao_phat/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_khaa_muu": {
+    "frames": [
+     "food_khao_khaa_muu/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_mok_gai": {
+    "frames": [
+     "food_khao_mok_gai/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_johk": {
+    "frames": [
+     "food_johk/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_dtom": {
+    "frames": [
+     "food_khao_dtom/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_niao": {
+    "frames": [
+     "food_khao_niao/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_muu_daeng": {
+    "frames": [
+     "food_khao_muu_daeng/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_khluk_gapi": {
+    "frames": [
+     "food_khao_khluk_gapi/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_yam": {
+    "frames": [
+     "food_khao_yam/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_laam": {
+    "frames": [
+     "food_khao_laam/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khao_jii": {
+    "frames": [
+     "food_khao_jii/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_gaeng_khiao_waan": {
+    "frames": [
+     "food_gaeng_khiao_waan/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_gaeng_phet": {
+    "frames": [
+     "food_gaeng_phet/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_gaeng_matsaman": {
+    "frames": [
+     "food_gaeng_matsaman/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_phanaeng": {
+    "frames": [
+     "food_phanaeng/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_gaeng_som": {
+    "frames": [
+     "food_gaeng_som/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_gaeng_hang_lay": {
+    "frames": [
+     "food_gaeng_hang_lay/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_gaeng_bpaa": {
+    "frames": [
+     "food_gaeng_bpaa/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_tom_khaa_gai": {
+    "frames": [
+     "food_tom_khaa_gai/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_tom_saep": {
+    "frames": [
+     "food_tom_saep/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_gaeng_juet": {
+    "frames": [
+     "food_gaeng_juet/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_gai_yaang": {
+    "frames": [
+     "food_gai_yaang/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khaw_muu_yaang": {
+    "frames": [
+     "food_khaw_muu_yaang/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_larb": {
+    "frames": [
+     "food_larb/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_nam_tok": {
+    "frames": [
+     "food_nam_tok/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_sai_grawk_isaan": {
+    "frames": [
+     "food_sai_grawk_isaan/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_sai_ua": {
+    "frames": [
+     "food_sai_ua/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_hawy_thawt": {
+    "frames": [
+     "food_hawy_thawt/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_thawt_man_bplaa": {
+    "frames": [
+     "food_thawt_man_bplaa/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khai_jiao": {
+    "frames": [
+     "food_khai_jiao/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khai_phaloo": {
+    "frames": [
+     "food_khai_phaloo/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_bplaa_phao": {
+    "frames": [
+     "food_bplaa_phao/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_bplaa_raat_phrik": {
+    "frames": [
+     "food_bplaa_raat_phrik/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_gung_op_wunsen": {
+    "frames": [
+     "food_gung_op_wunsen/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_bpuu_phat_phong_garii": {
+    "frames": [
+     "food_bpuu_phat_phong_garii/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_muu_krawp": {
+    "frames": [
+     "food_muu_krawp/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_muu_grathaa": {
+    "frames": [
+     "food_muu_grathaa/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_sukii": {
+    "frames": [
+     "food_sukii/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_sa_te": {
+    "frames": [
+     "food_sa_te/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_gai_thawt": {
+    "frames": [
+     "food_gai_thawt/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_phat_phak_bung": {
+    "frames": [
+     "food_phat_phak_bung/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_gai_phat_met_mamuang": {
+    "frames": [
+     "food_gai_phat_met_mamuang/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_yam_wun_sen": {
+    "frames": [
+     "food_yam_wun_sen/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_yam_bplaa_duk_fuu": {
+    "frames": [
+     "food_yam_bplaa_duk_fuu/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_miang_kham": {
+    "frames": [
+     "food_miang_kham/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_bpaw_bpia_thawt": {
+    "frames": [
+     "food_bpaw_bpia_thawt/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_nam_phrik_awng": {
+    "frames": [
+     "food_nam_phrik_awng/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_som_tam_bpuu_bplaa_raa": {
+    "frames": [
+     "food_som_tam_bpuu_bplaa_raa/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_roti": {
+    "frames": [
+     "food_roti/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khanom_khrok": {
+    "frames": [
+     "food_khanom_khrok/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khanom_bueang": {
+    "frames": [
+     "food_khanom_bueang/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_bua_laawy": {
+    "frames": [
+     "food_bua_laawy/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_thap_thim_grawp": {
+    "frames": [
+     "food_thap_thim_grawp/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_luuk_chup": {
+    "frames": [
+     "food_luuk_chup/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_fawy_thawng": {
+    "frames": [
+     "food_fawy_thawng/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khanom_chan": {
+    "frames": [
+     "food_khanom_chan/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_sang_khaa_yaa": {
+    "frames": [
+     "food_sang_khaa_yaa/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_bpaa_thawng_goo": {
+    "frames": [
+     "food_bpaa_thawng_goo/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_gluay_buat_chii": {
+    "frames": [
+     "food_gluay_buat_chii/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_ai_dtim_gathi": {
+    "frames": [
+     "food_ai_dtim_gathi/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_khanom_tokyo": {
+    "frames": [
+     "food_khanom_tokyo/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_chaa_manaao": {
+    "frames": [
+     "food_chaa_manaao/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_oo_liang": {
+    "frames": [
+     "food_oo_liang/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_nam_manaao": {
+    "frames": [
+     "food_nam_manaao/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_nam_takhrai": {
+    "frames": [
+     "food_nam_takhrai/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_chaa_khiao": {
+    "frames": [
+     "food_chaa_khiao/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_mang_khut": {
+    "frames": [
+     "food_mang_khut/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_ngaw": {
+    "frames": [
+     "food_ngaw/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_lam_yai": {
+    "frames": [
+     "food_lam_yai/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_dtaeng_moo": {
+    "frames": [
+     "food_dtaeng_moo/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_sap_bpa_rot": {
+    "frames": [
+     "food_sap_bpa_rot/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_ma_muang": {
+    "frames": [
+     "food_ma_muang/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   },
+   "food_farang": {
+    "frames": [
+     "food_farang/1"
+    ],
+    "size": [
+     24,
+     20
+    ],
+    "feet": [
+     12,
+     18
+    ]
+   }
+  }
+ }
+}

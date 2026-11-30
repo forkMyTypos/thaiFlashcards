@@ -4,7 +4,8 @@
     "from_stage": 1,
     "to_stage": 5,
     "enemies": [
-      "skeleton_grunt"
+      "skeleton_grunt",
+      "skeleton_spear"
     ],
     "elite_chance": 0
   },
@@ -14,7 +15,10 @@
     "to_stage": 10,
     "enemies": [
       "skeleton_grunt",
-      "skeleton_archer"
+      "skeleton_archer",
+      "skeleton_spear",
+      "skeleton_firecracker",
+      "skeleton_dancer"
     ],
     "elite_chance": 0
   },
@@ -26,7 +30,13 @@
       "skeleton_grunt",
       "skeleton_archer",
       "skeleton_armoured",
-      "skeleton_berserker"
+      "skeleton_berserker",
+      "skeleton_spear",
+      "skeleton_firecracker",
+      "skeleton_dancer",
+      "skeleton_vendor",
+      "skeleton_motorbike",
+      "skeleton_gong"
     ],
     "elite_chance": 0.02
   },
@@ -40,7 +50,14 @@
       "skeleton_armoured",
       "skeleton_berserker",
       "skeleton_mage",
-      "skeleton_elemental"
+      "skeleton_elemental",
+      "skeleton_spear",
+      "skeleton_firecracker",
+      "skeleton_dancer",
+      "skeleton_vendor",
+      "skeleton_motorbike",
+      "skeleton_gong",
+      "skeleton_buffalo"
     ],
     "elite_chance": 0.04
   },
