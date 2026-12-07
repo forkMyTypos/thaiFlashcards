@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="Asking and answering simple questions about nationality, hometown, and where you live. 19 Thai words with audio, including มาจากไหน (where are you from?)."/>
 <meta name="theme-color" content="#0d0d14"/>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="%2310131f" stroke="%233b82f6" stroke-width="1"/><polygon points="12.67 4.5 6 13.5 12 13.5 11.33 19.5 18 10.5 12 10.5 12.67 4.5" fill="%233b82f6"/></svg>'/>
-<link rel="stylesheet" href="../style.css?v=3636dc3b"/>
+<link rel="stylesheet" href="../style.css?v=5132a59f"/>
 <script>try{if(localStorage.getItem("wb.theme")==="light")document.documentElement.classList.add("light-pre");var f=[0.85,0.925,1,1.1,1.25,1.4,1.6][parseInt(localStorage.getItem("wb.fs"),10)];if(f)document.documentElement.style.setProperty("--fs",f);}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.0.11/dexie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.__noDexie=1"></script>
 </head>
@@ -32,6 +32,7 @@
       <button class="mm" id="mm-lessons" aria-pressed="true"><span class="i">&#9776;</span><span class="t">Hide the lessons</span></button>
       <button class="mm" id="mm-backup"><span class="i">&#10515;</span><span class="t">Back up &amp; restore</span></button>
       <button class="mm" id="mm-progress"><span class="i">&#9684;</span><span class="t">My progress</span></button>
+      <button class="mm" id="mm-build"><span class="i">&#10010;</span><span class="t">Build a course</span></button>
       <button class="mm" id="mm-game" aria-pressed="false"><span class="i">&#127918;</span><span class="t">Game mode</span></button>
       <button class="mm" id="mm-pics" aria-pressed="true"><span class="i">&#127748;</span><span class="t">Pictures on</span></button>
       <label class="mm mm-check" title="Load this page's sounds in the background so they play at once"><input type="checkbox" id="mm-preload"><span class="t">Preload sounds</span></label>
@@ -62,9 +63,9 @@
     <a class="item tile" id="m-fav" href="#" hidden data-title="favourites"><span class="lb">Favourites</span><span class="n"></span></a>
     </div>
     <div class="mcourses" id="m-courses">
-      <div class="mch"><span>My courses</span><small>saved in this browser</small></div>
+      <div class="mch"><span>My sections</span><small>saved in this browser</small></div>
       <div class="mclist" id="m-clist"></div>
-      <button type="button" class="mbuild" id="m-build"><span aria-hidden="true">+</span> Build your own course</button>
+      <button type="button" class="mbuild" id="m-newsec"><span aria-hidden="true">+</span> New section</button>
     </div>
     <div class="grp" data-grp>Categories</div>
     <div class="mtabs" data-grp role="tablist" aria-label="Which lessons"><button type="button" role="tab" data-side="w" aria-selected="true" class="on">Word lessons<small>building blocks</small></button><button type="button" role="tab" data-side="s" aria-selected="false">Sentence lessons<small>what you can build</small></button></div>
@@ -472,6 +473,6 @@
     <dl class="vocab seo"><h2>Vocabulary (19 words)</h2><div><dt lang="th">มาจากไหน <span class="rom">maa-jàak nǎi</span></dt><dd>where are you from?</dd></div><div><dt lang="th">มาจากประเทศไทย <span class="rom">maa-jàak bprà-thêet-thai</span></dt><dd>I&#x27;m from Thailand</dd></div><div><dt lang="th">มาจากกรุงเทพฯ <span class="rom">maa-jàak grung-thêep</span></dt><dd>I&#x27;m from Bangkok</dd></div><div><dt lang="th">อยู่กรุงเทพฯ <span class="rom">yùu grung-thêep</span></dt><dd>I live in Bangkok</dd></div><div><dt lang="th">อยู่ที่ไหน <span class="rom">yùu thîi nǎi</span></dt><dd>where do you live/stay?</dd></div><div><dt lang="th">บ้านอยู่ที่ไหน <span class="rom">bâan yùu thîi nǎi</span></dt><dd>where is your home?</dd></div><div><dt lang="th">บ้านอยู่... <span class="rom">bâan yùu...</span></dt><dd>my home is...</dd></div><div><dt lang="th">ประเทศอะไร <span class="rom">bprà-thêet à-rai</span></dt><dd>what country?</dd></div><div><dt lang="th">คนไทย <span class="rom">khon-thai</span></dt><dd>Thai person</dd></div><div><dt lang="th">คนต่างชาติ <span class="rom">khon dtàang-châat</span></dt><dd>foreigner</dd></div><div><dt lang="th">ภาษาอะไร <span class="rom">phaa-sǎa à-rai</span></dt><dd>what language?</dd></div><div><dt lang="th">พูดภาษาไทย <span class="rom">phûut phaa-sǎa thai</span></dt><dd>speak Thai</dd></div><div><dt lang="th">พูดภาษาอังกฤษ <span class="rom">phûut phaa-sǎa ang-grìt</span></dt><dd>speak English</dd></div><div><dt lang="th">พูดได้ไหม <span class="rom">phûut dâi mái</span></dt><dd>can you speak it?</dd></div><div><dt lang="th">พูดได้นิดหน่อย <span class="rom">phûut dâi nít-nɔ̀i</span></dt><dd>speak a little</dd></div><div><dt lang="th">พูดไม่ค่อยได้ <span class="rom">phûut mâi khɔ̂i dâi</span></dt><dd>don&#x27;t speak very well</dd></div><div><dt lang="th">เข้าใจไหม <span class="rom">khâo-jai mái</span></dt><dd>do you understand?</dd></div><div><dt lang="th">เข้าใจ <span class="rom">khâo-jai</span></dt><dd>to understand</dd></div><div><dt lang="th">ไม่เข้าใจ <span class="rom">mâi-khâo-jai</span></dt><dd>don&#x27;t understand</dd></div></dl>
   </div>
 </div>
-<script src="../shell.js?v=08eaf9b8"></script>
+<script src="../shell.js?v=2c92df77"></script>
 <script src="../mouth.js?v=b53939cf" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Thai Vocabulary: Where Are You From?","description":"Asking and answering simple questions about nationality, hometown, and where you live. 19 Thai words with audio, including มาจากไหน (where are you from?).","url":"https://thai.inaflash.cards/100-where-are-you-from/","inLanguage":"th","educationalLevel":"beginner","teaches":["where are you from?","I'm from Thailand","I'm from Bangkok","I live in Bangkok","where do you live/stay?","where is your home?","my home is...","what country?","Thai person","foreigner","what language?","speak Thai","speak English","can you speak it?","speak a little","don't speak very well","do you understand?","to understand","don't understand"],"isPartOf":{"@type":"Course","name":"Learn Thai with Flashcards","url":"https://thai.inaflash.cards/"},"provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn Thai with Flashcards","item":"https://thai.inaflash.cards/"},{"@type":"ListItem","position":2,"name":"Where Are You From?","item":"https://thai.inaflash.cards/100-where-are-you-from/"}]}</script></body></html>
