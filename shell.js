@@ -799,7 +799,7 @@
      host.appendChild(e1);if(md1)md1.hidden=true;return;
     }
     var lt=document.querySelector('.slider .name .lt');if(lt)lt.textContent=sx.name;
-    document.title=sx.name+' \u00b7 My sections';
+    document.title=sx.name==='My lessons'?sx.name:sx.name+' \u00b7 My lessons';
     sx.list.forEach(function(x){host.appendChild(probCard(x));});
     var sc1=document.getElementById('scrub');if(sc1)sc1.max=String(sx.list.length);
     document.body.classList.add('reviewing','sectioning');
@@ -4378,7 +4378,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    if(w)bar.firstElementChild.style.width=Math.min(100,Math.round(100*k/w))+'%';
   }
 
-  // ---- My sections
+  // ---- My lessons (it began as "My sections")
   //
   // Dan: "Build your own course is too complicated. I want to replace it with
   // My sections: we can create folders, and drop lessons/whole categories
@@ -4507,28 +4507,62 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   function itemSize(it){return sizeOf([it]);}
   function words(n){return n+' word'+(n===1?'':'s');}
 
-  var clist=document.getElementById('m-clist');
-  // The button under the list. A page published before sections still says
-  // "Build your own course" on it; this file is newer than that page.
-  var mb=document.getElementById('m-newsec')||document.getElementById('m-build');
-  if(mb&&mb.id==='m-build')mb.innerHTML='<span aria-hidden="true">+</span> New section';
-  var mch=document.querySelector('#m-courses .mch span');
-  if(mch)mch.textContent='My sections';
+  // ---- My lessons: the reader's part of the column, above a line, with the
+  // course under it
+  //
+  // Dan: "make the whole categories area like windows explorer. We have the
+  // user editable area, where they can drag whatever they want, add folders
+  // etc, then a line clearly marking it off. And then our structured course
+  // area." So the column is one tree in two parts:
+  //   My lessons — yours: shortcuts (↗) to lessons and whole categories,
+  //     loose or in folders (one level), in the order you drop them
+  //   ─── the line ───
+  //   The course — ours, as published; things are dragged out of it, never
+  //     into it. Dropping one of your shortcuts back into it takes it out.
+  // Loose shortcuts are kept as one more row of the same table, id 'root'.
+  var TOUCH=false;
+  try{TOUCH=!!(window.matchMedia&&!window.matchMedia('(hover:hover) and (pointer:fine)').matches);}catch(e){}
+  var ROOT={id:'root',name:'My lessons',items:[],made:0};
+  function isRoot(s){return !!s&&s.id==='root';}
+  function nameOf(s){return isRoot(s)?'My lessons':s.name;}
+  var OPENCAT={};
 
+  var clist=document.getElementById('m-clist'),box0=document.getElementById('m-courses');
   function el2(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;
    if(text!==undefined)e.textContent=text;return e;}
   function btn(box,label,fn,cls){
    var b=document.createElement('button');b.type='button';b.className=cls||'cbtn';
    b.textContent=label;b.addEventListener('click',fn);if(box)box.appendChild(b);return b;
   }
-  // A one-line name box in place of `anchor`: Enter keeps it, Escape does not.
-  function askName(anchor,start,done){
+  // The heading: "My lessons", with Study and + Folder beside it. A page
+  // published before this has "My sections" and a big button under the
+  // list; this file is newer than that page, so it puts them right.
+  var mch=box0&&box0.querySelector('.mch');
+  if(mch){var sp0=mch.querySelector('span');if(sp0)sp0.textContent='My lessons';
+   var sm0=mch.querySelector('small');if(sm0)sm0.remove();}
+  var mb=document.getElementById('m-newsec')||document.getElementById('m-build');
+  if(mb){mb.id='m-newsec';mb.className='mnew';mb.textContent='+ Folder';mb.title='New folder';
+   if(mch&&mb.parentNode!==mch)mch.appendChild(mb);}
+  var mst=mch?el2('button','mnew mstudy','Study'):null;
+  if(mst){mst.type='button';mst.title='Study everything in My lessons';mst.hidden=true;
+   mch.insertBefore(mst,mb||null);}
+  // the line between yours and ours: the course's own heading, made into one
+  var cg=nav.querySelector('.grp');
+  if(cg){cg.classList.add('course');
+   var tn=cg.firstChild;if(tn&&tn.nodeType===3&&/Categories/.test(tn.nodeValue))tn.nodeValue='The course';}
+
+  // A one-line name box. Typing only: a lesson dropped on it would otherwise
+  // be pasted into it as its web address (Dan's screenshot, 8 Dec).
+  function askName(anchor,start,done,host,before){
    var f=el2('form','secname'),i=el2('input');i.type='text';i.maxLength=80;
-   i.placeholder='Section name, e.g. My Bangkok trip';i.value=start||'';
+   i.placeholder='Folder name, e.g. My Bangkok trip';i.value=start||'';
    var ok=el2('button','cbtn primary','Save');ok.type='submit';
    var no=el2('button','cbtn','Cancel');no.type='button';
    f.appendChild(i);f.appendChild(ok);f.appendChild(no);
-   anchor.hidden=true;anchor.parentNode.insertBefore(f,anchor.nextSibling);
+   i.addEventListener('drop',function(e){e.preventDefault();});
+   anchor.hidden=true;
+   if(host)host.insertBefore(f,before||null);
+   else anchor.parentNode.insertBefore(f,anchor.nextSibling);
    function close(){f.remove();anchor.hidden=false;}
    f.addEventListener('submit',function(e){e.preventDefault();
     var v=(i.value||'').trim();if(!v){i.focus();return;}close();done(v);});
@@ -4536,17 +4570,60 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    i.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();close();}});
    setTimeout(function(){try{i.focus();i.select();}catch(e){}},30);
   }
+  function allItems(){
+   var out=[];
+   [ROOT].concat(LIST).forEach(function(s){s.items.forEach(function(it){if(!has({items:out},it))out.push(it);});});
+   return out;
+  }
+  function hrefOf(it){
+   return base()+'/'+(it.type==='cat'
+    ?(it.ref.indexOf('s:')===0?'sentences/'+it.ref.slice(2):it.ref):it.ref)+'/';
+  }
 
   function paintCourses(){
    if(!clist)return;
    clist.innerHTML='';
-   LIST.sort(function(a,b){return (a.made||0)-(b.made||0);});
-   if(!LIST.length){
-    clist.appendChild(el2('p','secnone','Group lessons and whole categories into folders of your own. '
-     +'They stay where they are on the site.'));
-    return;
-   }
+   LIST.sort(function(a,b){return a.name.localeCompare(b.name,undefined,{sensitivity:'base',numeric:true});});
    LIST.forEach(function(s){clist.appendChild(drawSection(s));});
+   clist.appendChild(drawRoot());
+   if(mst)mst.hidden=!allItems().length;
+  }
+  // the shortcuts of one folder (or the loose ones), as rows
+  function drawItems(s,ul){
+   s.items.forEach(function(it,i){
+    var row=el2('div','si'+(it.type==='cat'?' cat':''));row.dataset.i=String(i);
+    var line=el2('div','sil');row.appendChild(line);
+    var key=s.id+'|'+it.ref,copen=it.type==='cat'&&!!OPENCAT[key];
+    if(it.type==='cat'){
+     var cx=btn(line,'›',function(){if(OPENCAT[key])delete OPENCAT[key];else OPENCAT[key]=1;paintCourses();},
+      'sicx'+(copen?' open':''));
+     cx.setAttribute('aria-expanded',copen?'true':'false');cx.title=(copen?'Close ':'Open ')+catLabel(it.ref);
+    }else line.appendChild(el2('span','sicx none'));
+    var a=document.createElement('a');a.href=hrefOf(it);a.draggable=true;
+    var t=el2('span','t');t.appendChild(el2('span','sc','↗'));
+    t.appendChild(document.createTextNode(it.type==='cat'?catLabel(it.ref):itemTitle(it)));
+    a.appendChild(t);
+    var iz=it.type==='cat'?itemSize(it):null,L=it.type==='lesson'?lessonAny(it.ref):null;
+    a.appendChild(el2('span','m',it.type==='cat'
+      ?'Category · '+iz.n+' lessons'
+      :(L?catLabel(L.folder.indexOf('sentences/')===0?'s:'+L.cat:L.cat)+(L.w?' · '+words(L.w):'')
+         :'no longer on the site')));
+    a.appendChild(Prog.bar(it.type==='cat'?Prog.cat(it.ref):Prog.lesson(it.ref)));
+    line.appendChild(a);
+    var rm=btn(line,'✕',function(){takeOut(s,i);},'sirm');
+    rm.title='Take it out of My lessons (the lesson stays in the course)';
+    rm.setAttribute('aria-label','Take '+itemTitle(it)+' out');
+    if(copen){
+     var sub=el2('div','sisub');
+     (catRows(it.ref)||[]).forEach(function(l){
+      var la=document.createElement('a');la.className='sil2';la.href=base()+'/'+l.folder+'/';
+      la.appendChild(el2('span','t',l.title));la.appendChild(Prog.bar(Prog.lesson(l.folder)));
+      sub.appendChild(la);
+     });
+     row.appendChild(sub);
+    }
+    ul.appendChild(row);
+   });
   }
   function drawSection(s){
    var z=sizeOf(s.items),open=!!OPEN[s.id];
@@ -4556,7 +4633,8 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    x.setAttribute('aria-expanded',open?'true':'false');
    x.title=(open?'Close ':'Open ')+s.name;
    var h=el2('button','sech');h.type='button';
-   h.appendChild(el2('span','sn',s.name));
+   var sn=el2('span','sn');sn.appendChild(el2('span','fic','📁'));
+   sn.appendChild(document.createTextNode(s.name));h.appendChild(sn);
    h.appendChild(el2('span','sm',s.items.length
     ?z.n+' lesson'+(z.n===1?'':'s')+(z.w?' · '+words(z.w):'')
     :'empty'));
@@ -4566,31 +4644,11 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    line.appendChild(x);line.appendChild(h);
    w.appendChild(line);
    if(!open)return dropOn(w,s);
-
    var box=el2('div','secbox');
-   var ul=el2('div','secitems');
-   s.items.forEach(function(it,i){
-    var row=el2('div','si'+(it.type==='cat'?' cat':''));row.dataset.i=String(i);
-    var a=document.createElement('a');a.draggable=true;
-    a.href=base()+'/'+(it.type==='cat'
-      ?(it.ref.indexOf('s:')===0?'sentences/'+it.ref.slice(2):it.ref):it.ref)+'/';
-    a.appendChild(el2('span','t',(it.type==='cat'?'▦ ':'')+itemTitle(it)));
-    var iz=it.type==='cat'?itemSize(it):null,L=it.type==='lesson'?lessonAny(it.ref):null;
-    a.appendChild(el2('span','m',it.type==='cat'
-      ?'Category · '+iz.n+' lessons'
-      :(L?catLabel(L.folder.indexOf('sentences/')===0?'s:'+L.cat:L.cat)+(L.w?' · '+words(L.w):'')
-         :'no longer on the site')));
-    a.appendChild(Prog.bar(it.type==='cat'?Prog.cat(it.ref):Prog.lesson(it.ref)));
-    row.appendChild(a);
-    var rm=btn(row,'✕',function(){takeOut(s,i);},'sirm');
-    rm.title='Take it out of this section (the lesson stays on the site)';
-    rm.setAttribute('aria-label','Take '+itemTitle(it)+' out of '+s.name);
-    ul.appendChild(row);
-   });
-   box.appendChild(ul);
+   var ul=el2('div','secitems');drawItems(s,ul);box.appendChild(ul);
    if(!s.items.length)box.appendChild(el2('p','secempty',TOUCH
-    ?'Empty. Press + on a category, or beside the \u2661 on a lesson, to put it here.'
-    :'Empty. Drag a lesson or a whole category here from the list below.'));
+    ?'Empty folder. Press and hold a lesson or a category in the course to put it here.'
+    :'Empty folder. Drag lessons or whole categories into it.'));
    var bt=el2('div','secbtns');
    var st=btn(bt,'Study',function(){studyPanel(s);},'cbtn primary');
    st.disabled=!s.items.length;
@@ -4600,7 +4658,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    var mm=el2('div','secmenu');mm.hidden=true;
    var rn=btn(mm,'Rename',function(){askName(rn,s.name,function(v){s.name=v;save(s);});});
    btn(mm,'Export file',function(){exportCourse(s);});
-   btn(mm,'Delete section',function(){
+   btn(mm,'Delete folder',function(){
     if(this.dataset.sure){delete OPEN[s.id];
      Promise.resolve(Courses.del(s.id)).then(loadCourses);return;}
     this.dataset.sure='1';this.textContent='Delete — press again (lessons are not touched)';
@@ -4609,19 +4667,36 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    w.appendChild(box);
    return dropOn(w,s);
   }
+  // the loose shortcuts, under the folders, and the place to drop
+  function drawRoot(){
+   var w=el2('div','sec root');w.dataset.id='root';
+   var ul=el2('div','secitems');drawItems(ROOT,ul);w.appendChild(ul);
+   var nothing=!ROOT.items.length&&!LIST.length;
+   w.appendChild(el2('div','secstrip'+(nothing?' big':''),nothing
+    ?(TOUCH?'Press and hold a lesson or a category in the course below to add it here.'
+           :'Drag lessons or whole categories here from the course below.')
+    :'Drop here'));
+   return dropOn(w,ROOT);
+  }
   function loadCourses(){
    return Promise.resolve(Courses.all()).then(function(rows){
-    LIST=(rows||[]).map(norm).filter(Boolean);paintCourses();})
+    var all=(rows||[]).map(norm).filter(Boolean);
+    ROOT=all.filter(isRoot)[0]||{id:'root',name:'My lessons',items:[],made:0};
+    LIST=all.filter(function(s){return !isRoot(s);});
+    paintCourses();})
     .catch(function(){});
   }
-  function save(s){
-   s.at=Date.now();touched();if(typeof Backup!=='undefined')Backup.touched();
-   var row={id:s.id,name:s.name,items:s.items,made:s.made||Date.now(),at:s.at,kind:'section'};
-   return Promise.resolve(Courses.put(row)).then(loadCourses);
+  function rowOf(s){return {id:s.id,name:isRoot(s)?'My lessons':s.name,items:s.items,
+   made:s.made||Date.now(),at:s.at,kind:isRoot(s)?'root':'section'};}
+  function save(s){return saveAll([s]);}
+  function saveAll(list){
+   touched();if(typeof Backup!=='undefined')Backup.touched();
+   return Promise.all(list.map(function(s){s.at=Date.now();return Promise.resolve(Courses.put(rowOf(s)));}))
+    .then(loadCourses);
   }
   function add(s,r){
    if(!r||has(s,r))return Promise.resolve(false);
-   s.items.push({type:r.type,ref:r.ref});OPEN[s.id]=1;
+   s.items.push({type:r.type,ref:r.ref});if(!isRoot(s))OPEN[s.id]=1;
    return save(s).then(function(){return true;});
   }
   function makeSection(name,first){
@@ -4636,7 +4711,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
       lessons:c.items.filter(function(x){return x.type==='lesson';}).map(function(x){return x.ref;})}},null,1)],
      {type:'application/json'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download=(c.name||'section').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.course.json';
+    a.download=(c.name||'folder').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')+'.course.json';
     document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);
    }catch(e){}
@@ -4644,12 +4719,10 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
 
   // ---- dragging, the Explorer way
   //
-  // DRAG is what is being carried: {type,ref} from the list or any lesson
-  // link on the page, plus {from,i} when it is an item already in a folder.
-  // Where it lands is worked out on every dragover and drawn as a line
-  // (.ins-b / .ins-a on the row) or as the folder lit up (.over).
-  var TOUCH=false;
-  try{TOUCH=!!(window.matchMedia&&!window.matchMedia('(hover:hover) and (pointer:fine)').matches);}catch(e){}
+  // DRAG is what is being carried: {type,ref} from the course (or any lesson
+  // link on the page), plus {from,i} when it is one of your shortcuts. Where
+  // it lands is worked out on every dragover and drawn as a line (.ins-b /
+  // .ins-a on a row) or as the folder lit up (.over).
   function rootPath(){
    try{return new URL((base()||'.')+'/',location.href).pathname;}catch(e){return '/';}
   }
@@ -4663,50 +4736,70 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    if(lessonAny(p))return {type:'lesson',ref:p};
    return null;
   }
-  function byId(id){for(var i=0;i<LIST.length;i++)if(LIST[i].id===id)return LIST[i];return null;}
+  function byId(id){if(id==='root')return ROOT;
+   for(var i=0;i<LIST.length;i++)if(LIST[i].id===id)return LIST[i];return null;}
+  // what a link stands for: one of your shortcuts, or a lesson or category
+  function refAt(a){
+   var row=a.closest('.si'),w=row&&row.closest('.sec');
+   if(row&&w&&!a.closest('.sisub')){
+    var s=byId(w.dataset.id),it=s&&s.items[+row.dataset.i];
+    return it?{type:it.type,ref:it.ref,from:s.id,i:+row.dataset.i}:null;
+   }
+   var cw=a.closest('.catline')?a.closest('.catwrap'):null;
+   return cw?{type:'cat',ref:cw.dataset.cat}:refFromUrl(a.getAttribute('href')||'');
+  }
   var DRAG=null,AT=null,spring=null;
   function marks(off){
-   var o=document.querySelectorAll('.sec.over,.si.ins-b,.si.ins-a,.mbuild.over');
+   var o=document.querySelectorAll('.sec.over,.si.ins-b,.si.ins-a,.mnew.over');
    for(var i=0;i<o.length;i++)o[i].classList.remove('over','ins-b','ins-a');
    if(off){document.body.classList.remove('sec-drag','sec-out');clearTimeout(spring);spring=null;}
   }
+  function zone(t){
+   if(!t||!t.closest)return null;
+   if(box0&&box0.contains(t))return 'mine';
+   if(t.closest('#nav'))return 'course';
+   return null;
+  }
   document.addEventListener('dragstart',function(e){
    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
-   if(!a){DRAG=null;return;}
-   var row=a.closest('.si'),w=row&&row.closest('.sec');
-   if(row&&w){
-    var s=byId(w.dataset.id),it=s&&s.items[+row.dataset.i];
-    DRAG=it?{type:it.type,ref:it.ref,from:s.id,i:+row.dataset.i}:null;
-   }else{
-    var cw=a.closest('.catline')?a.closest('.catwrap'):null;
-    DRAG=cw?{type:'cat',ref:cw.dataset.cat}:refFromUrl(a.getAttribute('href')||'');
-   }
+   DRAG=a?refAt(a):null;
    if(!DRAG)return;
    try{e.dataTransfer.effectAllowed='copyMove';}catch(x){}
    document.body.classList.add('sec-drag');
-   // the list of folders is out of sight when the lesson column is
-   // scrolled down; it is the destination, so it comes into view
-   var mc=document.getElementById('m-courses');
-   if(mc&&!DRAG.from&&mc.getBoundingClientRect().bottom<0)try{mc.scrollIntoView({block:'nearest'});}catch(x){}
+   // My lessons is out of sight when the column is scrolled down; it is
+   // where things go, so it comes into view
+   if(box0&&!DRAG.from&&box0.getBoundingClientRect().bottom<60)try{box0.scrollIntoView({block:'nearest'});}catch(x){}
   });
   document.addEventListener('dragend',function(){DRAG=null;AT=null;marks(true);});
-  // anywhere that is not a folder: an item from a folder can be dropped
-  // there, and that takes it out
+  // Not over a folder or a row: in My lessons that means "loose, at the
+  // end"; in the course it means "take it out" (only for your shortcuts —
+  // nothing is ever dropped into the course).
+  function own(t){return t&&t.closest&&(t.closest('.sec')||t.closest('#m-newsec'));}
   document.addEventListener('dragover',function(e){
-   if(!DRAG||!DRAG.from)return;
-   if(e.target&&e.target.closest&&(e.target.closest('.sec')||e.target.closest('.mbuild')))return;
-   e.preventDefault();try{e.dataTransfer.dropEffect='move';}catch(x){}
-   marks();document.body.classList.add('sec-out');AT=null;
+   if(!DRAG||own(e.target))return;
+   var z=zone(e.target);
+   if(z==='mine'){
+    e.preventDefault();try{e.dataTransfer.dropEffect=DRAG.from&&!e.ctrlKey?'move':'copy';}catch(x){}
+    marks();document.body.classList.remove('sec-out');
+    var rw=clist&&clist.querySelector('.sec.root');if(rw)rw.classList.add('over');
+    AT={id:'root',i:ROOT.items.length};return;
+   }
+   if(z==='course'&&DRAG.from){
+    e.preventDefault();try{e.dataTransfer.dropEffect='move';}catch(x){}
+    marks();document.body.classList.add('sec-out');AT=null;return;
+   }
+   marks();document.body.classList.remove('sec-out');
   });
   document.addEventListener('drop',function(e){
-   if(!DRAG||!DRAG.from)return;
-   if(e.target&&e.target.closest&&(e.target.closest('.sec')||e.target.closest('.mbuild')))return;
-   e.preventDefault();
-   var r=DRAG,s=byId(r.from);DRAG=null;marks(true);
-   if(s)takeOut(s,r.i);
+   if(!DRAG||own(e.target))return;
+   var z=zone(e.target),r=DRAG;
+   if(z==='mine'){e.preventDefault();DRAG=null;AT=null;marks(true);
+    dropInto(ROOT,ROOT.items.length,r,!!e.ctrlKey);return;}
+   if(z==='course'&&r.from){e.preventDefault();DRAG=null;marks(true);
+    var s=byId(r.from);if(s)takeOut(s,r.i);}
   });
   function where(w,s,e){
-   // over a row of an open folder: before or after it, by which half
+   // over a row: before or after it, by which half
    var row=e.target&&e.target.closest?e.target.closest('.si'):null;
    if(row&&w.contains(row)){
     var b=row.getBoundingClientRect(),after=e.clientY>b.top+b.height/2;
@@ -4725,7 +4818,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
     if(p.row)p.row.classList.add(p.after?'ins-a':'ins-b');
     else w.classList.add('over');
     // hold it over a closed folder and the folder opens (Explorer does too)
-    if(!OPEN[s.id]&&!spring)spring=setTimeout(function(){spring=null;
+    if(!isRoot(s)&&!OPEN[s.id]&&!spring)spring=setTimeout(function(){spring=null;
      if(!DRAG||OPEN[s.id])return;OPEN[s.id]=1;
      var nw=drawSection(s);if(w.parentNode)w.parentNode.replaceChild(nw,w);},700);
    });
@@ -4753,13 +4846,13 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    }
    var src=r.from?byId(r.from):null;
    if(has(s,r)){
-    flash(s.id,'Already in '+s.name);
+    flash(s.id,'Already in '+nameOf(s));
     // moved onto a folder that has it already: it leaves the old one
     if(src&&!copy){src.items.splice(r.i,1);save(src);}
     return;
    }
    s.items.splice(Math.max(0,Math.min(at,s.items.length)),0,{type:r.type,ref:r.ref});
-   OPEN[s.id]=1;
+   if(!isRoot(s))OPEN[s.id]=1;
    var jobs=[];
    if(src&&!copy){src.items.splice(r.i,1);jobs.push(src);}
    jobs.push(s);
@@ -4767,29 +4860,24 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
     flash(s.id,(src?(copy?'Copied: ':'Moved: '):'Added: ')+label);
    });
   }
-  function saveAll(list){
-   touched();if(typeof Backup!=='undefined')Backup.touched();
-   return Promise.all(list.map(function(s){s.at=Date.now();
-    return Promise.resolve(Courses.put({id:s.id,name:s.name,items:s.items,made:s.made||Date.now(),at:s.at,kind:'section'}));}))
-    .then(loadCourses);
-  }
-  // Out of a folder (✕, or dragged out), with a moment to change your mind
+  // Out of My lessons (✕, or dragged back into the course), with a moment to
+  // change your mind
   var undoT=null;
   function takeOut(s,i){
    var it=s.items[i];if(!it)return;
    s.items.splice(i,1);
    save(s).then(function(){
-    var mc=document.getElementById('m-courses');if(!mc)return;
-    var old=mc.querySelector('.secundo');if(old)old.remove();clearTimeout(undoT);
+    if(!box0)return;
+    var old=box0.querySelector('.secundo');if(old)old.remove();clearTimeout(undoT);
     var u=el2('div','secundo');u.setAttribute('role','status');
-    u.appendChild(el2('span','',itemTitle(it)+' taken out of '+s.name));
+    u.appendChild(el2('span','',itemTitle(it)+' taken out of '+nameOf(s)));
     btn(u,'Undo',function(){u.remove();var t=byId(s.id)||s;
      if(!has(t,it)){t.items.splice(Math.min(i,t.items.length),0,it);save(t);}},'secundob');
-    var hd=mc.querySelector('.mch');mc.insertBefore(u,hd?hd.nextSibling:mc.firstChild);
+    box0.insertBefore(u,mch?mch.nextSibling:box0.firstChild);
     undoT=setTimeout(function(){u.remove();},6000);
    });
   }
-  // dropped on "+ New section": a new folder with it in
+  // dropped on "+ Folder": a new folder with it in
   function newSecDrop(b){
    b.addEventListener('dragover',function(e){if(!DRAG)return;e.preventDefault();
     try{e.dataTransfer.dropEffect=DRAG.from&&!e.ctrlKey?'move':'copy';}catch(x){}
@@ -4803,7 +4891,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
       var src=r.from?byId(r.from):null;
       if(src&&!copy){src.items.splice(r.i,1);save(src);}
      });
-    });
+    },box0,clist);
    });
   }
   function flash(id,msg){
@@ -4812,39 +4900,62 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    setTimeout(function(){n.remove();},2200);
   }
 
-  // ---- adding from anywhere: which section should this go in?
+  // ---- phones: press and hold instead of dragging
+  //
+  // Touch screens do not drag reliably, so holding a lesson or a category
+  // (in the course, or one of your shortcuts) opens "Add to My lessons":
+  // loose, or in which folder — tick and untick, which also moves things.
   function pickPanel(r){
    if(typeof mmOpen==='function')mmOpen(false);
    var label=r.type==='cat'?catLabel(r.ref):itemTitle(r);
-   panel('Add to My sections',function(body){
+   panel('Add to My lessons',function(body){
     body.classList.add('secpick');
-    var p=el2('p','sheet-p');p.appendChild(document.createTextNode('Put '));
-    p.appendChild(el2('b','',label));
-    p.appendChild(document.createTextNode(' in a section. It stays where it is on the site; '
-     +'the section only points to it.'));
+    var p=el2('p','sheet-p');p.appendChild(el2('b','',label));
+    p.appendChild(document.createTextNode(' — where should the shortcut go? '
+     +'The lesson itself stays in the course.'));
     body.appendChild(p);
     var list=el2('div','pklist');body.appendChild(list);
     function draw(){
      list.innerHTML='';
-     LIST.forEach(function(s){
+     [ROOT].concat(LIST).forEach(function(s){
       var lab=el2('label','bopt'+(has(s,r)?' on':''));
       var cb=el2('input');cb.type='checkbox';cb.checked=has(s,r);
       cb.addEventListener('change',function(){
        if(cb.checked)add(s,r).then(draw);
        else{s.items=s.items.filter(function(x){return !(x.type===r.type&&x.ref===r.ref);});save(s).then(draw);}
       });
-      var tx=el2('span','tx');tx.appendChild(el2('span','t',s.name));
+      var tx=el2('span','tx');
+      tx.appendChild(el2('span','t',isRoot(s)?'My lessons (not in a folder)':'📁 '+s.name));
       tx.appendChild(el2('span','m',s.items.length+' item'+(s.items.length===1?'':'s')));
       lab.appendChild(cb);lab.appendChild(tx);list.appendChild(lab);
      });
-     if(!LIST.length)list.appendChild(el2('p','bempty','You have no sections yet.'));
     }
     draw();
     var row=el2('div','sheet-row');body.appendChild(row);
-    var nb=btn(row,'+ New section with it',function(){
-     askName(nb,'',function(v){makeSection(v,r).then(draw);});
+    var nb=btn(row,'+ New folder with it',function(){
+     askName(nb,r.type==='cat'?catName(r.ref):'',function(v){makeSection(v,r).then(draw);});
     },'cbtn primary');
    });
+  }
+  if(TOUCH){
+   var lpT=null,lpDone=false;
+   nav.addEventListener('touchstart',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    lpDone=false;clearTimeout(lpT);if(!a)return;
+    lpT=setTimeout(function(){
+     var r=refAt(a);if(!r)return;
+     lpDone=true;setTimeout(function(){lpDone=false;},1200);try{if(navigator.vibrate)navigator.vibrate(15);}catch(x){}
+     withMenu(function(){pickPanel({type:r.type,ref:r.ref});});
+    },550);
+   },{passive:true});
+   ['touchend','touchmove','touchcancel'].forEach(function(n){
+    nav.addEventListener(n,function(){clearTimeout(lpT);},{passive:true});});
+   // the tap that ends a long press is not a click — not on the link, and
+   // not on the sheet that has just opened under the finger (whose backdrop
+   // would close it again)
+   document.addEventListener('click',function(e){if(lpDone){lpDone=false;e.preventDefault();e.stopPropagation();}},true);
+   nav.addEventListener('contextmenu',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(a&&refAt(a))e.preventDefault();});
   }
 
   // ---- studying a section: all of it, or the parts you tick
@@ -4897,7 +5008,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
     var z=sizeOf(s.items);
     body.innerHTML='<p class="sheet-p">What to study, then how.</p>'
      +'<label class="bopt on sall"><input type="radio" name="sscope" value="all" checked>'
-     +'<span class="tx"><span class="t">Everything in this section</span><span class="m"></span></span></label>'
+     +'<span class="tx"><span class="t">Everything here</span><span class="m"></span></span></label>'
      +'<label class="bopt ssome"><input type="radio" name="sscope" value="some">'
      +'<span class="tx"><span class="t">Only some of it</span><span class="m">tick the categories or lessons</span></span></label>'
      +'<div class="spick" hidden></div>'
@@ -4960,7 +5071,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    panel(c?'Reorder · '+c.name:'Build a course',function(body){
     body.classList.add('builder');
     body.innerHTML='<p class="sheet-p">Pick lessons from anywhere on the site and put them in '
-     +'your own order. It is saved in My sections, in this browser — no account, nothing sent anywhere.</p>'
+     +'your own order. It is saved as a folder in My lessons, in this browser — no account, nothing sent anywhere.</p>'
      +'<label class="bl"><span>Name</span><input type="text" class="bname" maxlength="80" '
      +'placeholder="My Bangkok trip"></label>'
      +'<div class="bcols"><div class="bpick"><label class="bl"><span>Find lessons</span>'
@@ -5021,7 +5132,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
     var bb=body.querySelector('.bbtns');
     var sv=btn(bb,'Save',function(){
      if(!draft.items.length)return;
-     draft.name=(nm.value||'').trim()||'My section';
+     draft.name=(nm.value||'').trim()||'My folder';
      OPEN[draft.id]=1;
      save(draft).then(function(){var sh=document.querySelector('.sheet');if(sh)sh.remove();
       var w=clist&&clist.querySelector('.sec[data-id="'+draft.id+'"]');
@@ -5040,7 +5151,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
        draft.name=n.name;nm.value=draft.name;
        draft.items=n.items.filter(function(x){return x.type==='cat'?isCat(x.ref):!!lessonAny(x.ref);});
        drawSel();drawRes();
-      }catch(e){imp.textContent='That file is not a course or a section';}
+      }catch(e){imp.textContent='That file is not a course or a folder';}
      };
      rd.readAsText(f);
     });
@@ -5051,29 +5162,13 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   }
 
   // ---- the buttons that start it all
-  if(mb){mb.id='m-newsec';mb.addEventListener('click',function(){
-   withMenu(function(){askName(mb,'',function(v){makeSection(v);});});
+  if(mb){mb.addEventListener('click',function(){
+   withMenu(function(){askName(mb,'',function(v){makeSection(v);},box0,clist);});
   });newSecDrop(mb);}
+  if(mst)mst.addEventListener('click',function(){withMenu(function(){
+   studyPanel({id:'all',name:'My lessons',items:allItems()});});});
   var mmb=document.getElementById('mm-build');
   if(mmb)mmb.addEventListener('click',function(){withMenu(function(){builder(null);});});
-  // ＋ on each category's line: put the whole category in a section
-  [].forEach.call(nav.querySelectorAll('.catwrap[data-cat] > .catline'),function(line){
-   var w=line.parentNode,b=el2('button','catadd','+');b.type='button';
-   b.title='Add '+(w.dataset.name||'this category')+' to My sections';
-   b.setAttribute('aria-label',b.title);
-   b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
-    withMenu(function(){loadCourses().then(function(){pickPanel({type:'cat',ref:w.dataset.cat});});});});
-   line.appendChild(b);
-  });
-  // ＋ beside the heart on a lesson page: put this lesson in a section
-  var hb=document.getElementById('fav-btn');
-  if(hb&&document.body.dataset.kind!=='problems'&&hb.dataset.folder){
-   var sb=el2('button','fav secaddl','+');sb.type='button';
-   sb.title='Add this lesson to My sections';sb.setAttribute('aria-label',sb.title);
-   sb.addEventListener('click',function(){withMenu(function(){loadCourses().then(function(){
-    pickPanel({type:'lesson',ref:hb.dataset.folder});});});});
-   hb.parentNode.insertBefore(sb,hb.nextSibling);
-  }
 
   // ---- start up, after the page has drawn
   window.addEventListener('wb:nav',paintCont);
