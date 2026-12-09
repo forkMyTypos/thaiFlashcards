@@ -1,45 +1,47 @@
 # Learn Thai with Flashcards
 
-> A free Thai vocabulary course with 484 lessons, 4,858 words and 3,652 example sentences. Words are shown in Thai script with romanization and an English meaning, many have audio, and each lesson can be studied as flashcards or a quiz. No sign-up.
+> A free Thai vocabulary course with 483 lessons, 4,905 words and 4,447 example sentences. Words are shown in Thai script with romanization and an English meaning, many have audio, and each lesson can be studied as flashcards or a quiz. No sign-up.
 
 ## Start here
 
 - [How the course works](https://thai.inaflash.cards/start/): what it is, how a lesson works, where to begin
-- [Introducing yourself](https://thai.inaflash.cards/465-introducing-yourself/): the first lesson
+- [Greetings and politeness](https://thai.inaflash.cards/464-greetings-and-politeness/): the first lesson
 - [All lessons](https://thai.inaflash.cards/lessons/): every lesson, searchable
 
 ## Topics
 
-- [Crash Course](https://thai.inaflash.cards/c-crash-course/): 17 lessons · 340 words
-- [Support Words](https://thai.inaflash.cards/c-support-words/): 4 lessons · 55 words
+- [Crash Course](https://thai.inaflash.cards/c-crash-course/): 18 lessons · 360 words
+- [Support Words](https://thai.inaflash.cards/c-support-words/): 7 lessons · 115 words
 - [Beginner Core Vocabulary — Everyday nouns](https://thai.inaflash.cards/c-beginner-core-vocabulary-everyday-nouns/): 4 lessons · 31 words
 - [Beginner](https://thai.inaflash.cards/c-beginner/): Everyday vocabulary, one topic at a time.
 - [Video lessons](https://thai.inaflash.cards/c-video-lessons/): Words taken from real videos, timed to the second they are said.
 - [Top Words](https://thai.inaflash.cards/c-top-words/): 1 lesson · 30 words
-- [Thai Food](https://thai.inaflash.cards/c-thai-food/): 50 lessons · 1340 words
-- [Thai Conversation](https://thai.inaflash.cards/c-thai-conversation/): 55 lessons · 1124 words
-- [Natural Thai](https://thai.inaflash.cards/c-natural-thai/): 17 lessons · 255 words
+- [Thai Food](https://thai.inaflash.cards/c-thai-food/): 9 lessons · 215 words
+- [Thai Conversation](https://thai.inaflash.cards/c-thai-conversation/): 55 lessons · 1143 words
+- [Natural Thai](https://thai.inaflash.cards/c-natural-thai/): 17 lessons · 261 words
 - [Thai Culture & Social Nuance](https://thai.inaflash.cards/c-thai-culture-social-nuance/): 18 lessons · 271 words
 - [Thai Humor & Banter -Warning. Mostly use with friends!](https://thai.inaflash.cards/c-thai-humor-banter-warning-mostly-use-with-friends/): 16 lessons · 240 words
-- [Professional Thai](https://thai.inaflash.cards/c-professional-thai/): 18 lessons · 181 words
+- [Professional Thai](https://thai.inaflash.cards/c-professional-thai/): 17 lessons · 171 words
 - [Relationships & Dating Thai](https://thai.inaflash.cards/c-relationships-dating-thai/): 18 lessons · 180 words
-- [Friends & Social Thai](https://thai.inaflash.cards/c-friends-social-thai/): 18 lessons · 180 words
+- [Friends & Social Thai](https://thai.inaflash.cards/c-friends-social-thai/): 17 lessons · 170 words
 - [News & Formal Thai](https://thai.inaflash.cards/c-news-formal-thai/): 18 lessons · 180 words
 - [Regional Thai — Isaan / Northern / Southern](https://thai.inaflash.cards/c-regional-thai-isaan-northern-southern/): 16 lessons · 160 words
-- [Thai Listening](https://thai.inaflash.cards/c-thai-listening/): 19 lessons · 190 words
+- [Thai Listening](https://thai.inaflash.cards/c-thai-listening/): 18 lessons · 189 words
 - [Thai TV & Entertainment](https://thai.inaflash.cards/c-thai-tv-entertainment/): 18 lessons · 180 words
 - [Thai Music & Lyrics](https://thai.inaflash.cards/c-thai-music-lyrics/): 19 lessons · 190 words
 - [Sports In Thai](https://thai.inaflash.cards/c-sports-in-thai/): 18 lessons · 180 words
 - [Thai Tourism & Hotels](https://thai.inaflash.cards/c-thai-tourism-hotels/): 17 lessons · 205 words
-- [Thai Phone Calls](https://thai.inaflash.cards/c-thai-phone-calls/): 18 lessons · 216 words
+- [Thai Phone Calls](https://thai.inaflash.cards/c-thai-phone-calls/): 17 lessons · 212 words
 - [Real-World Situational Thai](https://thai.inaflash.cards/c-real-world-situational-thai/): 17 lessons · 204 words
 - [Fast / Messy Thai](https://thai.inaflash.cards/c-fast-messy-thai/): 18 lessons · 216 words
 - [Thai Two Person Conversations](https://thai.inaflash.cards/c-thai-two-person-conversations/): 12 lessons · 120 words
 - [Thai Group Conversations](https://thai.inaflash.cards/c-thai-group-conversations/): 12 lessons · 122 words
+- [Thai Food — more dishes](https://thai.inaflash.cards/c-thai-food-more-dishes/): Dishes, ingredients and food culture beyond what you need to order a meal: every region, every kind of dish. A library to dip into once the basics are done.
+- [Dialogues](https://thai.inaflash.cards/conversations/): 18 short conversations, two voices
 
 ## Reference
 
-- [Example sentences](https://thai.inaflash.cards/sentences/): 3,652 sentences with romanization and English
+- [Example sentences](https://thai.inaflash.cards/sentences/): 4,447 sentences with romanization and English
 - [All words A–Z](https://thai.inaflash.cards/words/): every word with romanization and meaning, each on its own page
 - [Thai tones](https://thai.inaflash.cards/tones/): the five tones, tone pairs and the spelling rule
 
