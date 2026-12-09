@@ -21,7 +21,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="manifest" href="/site.webmanifest"/>
-<link rel="stylesheet" href="../style.css?v=1f410b2e"/>
+<link rel="stylesheet" href="../style.css?v=2cabc362"/>
 <script>try{if(localStorage.getItem("wb.theme")==="light")document.documentElement.classList.add("light-pre");var f=[0.85,0.925,1,1.1,1.25,1.4,1.6][parseInt(localStorage.getItem("wb.fs"),10)];if(f)document.documentElement.style.setProperty("--fs",f);}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.0.11/dexie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.__noDexie=1"></script>
 </head>
@@ -60,6 +60,7 @@
   </div>
   <div class="find"><input id="find" type="search" placeholder="Search lessons or words" aria-label="Search lessons and words" autocomplete="off"/></div>
   <nav id="nav">
+    <a class="mcont mtoday" id="m-today" href="#" hidden><span class="ck">Today’s session</span><span class="ct"><span class="ctt"></span></span><span class="cs"></span></a>
     <a class="mcont" id="m-cont" href="#" hidden><span class="ck">Continue where you left off</span><span class="ct"><span class="ctt"></span><span class="ctn"></span></span><span class="cs"></span><span class="cbar" aria-hidden="true"><i></i></span></a>
     <div class="mtiles">
     <a class="item big tile" id="m-all" href="https://thai.inaflash.cards/lessons/" data-title="all lessons"><span class="lb">All lessons</span><span class="n" data-fill="all"></span></a>
@@ -246,10 +247,24 @@
       </div>
       <div class="catbox" hidden></div>
     </div>
+    <div class="catwrap" data-cat="c-thai-food-more-dishes" data-name="Thai Food — more dishes">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the lessons in Thai Food — more dishes">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/c-thai-food-more-dishes/" data-title="thai food — more dishes"><span class="lb">Thai Food — more dishes</span><span class="n" data-fill="cat:c-thai-food-more-dishes"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
     </div>
-    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="24" data-more="13">Show all 24 categories (13 more)</button>
+    </div>
+    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="25" data-more="14">Show all 25 categories (14 more)</button>
     </div>
     <div class="mlist" data-list="s" hidden>
+    <div class="catwrap" data-cat="s:c-crash-course" data-name="Crash Course">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Crash Course">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/sentences/c-crash-course/" data-title="crash course"><span class="lb">Crash Course</span><span class="n" data-fill="scat:c-crash-course"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
+    </div>
     <div class="catwrap" data-cat="s:c-support-words" data-name="Support Words">
       <div class="catline">
         <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Support Words">+</button>
@@ -278,8 +293,9 @@
     <a class="item also" id="m-prob" href="https://thai.inaflash.cards/problems/" data-title="problem words"><span class="lb">Problem words<span class="sub">the ones you are working on</span></span><span class="n" data-fill="prob"></span></a>
     <a class="item also" href="https://thai.inaflash.cards/start/" data-title="start here"><span class="lb">Start here<span class="sub">how the course works</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/words/" data-title="all words"><span class="lb">All words<span class="sub">every word, A–Z</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">3652 to read through</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">54 pairs that differ only by tone</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">4447 to read through</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/conversations/" data-title="dialogues"><span class="lb">Dialogues<span class="sub">18 short conversations, two voices</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">74 pairs that differ only by tone</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/alphabet/" data-title="the alphabet"><span class="lb">The alphabet<span class="sub">44 letters, the vowels and the tone marks</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-video-lessons/" data-title="video lessons"><span class="lb">Video lessons</span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-top-words/" data-title="top words"><span class="lb">Top Words</span></a>
@@ -341,7 +357,7 @@
   <div class="throw"><div class="th" lang="th">ใบเหลือง</div></div>
   <div class="rom"><span class="rt t-mid">bai</span>-<span class="rt t-rising">lʉ̌ang</span></div><div class="tone" title="tone: mid-rising"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: mid-rising" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone — syllable 1 of 2</title></use><use href="#tc-rising" x="126" class="tc t-rising"><title>rising tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-mid">mid</span>-<span class="tc t-rising">rising</span></span></div><div class="mouthbox" data-mouth="b a y|l ʉa ng"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">yellow card</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005503.mp3" aria-label="Play ใบเหลือง">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005503_slow.mp3" aria-label="Play ใบเหลือง slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005503.mp3" aria-label="Play ใบเหลือง">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005503_slow.mp3" aria-label="Play ใบเหลือง slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div><div class="ex"><div class="k sec-h">In a sentence</div><ul><li><div class="sx" lang="th">กรรมการให้ใบเหลือง</div><div class="sr"><span class="rt t-mid">gam</span>-<span class="rt t-high">má</span>-<span class="rt t-mid">gaan</span> <span class="rt t-falling">hâi</span> <span class="rt t-mid">bai</span>-<span class="rt t-rising">lʉ̌ang</span></div><div class="st">The referee gave a yellow card.</div></li></ul></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05503-yellow-card/">Word page for ใบเหลือง →</a></div>
 </article>
 <article class="card" data-img="" data-alt="red card — ใบแดง" data-wid="TH_005504" data-ch="🟥" data-vis="1">
@@ -366,6 +382,7 @@
   <div class="rom"><span class="rt t-low">dtàt</span>-<span class="rt t-rising">sǐn</span></div><div class="tone" title="tone: low-rising"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: low-rising" preserveAspectRatio="xMinYMid meet"><use href="#tc-low" x="0" class="tc t-low"><title>low tone — syllable 1 of 2</title></use><use href="#tc-rising" x="126" class="tc t-rising"><title>rising tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-low">low</span>-<span class="tc t-rising">rising</span></span></div><div class="mouthbox" data-mouth="dt a t_|s i n"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">make a decision / referee</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005506.mp3" aria-label="Play ตัดสิน">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005506_slow.mp3" aria-label="Play ตัดสิน slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="partn"><div class="k sec-h">Goes with</div><div class="prow"><span class="pk">Phrases</span><span><a href="https://thai.inaflash.cards/word/01880-decide/"><span lang="th">ตัดสินใจ</span> <span class="prm">dtàt-sǐn-jai</span> <span class="pmn">decide</span></a> · <a href="https://thai.inaflash.cards/word/05507-decision/"><span lang="th">คำตัดสิน</span> <span class="prm">kham-dtàt-sǐn</span> <span class="pmn">decision / ruling</span></a> · <a href="https://thai.inaflash.cards/word/04332-don-t-judge-yet/"><span lang="th">อย่าเพิ่งตัดสิน</span> <span class="prm">yàa phə̂əng dtàt-sǐn</span> <span class="pmn">don&#x27;t judge yet</span></a></span></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05506-make-a-decision/">Word page for ตัดสิน →</a></div>
 </article>
 <article class="card" data-img="" data-alt="decision / ruling — คำตัดสิน" data-wid="TH_005507" data-ch="⚖️" data-vis="1">
@@ -382,6 +399,7 @@
   <div class="rom"><span class="rt t-falling">mâi</span>-<span class="rt t-mid">fɛɛ</span></div><div class="tone" title="tone: falling-mid"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: falling-mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-falling" x="0" class="tc t-falling"><title>falling tone — syllable 1 of 2</title></use><use href="#tc-mid" x="126" class="tc t-mid"><title>mid tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-falling">falling</span>-<span class="tc t-mid">mid</span></span></div><div class="mouthbox" data-mouth="m a y|f ɛɛ"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">unfair</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005508.mp3" aria-label="Play ไม่แฟร์">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005508_slow.mp3" aria-label="Play ไม่แฟร์ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="partn"><div class="k sec-h">Goes with</div><div class="prow"><span class="pk">Phrases</span><span><a href="https://thai.inaflash.cards/word/03699-that-s-not-fair/"><span lang="th">มันไม่แฟร์</span> <span class="prm">man mâi-fɛɛ</span> <span class="pmn">that&#x27;s not fair</span></a></span></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05508-unfair/">Word page for ไม่แฟร์ →</a></div>
 </article>
 <article class="card" data-img="" data-alt="object to a decision — ค้านคำตัดสิน" data-wid="TH_005509" data-ch="⚠️" data-vis="1">
@@ -398,12 +416,13 @@
   <div class="rom"><span class="rt t-mid">draa</span>-<span class="rt t-falling">mâa</span></div><div class="tone" title="tone: mid-falling"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: mid-falling" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone — syllable 1 of 2</title></use><use href="#tc-falling" x="126" class="tc t-falling"><title>falling tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-mid">mid</span>-<span class="tc t-falling">falling</span></span></div><div class="mouthbox" data-mouth="d r aa|m aa"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">controversy / drama</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005510.mp3" aria-label="Play ดราม่า">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005510_slow.mp3" aria-label="Play ดราม่า slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="partn"><div class="k sec-h">Goes with</div><div class="prow"><span class="pk">Phrases</span><span><a href="https://thai.inaflash.cards/word/05139-drama-movie/"><span lang="th">หนังดราม่า</span> <span class="prm">nǎng-draa-mâa</span> <span class="pmn">drama movie</span></a></span></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05510-controversy/">Word page for ดราม่า →</a></div>
 </article>
     <details class="aboutlesson" id="about-lesson"><summary><span class="ai" aria-hidden="true">ⓘ</span> About this lesson</summary><h2>Referees, Rules &amp; Decisions in Thai: 10 words with audio</h2><p>This lesson teaches 10 Thai words for referees, rules &amp; decisions in the Sports In Thai part of the course, starting with กติกา (rules), ฟาวล์ (foul), ใบเหลือง (yellow card), ใบแดง (red card). Each word is shown in Thai script with tone colours, romanization and its English meaning, and you can hear it spoken at normal and slow speed.</p><p>Go through the cards at your own pace, then take the quiz to check what stuck.</p></details>
     <dl class="vocab seo"><h2>Vocabulary (10 words)</h2><div><dt lang="th">กติกา <span class="rom">gà-dtì-gaa</span></dt><dd>rules</dd></div><div><dt lang="th">ฟาวล์ <span class="rom">faao</span></dt><dd>foul</dd></div><div><dt lang="th">ใบเหลือง <span class="rom">bai-lʉ̌ang</span></dt><dd>yellow card</dd></div><div><dt lang="th">ใบแดง <span class="rom">bai-dɛɛng</span></dt><dd>red card</dd></div><div><dt lang="th">โดนไล่ออก <span class="rom">doon-lâi-ɔ̀ɔk</span></dt><dd>get sent off</dd></div><div><dt lang="th">ตัดสิน <span class="rom">dtàt-sǐn</span></dt><dd>make a decision / referee</dd></div><div><dt lang="th">คำตัดสิน <span class="rom">kham-dtàt-sǐn</span></dt><dd>decision / ruling</dd></div><div><dt lang="th">ไม่แฟร์ <span class="rom">mâi-fɛɛ</span></dt><dd>unfair</dd></div><div><dt lang="th">ค้านคำตัดสิน <span class="rom">kháan-kham-dtàt-sǐn</span></dt><dd>object to a decision</dd></div><div><dt lang="th">ดราม่า <span class="rom">draa-mâa</span></dt><dd>controversy / drama</dd></div></dl>
   </div>
 </div>
-<script src="../shell.js?v=217f5e2e"></script>
+<script src="../shell.js?v=11bcdc3d"></script>
 <script src="../mouth.js?v=b53939cf" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Thai Vocabulary: Referees, Rules \u0026 Decisions","description":"Discuss fouls, rules, refereeing decisions, and controversial moments. 10 Thai words with audio, including กติกา (rules), ฟาวล์ (foul).","url":"https://thai.inaflash.cards/362-referees-rules-decisions/","inLanguage":"th","educationalLevel":"advanced","teaches":["rules","foul","yellow card","red card","get sent off","make a decision / referee","decision / ruling","unfair","object to a decision","controversy / drama"],"isPartOf":{"@type":"Course","name":"Learn Thai with Flashcards","url":"https://thai.inaflash.cards/"},"provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn Thai with Flashcards","item":"https://thai.inaflash.cards/"},{"@type":"ListItem","position":2,"name":"Referees, Rules \u0026 Decisions","item":"https://thai.inaflash.cards/362-referees-rules-decisions/"}]}</script></body></html>

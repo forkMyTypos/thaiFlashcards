@@ -21,7 +21,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="manifest" href="/site.webmanifest"/>
-<link rel="stylesheet" href="../style.css?v=1f410b2e"/>
+<link rel="stylesheet" href="../style.css?v=2cabc362"/>
 <script>try{if(localStorage.getItem("wb.theme")==="light")document.documentElement.classList.add("light-pre");var f=[0.85,0.925,1,1.1,1.25,1.4,1.6][parseInt(localStorage.getItem("wb.fs"),10)];if(f)document.documentElement.style.setProperty("--fs",f);}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.0.11/dexie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.__noDexie=1"></script>
 </head>
@@ -60,6 +60,7 @@
   </div>
   <div class="find"><input id="find" type="search" placeholder="Search lessons or words" aria-label="Search lessons and words" autocomplete="off"/></div>
   <nav id="nav">
+    <a class="mcont mtoday" id="m-today" href="#" hidden><span class="ck">Today’s session</span><span class="ct"><span class="ctt"></span></span><span class="cs"></span></a>
     <a class="mcont" id="m-cont" href="#" hidden><span class="ck">Continue where you left off</span><span class="ct"><span class="ctt"></span><span class="ctn"></span></span><span class="cs"></span><span class="cbar" aria-hidden="true"><i></i></span></a>
     <div class="mtiles">
     <a class="item big tile" id="m-all" href="https://thai.inaflash.cards/lessons/" data-title="all lessons"><span class="lb">All lessons</span><span class="n" data-fill="all"></span></a>
@@ -246,10 +247,24 @@
       </div>
       <div class="catbox" hidden></div>
     </div>
+    <div class="catwrap" data-cat="c-thai-food-more-dishes" data-name="Thai Food — more dishes">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the lessons in Thai Food — more dishes">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/c-thai-food-more-dishes/" data-title="thai food — more dishes"><span class="lb">Thai Food — more dishes</span><span class="n" data-fill="cat:c-thai-food-more-dishes"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
     </div>
-    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="24" data-more="13">Show all 24 categories (13 more)</button>
+    </div>
+    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="25" data-more="14">Show all 25 categories (14 more)</button>
     </div>
     <div class="mlist" data-list="s" hidden>
+    <div class="catwrap" data-cat="s:c-crash-course" data-name="Crash Course">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Crash Course">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/sentences/c-crash-course/" data-title="crash course"><span class="lb">Crash Course</span><span class="n" data-fill="scat:c-crash-course"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
+    </div>
     <div class="catwrap" data-cat="s:c-support-words" data-name="Support Words">
       <div class="catline">
         <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Support Words">+</button>
@@ -278,8 +293,9 @@
     <a class="item also" id="m-prob" href="https://thai.inaflash.cards/problems/" data-title="problem words"><span class="lb">Problem words<span class="sub">the ones you are working on</span></span><span class="n" data-fill="prob"></span></a>
     <a class="item also" href="https://thai.inaflash.cards/start/" data-title="start here"><span class="lb">Start here<span class="sub">how the course works</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/words/" data-title="all words"><span class="lb">All words<span class="sub">every word, A–Z</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">3652 to read through</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">54 pairs that differ only by tone</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">4447 to read through</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/conversations/" data-title="dialogues"><span class="lb">Dialogues<span class="sub">18 short conversations, two voices</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">74 pairs that differ only by tone</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/alphabet/" data-title="the alphabet"><span class="lb">The alphabet<span class="sub">44 letters, the vowels and the tone marks</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-video-lessons/" data-title="video lessons"><span class="lb">Video lessons</span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-top-words/" data-title="top words"><span class="lb">Top Words</span></a>
@@ -373,7 +389,7 @@
   <div class="throw"><div class="th" lang="th">อยู่ข้างล่าง</div></div>
   <div class="rom"><span class="rt t-low">yùu</span> <span class="rt t-falling">khâang</span>-<span class="rt t-falling">lâang</span></div><div class="tone" title="tone: low-falling-falling"><svg class="tmark" viewBox="0 0 352 60" role="img" aria-label="tone: low-falling-falling" preserveAspectRatio="xMinYMid meet"><use href="#tc-low" x="0" class="tc t-low"><title>low tone — syllable 1 of 3</title></use><use href="#tc-falling" x="126" class="tc t-falling"><title>falling tone — syllable 2 of 3</title></use><use href="#tc-falling" x="252" class="tc t-falling"><title>falling tone — syllable 3 of 3</title></use></svg><span class="tname"><span class="tc t-low">low</span>-<span class="tc t-falling">falling</span>-<span class="tc t-falling">falling</span></span></div><div class="mouthbox" data-mouth="y uu|kh aa ng|l aa ng"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">it&#x27;s downstairs</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005761.mp3" aria-label="Play อยู่ข้างล่าง">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005761_slow.mp3" aria-label="Play อยู่ข้างล่าง slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005761.mp3" aria-label="Play อยู่ข้างล่าง">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005761_slow.mp3" aria-label="Play อยู่ข้างล่าง slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div><div class="ex"><div class="k sec-h">In a sentence</div><ul><li><div class="sx" lang="th">ร้านสะดวกซื้ออยู่ข้างล่าง</div><div class="sr"><span class="rt t-high">ráan</span>-<span class="rt t-low">sà</span>-<span class="rt t-low">dùak</span>-<span class="rt t-high">sʉ́ʉ</span> <span class="rt t-low">yùu</span> <span class="rt t-falling">khâang</span>-<span class="rt t-falling">lâang</span></div><div class="st">The convenience store is downstairs.</div></li></ul></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05761-it-s-downstairs/">Word page for อยู่ข้างล่าง →</a></div>
 </article>
 <article class="card" data-img="" data-alt="it&#x27;s upstairs — อยู่ข้างบน" data-wid="TH_005762" data-ch="🏢" data-vis="1">
@@ -420,6 +436,6 @@
     <dl class="vocab seo"><h2>Vocabulary (12 words)</h2><div><dt lang="th">พัสดุ <span class="rom">phát-sà-dù</span></dt><dd>parcel / package</dd></div><div><dt lang="th">คนส่งของ <span class="rom">khon-sòng-khɔ̌ɔng</span></dt><dd>delivery person</dd></div><div><dt lang="th">ไรเดอร์ <span class="rom">rai-də̂ə</span></dt><dd>rider / delivery driver</dd></div><div><dt lang="th">มาส่งของ <span class="rom">maa sòng-khɔ̌ɔng</span></dt><dd>come to deliver something</dd></div><div><dt lang="th">ของมาถึงแล้ว <span class="rom">khɔ̌ɔng maa-thʉ̌ng lɛ́ɛo</span></dt><dd>the package has arrived</dd></div><div><dt lang="th">อยู่หน้าบ้าน <span class="rom">yùu nâa-bâan</span></dt><dd>it&#x27;s in front of the house</dd></div><div><dt lang="th">อยู่ข้างล่าง <span class="rom">yùu khâang-lâang</span></dt><dd>it&#x27;s downstairs</dd></div><div><dt lang="th">อยู่ข้างบน <span class="rom">yùu khâang-bon</span></dt><dd>it&#x27;s upstairs</dd></div><div><dt lang="th">ถึงแล้วครับ <span class="rom">thʉ̌ng lɛ́ɛo khráp</span></dt><dd>I&#x27;ve arrived (male speaker)</dd></div><div><dt lang="th">อยู่ตรงไหนครับ <span class="rom">yùu dtrong-nǎi khráp</span></dt><dd>where are you? (male speaker)</dd></div><div><dt lang="th">รบกวนส่งโลเคชันให้หน่อย <span class="rom">róp-guan sòng loo-khee-chân hâi nòi</span></dt><dd>could you send me your location?</dd></div><div><dt lang="th">ลงมารับหน่อยครับ <span class="rom">long-maa ráp nòi khráp</span></dt><dd>please come down to receive it (male speaker)</dd></div></dl>
   </div>
 </div>
-<script src="../shell.js?v=217f5e2e"></script>
+<script src="../shell.js?v=11bcdc3d"></script>
 <script src="../mouth.js?v=b53939cf" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Thai Vocabulary: Delivery \u0026 Courier Calls","description":"Handle phone calls about deliveries, addresses, drivers, and receiving packages. 12 Thai words with audio, including พัสดุ (parcel / package).","url":"https://thai.inaflash.cards/395-delivery-courier-calls/","inLanguage":"th","educationalLevel":"intermediate","teaches":["parcel / package","delivery person","rider / delivery driver","come to deliver something","the package has arrived","it's in front of the house","it's downstairs","it's upstairs","I've arrived (male speaker)","where are you? (male speaker)","could you send me your location?","please come down to receive it (male speaker)"],"isPartOf":{"@type":"Course","name":"Learn Thai with Flashcards","url":"https://thai.inaflash.cards/"},"provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn Thai with Flashcards","item":"https://thai.inaflash.cards/"},{"@type":"ListItem","position":2,"name":"Delivery \u0026 Courier Calls","item":"https://thai.inaflash.cards/395-delivery-courier-calls/"}]}</script></body></html>

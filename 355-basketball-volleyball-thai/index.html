@@ -21,7 +21,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="manifest" href="/site.webmanifest"/>
-<link rel="stylesheet" href="../style.css?v=1f410b2e"/>
+<link rel="stylesheet" href="../style.css?v=2cabc362"/>
 <script>try{if(localStorage.getItem("wb.theme")==="light")document.documentElement.classList.add("light-pre");var f=[0.85,0.925,1,1.1,1.25,1.4,1.6][parseInt(localStorage.getItem("wb.fs"),10)];if(f)document.documentElement.style.setProperty("--fs",f);}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.0.11/dexie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.__noDexie=1"></script>
 </head>
@@ -60,6 +60,7 @@
   </div>
   <div class="find"><input id="find" type="search" placeholder="Search lessons or words" aria-label="Search lessons and words" autocomplete="off"/></div>
   <nav id="nav">
+    <a class="mcont mtoday" id="m-today" href="#" hidden><span class="ck">Today’s session</span><span class="ct"><span class="ctt"></span></span><span class="cs"></span></a>
     <a class="mcont" id="m-cont" href="#" hidden><span class="ck">Continue where you left off</span><span class="ct"><span class="ctt"></span><span class="ctn"></span></span><span class="cs"></span><span class="cbar" aria-hidden="true"><i></i></span></a>
     <div class="mtiles">
     <a class="item big tile" id="m-all" href="https://thai.inaflash.cards/lessons/" data-title="all lessons"><span class="lb">All lessons</span><span class="n" data-fill="all"></span></a>
@@ -246,10 +247,24 @@
       </div>
       <div class="catbox" hidden></div>
     </div>
+    <div class="catwrap" data-cat="c-thai-food-more-dishes" data-name="Thai Food — more dishes">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the lessons in Thai Food — more dishes">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/c-thai-food-more-dishes/" data-title="thai food — more dishes"><span class="lb">Thai Food — more dishes</span><span class="n" data-fill="cat:c-thai-food-more-dishes"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
     </div>
-    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="24" data-more="13">Show all 24 categories (13 more)</button>
+    </div>
+    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="25" data-more="14">Show all 25 categories (14 more)</button>
     </div>
     <div class="mlist" data-list="s" hidden>
+    <div class="catwrap" data-cat="s:c-crash-course" data-name="Crash Course">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Crash Course">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/sentences/c-crash-course/" data-title="crash course"><span class="lb">Crash Course</span><span class="n" data-fill="scat:c-crash-course"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
+    </div>
     <div class="catwrap" data-cat="s:c-support-words" data-name="Support Words">
       <div class="catline">
         <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Support Words">+</button>
@@ -278,8 +293,9 @@
     <a class="item also" id="m-prob" href="https://thai.inaflash.cards/problems/" data-title="problem words"><span class="lb">Problem words<span class="sub">the ones you are working on</span></span><span class="n" data-fill="prob"></span></a>
     <a class="item also" href="https://thai.inaflash.cards/start/" data-title="start here"><span class="lb">Start here<span class="sub">how the course works</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/words/" data-title="all words"><span class="lb">All words<span class="sub">every word, A–Z</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">3652 to read through</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">54 pairs that differ only by tone</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">4447 to read through</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/conversations/" data-title="dialogues"><span class="lb">Dialogues<span class="sub">18 short conversations, two voices</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">74 pairs that differ only by tone</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/alphabet/" data-title="the alphabet"><span class="lb">The alphabet<span class="sub">44 letters, the vowels and the tone marks</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-video-lessons/" data-title="video lessons"><span class="lb">Video lessons</span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-top-words/" data-title="top words"><span class="lb">Top Words</span></a>
@@ -341,7 +357,7 @@
   <div class="throw"><div class="th tc t-mid" lang="th">โยน</div></div>
   <div class="rom"><span class="rt t-mid">yoon</span></div><div class="tone" title="tone: mid"><svg class="tmark" viewBox="0 0 100 60" role="img" aria-label="tone: mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone</title></use></svg><span class="tname"><span class="tc t-mid">mid</span></span></div><div class="pos">verb</div><div class="mouthbox" data-mouth="y oo n"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">throw; toss</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_002084.mp3" aria-label="Play โยน">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_002084_slow.mp3" aria-label="Play โยน slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_002084.mp3" aria-label="Play โยน">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_002084_slow.mp3" aria-label="Play โยน slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div><div class="ex"><div class="k sec-h">In a sentence</div><ul><li><div class="sx" lang="th">โยนลูกบอลมาให้หน่อย</div><div class="sr"><span class="rt t-mid">yoon</span> <span class="rt t-falling">lûuk</span>-<span class="rt t-mid">bɔɔn</span> <span class="rt t-mid">maa</span> <span class="rt t-falling">hâi</span> <span class="rt t-low">nɔ̀i</span></div><div class="st">Throw me the ball.</div></li></ul></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/02084-throw/">Word page for โยน →</a></div>
 </article>
 <article class="card" data-img="" data-alt="pass the ball — ส่งบอล" data-wid="TH_005447" data-ch="🏀" data-vis="1">
@@ -387,23 +403,24 @@
 <article class="card" data-img="" data-alt="point — แต้ม" data-wid="TH_005452" data-ch="🔢" data-vis="1">
   <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for แต้ม"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><text x="500.0" y="425.0" font-size="236.2" text-anchor="middle" dominant-baseline="central" font-family='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla","EmojiOne Color",sans-serif'>🔢+🏀</text></svg></div>
   <div class="throw"><div class="th tc t-falling" lang="th">แต้ม</div></div>
-  <div class="rom"><span class="rt t-falling">dtâem</span></div><div class="tone" title="tone: falling"><svg class="tmark" viewBox="0 0 100 60" role="img" aria-label="tone: falling" preserveAspectRatio="xMinYMid meet"><use href="#tc-falling" x="0" class="tc t-falling"><title>falling tone</title></use></svg><span class="tname"><span class="tc t-falling">falling</span></span></div><div class="mouthbox" data-mouth="dt ɛɛ m"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
+  <div class="rom"><span class="rt t-falling">dtɛ̂ɛm</span></div><div class="tone" title="tone: falling"><svg class="tmark" viewBox="0 0 100 60" role="img" aria-label="tone: falling" preserveAspectRatio="xMinYMid meet"><use href="#tc-falling" x="0" class="tc t-falling"><title>falling tone</title></use></svg><span class="tname"><span class="tc t-falling">falling</span></span></div><div class="mouthbox" data-mouth="dt ɛɛ m"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">point</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005452.mp3" aria-label="Play แต้ม">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005452_slow.mp3" aria-label="Play แต้ม slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="partn"><div class="k sec-h">Goes with</div><div class="prow"><span class="pk">Phrases</span><span><a href="https://thai.inaflash.cards/word/05453-score-points/"><span lang="th">ทำแต้ม</span> <span class="prm">tham-dtɛ̂ɛm</span> <span class="pmn">score points</span></a></span></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05452-point/">Word page for แต้ม →</a></div>
 </article>
 <article class="card" data-img="" data-alt="score points — ทำแต้ม" data-wid="TH_005453" data-ch="🏆" data-vis="1">
   <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for ทำแต้ม"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><text x="500.0" y="425.0" font-size="236.2" text-anchor="middle" dominant-baseline="central" font-family='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla","EmojiOne Color",sans-serif'>👤+🔢</text></svg></div>
   <div class="throw"><div class="th" lang="th">ทำแต้ม</div></div>
-  <div class="rom"><span class="rt t-mid">tham</span>-<span class="rt t-falling">dtâem</span></div><div class="tone" title="tone: mid-falling"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: mid-falling" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone — syllable 1 of 2</title></use><use href="#tc-falling" x="126" class="tc t-falling"><title>falling tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-mid">mid</span>-<span class="tc t-falling">falling</span></span></div><div class="mouthbox" data-mouth="th a m|dt ɛɛ m"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
+  <div class="rom"><span class="rt t-mid">tham</span>-<span class="rt t-falling">dtɛ̂ɛm</span></div><div class="tone" title="tone: mid-falling"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: mid-falling" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone — syllable 1 of 2</title></use><use href="#tc-falling" x="126" class="tc t-falling"><title>falling tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-mid">mid</span>-<span class="tc t-falling">falling</span></span></div><div class="mouthbox" data-mouth="th a m|dt ɛɛ m"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">score points</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005453.mp3" aria-label="Play ทำแต้ม">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005453_slow.mp3" aria-label="Play ทำแต้ม slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05453-score-points/">Word page for ทำแต้ม →</a></div>
 </article>
     <details class="aboutlesson" id="about-lesson"><summary><span class="ai" aria-hidden="true">ⓘ</span> About this lesson</summary><h2>Basketball &amp; Volleyball Thai: 10 words with audio</h2><p>This lesson teaches 10 Thai words for basketball &amp; volleyball thai in the Sports In Thai part of the course, starting with บาสเกตบอล (basketball), วอลเลย์บอล (volleyball), โยน (throw; toss), ส่งบอล (pass the ball). Each word is shown in Thai script with tone colours, romanization and its English meaning, and you can hear it spoken at normal and slow speed.</p><p>Go through the cards at your own pace, then take the quiz to check what stuck.</p></details>
-    <dl class="vocab seo"><h2>Vocabulary (10 words)</h2><div><dt lang="th">บาสเกตบอล <span class="rom">bàat-gèet-bɔɔn</span></dt><dd>basketball</dd></div><div><dt lang="th">วอลเลย์บอล <span class="rom">wɔɔn-lêe-bɔɔn</span></dt><dd>volleyball</dd></div><div><dt lang="th">โยน <span class="rom">yoon</span></dt><dd>throw; toss</dd></div><div><dt lang="th">ส่งบอล <span class="rom">sòng-bɔɔn</span></dt><dd>pass the ball</dd></div><div><dt lang="th">รับบอล <span class="rom">ráp-bɔɔn</span></dt><dd>receive the ball</dd></div><div><dt lang="th">ชู้ต <span class="rom">chúut</span></dt><dd>shoot</dd></div><div><dt lang="th">บล็อก <span class="rom">blɔ́k</span></dt><dd>block</dd></div><div><dt lang="th">ตบ <span class="rom">dtòp</span></dt><dd>spike / hit</dd></div><div><dt lang="th">แต้ม <span class="rom">dtâem</span></dt><dd>point</dd></div><div><dt lang="th">ทำแต้ม <span class="rom">tham-dtâem</span></dt><dd>score points</dd></div></dl>
+    <dl class="vocab seo"><h2>Vocabulary (10 words)</h2><div><dt lang="th">บาสเกตบอล <span class="rom">bàat-gèet-bɔɔn</span></dt><dd>basketball</dd></div><div><dt lang="th">วอลเลย์บอล <span class="rom">wɔɔn-lêe-bɔɔn</span></dt><dd>volleyball</dd></div><div><dt lang="th">โยน <span class="rom">yoon</span></dt><dd>throw; toss</dd></div><div><dt lang="th">ส่งบอล <span class="rom">sòng-bɔɔn</span></dt><dd>pass the ball</dd></div><div><dt lang="th">รับบอล <span class="rom">ráp-bɔɔn</span></dt><dd>receive the ball</dd></div><div><dt lang="th">ชู้ต <span class="rom">chúut</span></dt><dd>shoot</dd></div><div><dt lang="th">บล็อก <span class="rom">blɔ́k</span></dt><dd>block</dd></div><div><dt lang="th">ตบ <span class="rom">dtòp</span></dt><dd>spike / hit</dd></div><div><dt lang="th">แต้ม <span class="rom">dtɛ̂ɛm</span></dt><dd>point</dd></div><div><dt lang="th">ทำแต้ม <span class="rom">tham-dtɛ̂ɛm</span></dt><dd>score points</dd></div></dl>
   </div>
 </div>
-<script src="../shell.js?v=217f5e2e"></script>
+<script src="../shell.js?v=11bcdc3d"></script>
 <script src="../mouth.js?v=b53939cf" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Thai Vocabulary: Basketball \u0026 Volleyball Thai","description":"Learn useful vocabulary for basketball, volleyball, and team court sports. 10 Thai words with audio, including บาสเกตบอล (basketball).","url":"https://thai.inaflash.cards/355-basketball-volleyball-thai/","inLanguage":"th","educationalLevel":"elementary","teaches":["basketball","volleyball","throw; toss","pass the ball","receive the ball","shoot","block","spike / hit","point","score points"],"isPartOf":{"@type":"Course","name":"Learn Thai with Flashcards","url":"https://thai.inaflash.cards/"},"provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn Thai with Flashcards","item":"https://thai.inaflash.cards/"},{"@type":"ListItem","position":2,"name":"Basketball \u0026 Volleyball Thai","item":"https://thai.inaflash.cards/355-basketball-volleyball-thai/"}]}</script></body></html>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Thai Vocabulary: Basketball \u0026 Volleyball Thai","description":"Learn useful vocabulary for basketball, volleyball, and team court sports. 10 Thai words with audio, including บาสเกตบอล (basketball).","url":"https://thai.inaflash.cards/355-basketball-volleyball-thai/","inLanguage":"th","educationalLevel":"intermediate","teaches":["basketball","volleyball","throw; toss","pass the ball","receive the ball","shoot","block","spike / hit","point","score points"],"isPartOf":{"@type":"Course","name":"Learn Thai with Flashcards","url":"https://thai.inaflash.cards/"},"provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn Thai with Flashcards","item":"https://thai.inaflash.cards/"},{"@type":"ListItem","position":2,"name":"Basketball \u0026 Volleyball Thai","item":"https://thai.inaflash.cards/355-basketball-volleyball-thai/"}]}</script></body></html>

@@ -21,7 +21,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="manifest" href="/site.webmanifest"/>
-<link rel="stylesheet" href="../style.css?v=1f410b2e"/>
+<link rel="stylesheet" href="../style.css?v=2cabc362"/>
 <script>try{if(localStorage.getItem("wb.theme")==="light")document.documentElement.classList.add("light-pre");var f=[0.85,0.925,1,1.1,1.25,1.4,1.6][parseInt(localStorage.getItem("wb.fs"),10)];if(f)document.documentElement.style.setProperty("--fs",f);}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.0.11/dexie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.__noDexie=1"></script>
 </head>
@@ -60,6 +60,7 @@
   </div>
   <div class="find"><input id="find" type="search" placeholder="Search lessons or words" aria-label="Search lessons and words" autocomplete="off"/></div>
   <nav id="nav">
+    <a class="mcont mtoday" id="m-today" href="#" hidden><span class="ck">Today’s session</span><span class="ct"><span class="ctt"></span></span><span class="cs"></span></a>
     <a class="mcont" id="m-cont" href="#" hidden><span class="ck">Continue where you left off</span><span class="ct"><span class="ctt"></span><span class="ctn"></span></span><span class="cs"></span><span class="cbar" aria-hidden="true"><i></i></span></a>
     <div class="mtiles">
     <a class="item big tile" id="m-all" href="https://thai.inaflash.cards/lessons/" data-title="all lessons"><span class="lb">All lessons</span><span class="n" data-fill="all"></span></a>
@@ -246,10 +247,24 @@
       </div>
       <div class="catbox" hidden></div>
     </div>
+    <div class="catwrap" data-cat="c-thai-food-more-dishes" data-name="Thai Food — more dishes">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the lessons in Thai Food — more dishes">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/c-thai-food-more-dishes/" data-title="thai food — more dishes"><span class="lb">Thai Food — more dishes</span><span class="n" data-fill="cat:c-thai-food-more-dishes"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
     </div>
-    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="24" data-more="13">Show all 24 categories (13 more)</button>
+    </div>
+    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="25" data-more="14">Show all 25 categories (14 more)</button>
     </div>
     <div class="mlist" data-list="s" hidden>
+    <div class="catwrap" data-cat="s:c-crash-course" data-name="Crash Course">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Crash Course">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/sentences/c-crash-course/" data-title="crash course"><span class="lb">Crash Course</span><span class="n" data-fill="scat:c-crash-course"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
+    </div>
     <div class="catwrap" data-cat="s:c-support-words" data-name="Support Words">
       <div class="catline">
         <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Support Words">+</button>
@@ -278,8 +293,9 @@
     <a class="item also" id="m-prob" href="https://thai.inaflash.cards/problems/" data-title="problem words"><span class="lb">Problem words<span class="sub">the ones you are working on</span></span><span class="n" data-fill="prob"></span></a>
     <a class="item also" href="https://thai.inaflash.cards/start/" data-title="start here"><span class="lb">Start here<span class="sub">how the course works</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/words/" data-title="all words"><span class="lb">All words<span class="sub">every word, A–Z</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">3652 to read through</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">54 pairs that differ only by tone</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">4447 to read through</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/conversations/" data-title="dialogues"><span class="lb">Dialogues<span class="sub">18 short conversations, two voices</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">74 pairs that differ only by tone</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/alphabet/" data-title="the alphabet"><span class="lb">The alphabet<span class="sub">44 letters, the vowels and the tone marks</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-video-lessons/" data-title="video lessons"><span class="lb">Video lessons</span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-top-words/" data-title="top words"><span class="lb">Top Words</span></a>
@@ -325,7 +341,7 @@
   <div class="throw"><div class="th" lang="th">แป๊บหนึ่ง</div></div>
   <div class="rom"><span class="rt t-high">bpɛ́p</span> <span class="rt t-low">nʉ̀ng</span></div><div class="tone" title="tone: high-low"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: high-low" preserveAspectRatio="xMinYMid meet"><use href="#tc-high" x="0" class="tc t-high"><title>high tone — syllable 1 of 2</title></use><use href="#tc-low" x="126" class="tc t-low"><title>low tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-high">high</span>-<span class="tc t-low">low</span></span></div><div class="mouthbox" data-mouth="bp ɛ p_|n ʉ ng"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">one moment / a sec</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005738.mp3" aria-label="Play แป๊บหนึ่ง">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005738_slow.mp3" aria-label="Play แป๊บหนึ่ง slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005738.mp3" aria-label="Play แป๊บหนึ่ง">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005738_slow.mp3" aria-label="Play แป๊บหนึ่ง slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div><div class="ex"><div class="k sec-h">In a sentence</div><ul><li><div class="sx" lang="th">รอแป๊บหนึ่งนะครับ</div><div class="sr"><span class="rt t-mid">rɔɔ</span> <span class="rt t-high">bpɛ́p</span> <span class="rt t-low">nʉ̀ng</span> <span class="rt t-high">ná</span> <span class="rt t-high">khráp</span></div><div class="st">Just a moment, please. (said แป๊บนึง)</div></li></ul></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05738-one-moment/">Word page for แป๊บหนึ่ง →</a></div>
 </article>
 <article class="card" data-img="" data-alt="wait a sec — แป๊บนะ" data-wid="TH_005108" data-ch="⏳" data-vis="1">
@@ -333,7 +349,7 @@
   <div class="throw"><div class="th tc t-high" lang="th">แป๊บนะ</div></div>
   <div class="rom"><span class="rt t-high">bpɛ́ɛp</span>-<span class="rt t-high">ná</span></div><div class="tone" title="tone: high-high"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: high-high" preserveAspectRatio="xMinYMid meet"><use href="#tc-high" x="0" class="tc t-high"><title>high tone — syllable 1 of 2</title></use><use href="#tc-high" x="126" class="tc t-high"><title>high tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-high">high</span>-<span class="tc t-high">high</span></span></div><div class="mouthbox" data-mouth="bp ɛɛ p_|n a"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">wait a sec</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005108.mp3" aria-label="Play แป๊บนะ">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005108_slow.mp3" aria-label="Play แป๊บนะ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005108.mp3" aria-label="Play แป๊บนะ">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005108_slow.mp3" aria-label="Play แป๊บนะ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div><div class="ex"><div class="k sec-h">In a sentence</div><ul><li><div class="sx" lang="th">รอแป๊บนะ กำลังแต่งตัว</div><div class="sr"><span class="rt t-mid">rɔɔ</span> <span class="rt t-high">bpɛ́p</span> <span class="rt t-high">ná</span> <span class="rt t-mid">gam</span>-<span class="rt t-mid">lang</span> <span class="rt t-low">dtɛ̀ng</span>-<span class="rt t-mid">dtua</span></div><div class="st">Wait a sec, I&#x27;m getting dressed.</div></li></ul></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05108-wait-a-sec/">Word page for แป๊บนะ →</a></div>
 </article>
 <article class="card" data-img="" data-alt="wait a second — เดี๋ยวนะ" data-wid="TH_004042" data-ch="✋" data-vis="1">
@@ -357,7 +373,8 @@
   <div class="throw"><div class="th" lang="th">ว่าไง</div></div>
   <div class="rom"><span class="rt t-falling">wâa</span> <span class="rt t-mid">ngai</span></div><div class="tone" title="tone: falling-mid"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: falling-mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-falling" x="0" class="tc t-falling"><title>falling tone — syllable 1 of 2</title></use><use href="#tc-mid" x="126" class="tc t-mid"><title>mid tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-falling">falling</span>-<span class="tc t-mid">mid</span></span></div><div class="mouthbox" data-mouth="w aa|ng a y"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">what&#x27;s up? / what do you think?</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_004127.mp3" aria-label="Play ว่าไง">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_004127_slow.mp3" aria-label="Play ว่าไง slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_004127.mp3" aria-label="Play ว่าไง">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_004127_slow.mp3" aria-label="Play ว่าไง slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div><div class="ex"><div class="k sec-h">In a sentence</div><ul><li><div class="sx" lang="th">ฮะ ว่าไงนะ</div><div class="sr"><span class="rt t-high">há</span>, <span class="rt t-falling">wâa</span> <span class="rt t-mid">ngai</span> <span class="rt t-high">ná</span></div><div class="st">Huh? What did you say?</div></li></ul></div>
+  <div class="partn"><div class="k sec-h">Goes with</div><div class="prow"><span class="pk">Phrases</span><span><a href="https://thai.inaflash.cards/word/03386-what-do-you-think/"><span lang="th">คิดว่าไง</span> <span class="prm">khít wâa ngai</span> <span class="pmn">what do you think?</span></a> · <a href="https://thai.inaflash.cards/word/04128-how-s-it-going/"><span lang="th">ว่าไงบ้าง</span> <span class="prm">wâa ngai bâang</span> <span class="pmn">how&#x27;s it going?</span></a> · <a href="https://thai.inaflash.cards/word/04892-hey/"><span lang="th">เออว่าไง</span> <span class="prm">əə-wâa-ngai</span> <span class="pmn">hey</span></a></span></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/04127-what-s-up/">Word page for ว่าไง →</a></div>
 </article>
 <article class="card" data-img="" data-alt="why are you calling? — โทรมาทำไม" data-wid="TH_005739" data-ch="❓" data-vis="1">
@@ -374,6 +391,7 @@
   <div class="rom"><span class="rt t-mid">mii</span> <span class="rt t-low">à</span>-<span class="rt t-mid">rai</span></div><div class="tone" title="tone: mid-low-mid"><svg class="tmark" viewBox="0 0 352 60" role="img" aria-label="tone: mid-low-mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone — syllable 1 of 3</title></use><use href="#tc-low" x="126" class="tc t-low"><title>low tone — syllable 2 of 3</title></use><use href="#tc-mid" x="252" class="tc t-mid"><title>mid tone — syllable 3 of 3</title></use></svg><span class="tname"><span class="tc t-mid">mid</span>-<span class="tc t-low">low</span>-<span class="tc t-mid">mid</span></span></div><div class="mouthbox" data-mouth="m ii|ʔ a|r a y"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">what&#x27;s up? / what is it?</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005740.mp3" aria-label="Play มีอะไร">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005740_slow.mp3" aria-label="Play มีอะไร slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="partn"><div class="k sec-h">Goes with</div><div class="prow"><span class="pk">Phrases</span><span><a href="https://thai.inaflash.cards/word/04727-there-s-nothing/"><span lang="th">ไม่มีอะไร</span> <span class="prm">mâi mii à-rai</span> <span class="pmn">there&#x27;s nothing / it&#x27;s nothing</span></a> · <a href="https://thai.inaflash.cards/word/03470-is-something-wrong/"><span lang="th">มีอะไรหรือเปล่า</span> <span class="prm">mii à-rai rʉ̌ʉ-bplàao</span> <span class="pmn">is something wrong?</span></a> · <a href="https://thai.inaflash.cards/word/04829-is-there-anything-i-can-help-with/"><span lang="th">มีอะไรให้ช่วยไหม</span> <span class="prm">mii-à-rai-hâi-chûai-mǎi</span> <span class="pmn">is there anything I can help with?</span></a></span></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05740-what-s-up/">Word page for มีอะไร →</a></div>
 </article>
 <article class="card" data-img="" data-alt="we&#x27;ll talk later — เดี๋ยวค่อยคุย" data-wid="TH_003664" data-ch="⏳" data-vis="1">
@@ -390,6 +408,7 @@
   <div class="rom"><span class="rt t-high">wái</span> <span class="rt t-mid">khui</span> <span class="rt t-mid">gan</span></div><div class="tone" title="tone: high-mid-mid"><svg class="tmark" viewBox="0 0 352 60" role="img" aria-label="tone: high-mid-mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-high" x="0" class="tc t-high"><title>high tone — syllable 1 of 3</title></use><use href="#tc-mid" x="126" class="tc t-mid"><title>mid tone — syllable 2 of 3</title></use><use href="#tc-mid" x="252" class="tc t-mid"><title>mid tone — syllable 3 of 3</title></use></svg><span class="tname"><span class="tc t-high">high</span>-<span class="tc t-mid">mid</span>-<span class="tc t-mid">mid</span></span></div><div class="mouthbox" data-mouth="w a y|kh u y|g a n"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">talk to you later</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005741.mp3" aria-label="Play ไว้คุยกัน">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005741_slow.mp3" aria-label="Play ไว้คุยกัน slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="partn"><div class="k sec-h">Goes with</div><div class="prow"><span class="pk">Phrases</span><span><a href="https://thai.inaflash.cards/word/05743-okay-then/"><span lang="th">งั้นไว้คุยกัน</span> <span class="prm">ngán wái khui gan</span> <span class="pmn">okay then</span></a> · <a href="https://thai.inaflash.cards/word/06207-okay/"><span lang="th">โอเค ไว้คุยกันในกลุ่มอีกที</span> <span class="prm">oo-khee wái khui gan nai glùm ìik thii</span> <span class="pmn">okay</span></a></span></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05741-talk-to-you-later/">Word page for ไว้คุยกัน →</a></div>
 </article>
 <article class="card" data-img="" data-alt="leave it for now — เอาไว้ก่อน" data-wid="TH_003504" data-ch="⏸️" data-vis="1">
@@ -420,6 +439,6 @@
     <dl class="vocab seo"><h2>Vocabulary (12 words)</h2><div><dt lang="th">แป๊บหนึ่ง <span class="rom">bpɛ́p nʉ̀ng</span></dt><dd>one moment / a sec</dd></div><div><dt lang="th">แป๊บนะ <span class="rom">bpɛ́ɛp-ná</span></dt><dd>wait a sec</dd></div><div><dt lang="th">เดี๋ยวนะ <span class="rom">dǐao ná</span></dt><dd>wait a second</dd></div><div><dt lang="th">แป๊บเดียว <span class="rom">bpɛ́p diao</span></dt><dd>just a moment</dd></div><div><dt lang="th">ว่าไง <span class="rom">wâa ngai</span></dt><dd>what&#x27;s up? / what do you think?</dd></div><div><dt lang="th">โทรมาทำไม <span class="rom">thoo maa tham-mai</span></dt><dd>why are you calling?</dd></div><div><dt lang="th">มีอะไร <span class="rom">mii à-rai</span></dt><dd>what&#x27;s up? / what is it?</dd></div><div><dt lang="th">เดี๋ยวค่อยคุย <span class="rom">dǐao khɔ̂i khui</span></dt><dd>we&#x27;ll talk later</dd></div><div><dt lang="th">ไว้คุยกัน <span class="rom">wái khui gan</span></dt><dd>talk to you later</dd></div><div><dt lang="th">เอาไว้ก่อน <span class="rom">ao wái gɔ̀ɔn</span></dt><dd>leave it for now</dd></div><div><dt lang="th">โอเค เดี๋ยวโทรกลับ <span class="rom">oo-khee dǐao thoo-glàp</span></dt><dd>okay, I&#x27;ll call back</dd></div><div><dt lang="th">งั้นไว้คุยกัน <span class="rom">ngán wái khui gan</span></dt><dd>okay then, talk later</dd></div></dl>
   </div>
 </div>
-<script src="../shell.js?v=217f5e2e"></script>
+<script src="../shell.js?v=11bcdc3d"></script>
 <script src="../mouth.js?v=b53939cf" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Thai Vocabulary: Fast \u0026 Casual Phone Thai","description":"Understand shortened spoken Thai and natural phrases used during everyday calls. 12 Thai words with audio, including แป๊บหนึ่ง (one moment / a sec).","url":"https://thai.inaflash.cards/393-fast-casual-phone-thai/","inLanguage":"th","educationalLevel":"intermediate","teaches":["one moment / a sec","wait a sec","wait a second","just a moment","what's up? / what do you think?","why are you calling?","what's up? / what is it?","we'll talk later","talk to you later","leave it for now","okay, I'll call back","okay then, talk later"],"isPartOf":{"@type":"Course","name":"Learn Thai with Flashcards","url":"https://thai.inaflash.cards/"},"provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn Thai with Flashcards","item":"https://thai.inaflash.cards/"},{"@type":"ListItem","position":2,"name":"Fast \u0026 Casual Phone Thai","item":"https://thai.inaflash.cards/393-fast-casual-phone-thai/"}]}</script></body></html>
