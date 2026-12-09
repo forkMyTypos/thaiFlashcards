@@ -1344,6 +1344,9 @@ body.hide-ex .info .sents{display:none}
 .g-list{margin:0 0 6px 1.2em;line-height:1.6;color:var(--text3)}
 .g-list li{margin:4px 0}
 .g-list a{color:var(--accent)}
+.g-rom{border-collapse:collapse;margin:6px 0 18px;color:var(--text3);line-height:1.5}
+.g-rom td{padding:6px 12px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.g-rom td:first-child{white-space:nowrap;color:var(--bright)}
 .g-h{font-size:1rem;color:var(--text);margin:18px 0 6px;font-weight:600}
 .g-h a{color:inherit;text-decoration:none}
 .g-h a:hover{color:var(--accent)}
@@ -2386,6 +2389,12 @@ body.reviewing .aboutlesson{display:none}
   .left .nopic{width:min(360px,100%,53svh)}
   .left .nopic.drawn,.left .nopic.ascii{width:min(360px,100%,40svh)}
   .left .nopic.mine{width:min(360px,100%,40svh);height:auto;aspect-ratio:1/1;font-size:5.5rem}
+  /* A stand-in (the word's first letter, or a drawn card) is not a picture of
+     the meaning, so on a phone it gets a thumbnail's room, not 40% of the
+     screen: the word, its sound and its sentence come up into view. A real
+     picture, or the reader's own emoji, keeps the size above. (Audit, 9 Dec) */
+  .left .nopic:not(.mine):not(.ascii){width:min(160px,100%,22svh);font-size:2.6rem}
+  .left:has(.nopic:not(.mine):not(.ascii)){padding:10px 16px}
   /* "Change picture" hung half off the picture's right edge. Inside its
      corner instead, on a dark glass pill that reads on any picture. */
   /* the picture is centred and as wide as min(pane less padding, 40svh), so
@@ -2485,3 +2494,91 @@ body:not(.mode-info) .hello{display:none}
   .slider .pager .count{min-width:44px}
   .rail .burger{width:44px;height:44px}
 }
+
+/* ---------------------------------------------------------------- dialogues
+   /conversations/<name>/ (audit, 9 Dec 2026): two people talking, a man and
+   a woman, in bubbles on either side. The words start blurred: listen first.
+   dialogue.js runs the page. */
+.dlg .dppl{white-space:nowrap;color:var(--text3)}
+.dlg .dfrom{font-size:0.875rem;color:var(--muted)}
+.dlg .dfrom a{color:var(--accent2)}
+.dlg .dsteps{margin:0 0 14px 1.2em;font-size:0.875rem;color:var(--text3)}
+.dlg .dsteps li{margin-bottom:3px}
+.dbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.dbtn{font:inherit;font-size:0.875rem;padding:7px 14px;border-radius:9px;border:1px solid var(--edge);
+  background:var(--s2);color:var(--text);cursor:pointer;margin:0 6px 6px 0}
+.dbtn:hover{border-color:var(--accent)}
+.dbtn.primary{background:var(--accentfill);border-color:var(--accentfill);color:#fff}
+.dbtn.ok{border-color:var(--ok);color:var(--ok)}
+.dbtn[aria-pressed=true]{border-color:var(--accent);color:var(--accent3)}
+.dlines{list-style:none;margin:0 0 22px !important;padding:0;display:flex;flex-direction:column;gap:10px}
+.dlines .dl{display:flex;flex-direction:column;max-width:86%;margin:0 !important}
+.dlines .dl.da{align-self:flex-start}
+.dlines .dl.db{align-self:flex-end;align-items:flex-end}
+.dlines .dwho{font-size:0.75rem;color:var(--muted);margin:0 6px 3px}
+.dlines .dbub{position:relative;padding:10px 14px;border-radius:14px;border:1px solid var(--edge);
+  background:var(--s2);transition:border-color .2s,box-shadow .2s}
+.dlines .da .dbub{border-top-left-radius:4px}
+.dlines .db .dbub{border-top-right-radius:4px;background:var(--s3)}
+.dlines .g-male .dbub{border-left:3px solid #4f8ff7}
+.dlines .g-female .dbub{border-right:3px solid #e0609a}
+.dlines .dl.now .dbub{border-color:var(--accent);box-shadow:0 0 0 2px var(--accentbg)}
+.dlines .dplays{float:right;margin:-2px -6px 0 8px;display:flex;gap:2px}
+.dlines .dplay{font:inherit;background:none;border:0;cursor:pointer;font-size:1rem;padding:2px 4px;opacity:.85}
+.dlines .dplay:hover{opacity:1}
+.dlines .sx{font-size:1.25rem;color:var(--text);line-height:1.5}
+.dlines .sr{font-size:0.8125rem;color:var(--accent2);margin-top:2px}
+.dlines .st{font-size:0.875rem;color:var(--muted);margin-top:3px}
+.dlines.hide-words .sx,.dlines.hide-words .sr,.dlines.hide-words .st{filter:blur(7px);user-select:none}
+.dq,.dyou{border-top:1px solid var(--edge);padding-top:14px;margin-top:8px}
+.dqask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.dqn{font-size:0.75rem;color:var(--dim)}
+.dqshow{font:inherit;font-size:0.75rem;background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer}
+.dqtext{width:100%;font-size:1.125rem;color:var(--text)}
+.dqopts{list-style:none;margin:0 !important;padding:0;display:flex;flex-direction:column;gap:6px}
+.dqopts li{margin:0 !important}
+.dqopt{font:inherit;width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;
+  border-radius:10px;border:1px solid var(--edge);background:var(--s2);color:var(--text);cursor:pointer}
+.dqopt:hover{border-color:var(--accent)}
+.dqopt.ok{border-color:var(--ok);background:rgba(52,201,142,.08)}
+.dqopt.bad{border-color:var(--bad);background:rgba(242,112,95,.08)}
+.dqopt .qkey{font-size:0.75rem;color:var(--dim);min-width:1em}
+.dqopt .dqt{display:flex;flex-direction:column;gap:2px}
+.dqopt [lang=th]{font-size:1.0625rem}
+.dqopt .sr{font-size:0.8125rem;color:var(--accent2)}
+.dqopt .st{font-size:0.8125rem;color:var(--muted)}
+.dqv,.dqdone{font-weight:600;color:var(--text)}
+.dyou-n{font-size:0.75rem;color:var(--dim);margin-bottom:6px}
+.dyou-line{padding:12px 14px;border-radius:12px;border:1px solid var(--edge);background:var(--s2);margin-bottom:10px}
+.dyou-line .sx{font-size:1.25rem;color:var(--text)}
+.dyou-line .sr{font-size:0.8125rem;color:var(--accent2)}
+.dyou-line .st{font-size:0.875rem;color:var(--muted)}
+.dyou-line .st.big{font-size:1.125rem;color:var(--text)}
+.dyou-ask{font-size:0.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:4px}
+.dyou-ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--edge)}
+.dnav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:0.875rem}
+.dnav a{color:var(--accent2);text-decoration:none}
+.dlist .dt{font-size:1.0625rem;color:var(--bright);text-decoration:none;font-weight:600}
+.dlist .dt:hover{color:var(--accent2)}
+.dlglink{display:block;padding-right:96px}
+/* "Say it in Thai" (quiz, audit 9 Dec 2026) */
+.qsayit{display:flex;flex-direction:column;gap:10px}
+.qsayhow{font-size:0.875rem;color:var(--muted);margin:0}
+.qsayans{font-size:1.25rem;color:var(--text);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qsayans .f-rom{font-size:0.9375rem;color:var(--accent2)}
+.qclipnote{font-size:0.75rem;color:var(--dim);margin-top:6px}
+
+/* A word's partners (audit plan item 17): count it with, usually after, phrases */
+.partn{margin:10px 0 0;font-size:13px;line-height:1.5}
+.partn .prow{display:flex;gap:8px;align-items:baseline;margin:3px 0}
+.partn .pk{flex:0 0 92px;color:var(--dim,#8a8fa3);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.partn a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+.partn a:hover{color:var(--accent,#4d8dff)}
+.partn .prm{color:var(--dim,#8a8fa3);font-size:12px}.partn .pmn{color:var(--dim,#8a8fa3);font-style:italic;font-size:12px}
+.partn.full .prm,.partn.full .pmn{font-size:14px}
+.partn.full{font-size:15px}
+.partn.full .pk{flex-basis:120px}
+@media (max-width:640px){.partn .prow{flex-direction:column;gap:0}.partn .pk{flex:none}}
+/* Today's session (audit plan item 5) */
+.menu .mcont.mtoday{border-color:var(--accent,#4d8dff)}
+.menu .mcont.mtoday .ck{color:var(--accent,#4d8dff)}

@@ -2045,6 +2045,8 @@
   if(k==='meaning'||k==='thai')dir=((k==='meaning')!==!!reversed)?'th':'en';
   else if(k==='listen')dir='au';
   else if(k==='gap')dir='cx';
+  else if(k==='say')dir='en';         // meaning -> Thai, out loud: recall
+  else if(k==='clip')dir='au';        // heard (in the wild), named
   if(!dir)return null;
   return {dir:dir,kind:(q.typed||!q.choices)?'recall':'pick',choices:q.choices||0};
  }
@@ -2802,6 +2804,9 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
  //   tone     the Thai, heard → which tone
  //   gap      a sentence with the word missing → the word
  //   order    "try a sentence": the words of a sentence, mixed → in order
+ //   say      "say it in Thai": the meaning → say it aloud, then hear it and
+ //            say how it went (audit, 9 Dec 2026: no production beyond
+ //            picking). Recorded as recall in the meaning → Thai direction.
  var qstyle='mix',typeFirst=false,qkind={},typedMiss={},autoPlayed={},
      // Dan: "with quiz mode, when the word is Thai, can we have an autoplay
      // option." Off until the reader turns it on; remembered.
@@ -2813,7 +2818,8 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
      qbest=parseInt(localStorage.getItem('wb.qbest'),10)||0;}catch(e){}
  var TONES=['mid','low','falling','high','rising'];
  var KLABEL={meaning:'What does it mean?',thai:'Which is the Thai?',listen:'Listen — what does it mean?',
-  rom:'Which Thai word is this?',tone:'Which tone is it?',gap:'Which word fills the gap?',order:'Try a sentence: put the words in order'};
+  rom:'Which Thai word is this?',tone:'Which tone is it?',gap:'Which word fills the gap?',order:'Try a sentence: put the words in order',
+  say:'Say it in Thai',clip:'Hear it in the real clip \u2014 which word is it?'};
  // A grammar lesson names its grammar words (ไม่, ไม่ได้, ไม่ใช่): its quiz asks
  // which of them fills the gap, on the example sentences as well as the words.
  var GW=(function(){try{return JSON.parse(document.body.getAttribute('data-grammar')||'[]');}catch(e){return [];}})();
@@ -2860,9 +2866,14 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   for(i=0;i<d.sents.length;i++)if(!d.isS&&d.sents[i].toks.indexOf(d.word)>=0&&d.sents[i].toks.length>=3){k.push('gap');break;}
   for(i=0;i<d.sents.length;i++)if(d.sents[i].toks.length>=3&&d.sents[i].toks.length<=8&&d.sents[i].tr){k.push('order');break;}
   if(GW.length>=2&&d.isS&&d.sents[0]&&gwIn(d.sents[0].toks))k.push('ggap');
+  // saying it needs a recording to check against, and a meaning to say
+  if(d.snd&&d.mean)k.push('say');
+  // a lesson made from a video: the word as it was said in it (audit, 9 Dec
+  // 2026, "real listening"), when this card knows its moment
+  if(document.body.dataset.yt&&card.dataset.at&&!d.isS&&cards.length>2)k.push('clip');
   return k;
  }
- var KWEIGHT={meaning:3,thai:2,listen:2,rom:1,tone:1,gap:2,order:1};
+ var KWEIGHT={meaning:3,thai:2,listen:2,rom:1,tone:1,gap:2,order:1,say:1,clip:2};
  function kindAt(pos,card,meIdx){
   if(qkind[pos])return qkind[pos];
   var ok=kindsFor(card,meIdx),k;
@@ -3018,6 +3029,22 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    s.opts=seeded(GW.filter(function(w){return w!==gw;}),seed).slice(0,wrongs).concat([gw]).map(function(w){
     return thaiRomOpt('g:'+w,w,romOfWord(w),lang);});
    s.typeThai=gw;s.after=sg;
+  }else if(kind==='clip'){
+   var cAt=parseInt(card.dataset.at,10),cEnd=parseInt(card.dataset.end||'0',10)||(cAt+1800);
+   s.face=function(el){
+    el.innerHTML='<div class="qear" aria-hidden="true">\uD83C\uDFAC</div>'
+     +'<div class="qplays"><button type="button" class="qplay qclip">\u25B6 Play the clip</button></div>'
+     +'<div class="qclipnote">The real video, a second either side of the word.</div>';
+    var go=function(){if(window.wbClip)window.wbClip(cAt,cEnd);};
+    el.querySelector('.qclip').onclick=go;
+    setTimeout(go,200);
+   };
+   ws=others(meIdx,wrongs,seed,function(i){return cdata(cards[i]).word;});
+   s.opts=ws.concat([meIdx]).map(function(k){var c=cdata(cards[k]);return thaiRomOpt('c'+k,c.word,c.rom,lang);});
+   s.typeThai=d.word;s.typeRom=d.rom;
+  }else if(kind==='say'){
+   s.face=function(el){el.innerHTML='<div class="qtr qbigtr"></div>';el.firstChild.textContent=d.mean;gLabel(el,card);};
+   s.right='said';s.snd=d.snd;s.slow=d.slow;s.word=d.word;s.rom=d.rom;
   }else if(kind==='order'){
    var so=null,j;
    for(j=0;j<d.sents.length;j++)if(d.sents[j].toks.length>=3&&d.sents[j].toks.length<=8&&d.sents[j].tr){so=d.sents[j];break;}
@@ -3044,6 +3071,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
       typ=quizBox.querySelector('.qtyp');
 
   if(kind==='order')drawOrder(spec,meIdx,opts,already);
+  else if(kind==='say')drawSay(spec,meIdx,opts,already);
   else{
    spec.opts.forEach(function(o,n){
     var b=document.createElement('button');
@@ -3099,7 +3127,8 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   if(already){
    var say=document.createElement('span');
    say.className=already.right?'qsay ok':'qsay no';
-   say.textContent=already.right?(already.typed?'Right — and you typed it.':'Right.'):'Not that one.';
+   say.textContent=kind==='say'?(already.right?'Good \u2014 you said it.':'Not yet \u2014 it comes back soon.')
+    :already.right?(already.typed?'Right — and you typed it.':'Right.'):'Not that one.';
    res.appendChild(say);
    // what the answer was, with its sound, for every kind that hid something
    if(kind!=='meaning'&&kind!=='thai'){
@@ -3131,6 +3160,31 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   for(i=pos+1;i<cards.length;i++)if(!answered[i])return i;
   for(i=0;i<pos;i++)if(!answered[i])return i;
   return -1;
+ }
+
+ // "Say it in Thai": say it out loud, then the Thai and its recording, then
+ // the reader says how it went. No microphone: the ear is the check, and the
+ // honest answer is the reader's own. "Nearly" counts as not yet, as "Not
+ // sure" does on a flashcard, so the word comes back soon.
+ function drawSay(spec,meIdx,opts,already){
+  if(already)return;
+  var lang=document.documentElement.lang||'';
+  var box=document.createElement('div');box.className='qsayit';
+  box.innerHTML='<p class="qsayhow">Say it out loud first. Then check.</p>'
+   +'<div class="qsayans" hidden><b lang="'+lang+'"></b> <span class="f-rom"></span>'+playBtns(spec.snd,spec.slow)+'</div>'
+   +'<div class="qtbtns"><button type="button" class="qnext qcheck">I\u2019ve said it \u2014 show me</button></div>'
+   +'<div class="qtbtns qsaygrade" hidden><button type="button" class="qnext qsayok">\u2713 I said it right</button>'
+   +'<button type="button" class="qskip qsayno">Not quite</button></div>';
+  box.querySelector('b').textContent=spec.word||'';
+  box.querySelector('.f-rom').textContent=spec.rom||'';
+  opts.appendChild(box);
+  box.querySelector('.qcheck').onclick=function(){
+   box.querySelector('.qsayans').hidden=false;this.parentNode.hidden=true;
+   box.querySelector('.qsaygrade').hidden=false;
+   if(spec.snd){try{var a=snd(spec.snd);a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+  };
+  box.querySelector('.qsayok').onclick=function(){answer('said',spec,meIdx,{said:'said'});};
+  box.querySelector('.qsayno').onclick=function(){answer('said:no',spec,meIdx,{said:'not yet'});};
  }
 
  // "Try a sentence": tap the words in order; tap a placed one to take it back.
@@ -4232,6 +4286,24 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   }
  }
 
+ // "Hear it in the real clip" (the quiz): open the video, play the moment the
+ // word is said with a second either side, then stop. The reader's own way of
+ // following the video is put back afterwards.
+ var clipStop=null;
+ window.wbClip=function(ms,endMs){
+  if(!vid)return;
+  if(!document.body.classList.contains('yt-on'))ytOn(true);
+  var was=sync;sync='';
+  var t0=Math.max(0,ms-1000)/1000,len=Math.max(1500,(endMs||ms+1500)-ms)+1800;
+  var go=function(){
+   if(!player||!player.seekTo){setTimeout(go,300);return;}
+   seeking=Date.now();
+   try{player.seekTo(t0,true);player.playVideo();}catch(e){}
+   clearTimeout(clipStop);
+   clipStop=setTimeout(function(){try{player.pauseVideo();}catch(e){}sync=was;},len);
+  };
+  go();
+ };
  function ytOn(on){
   document.body.classList.toggle('yt-on',on);
   if(ytpane)ytpane.hidden=!on;
@@ -4347,7 +4419,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
     for(i=0;i<L.length;i++){st=Prog.lesson(L[i].folder);if(st)k[L[i].folder]=st.learned;}
     if(!L.length&&typeof NAVJ==='object'&&NAVJ)for(i=0;i<(NAVJ.l||[]).length;i++){
      st=Prog.lesson(NAVJ.l[i][0]);if(st)k[NAVJ.l[i][0]]=st.learned;}
-    KNOWN=k;paintCont();paintCourses();
+    KNOWN=k;paintCont();paintToday();paintCourses();
    }
    window.addEventListener('wb:prog',upd);
    if(Prog.ready())upd();
@@ -4392,6 +4464,58 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    bar.hidden=!w;
    if(w)bar.firstElementChild.style.width=Math.min(100,Math.round(100*k/w))+'%';
   }
+
+  // ---- Today's session (audit plan item 5: "make a daily session the
+  // default: due reviews, then new items from the next path lesson, studied
+  // in the engine"). The words due come first, most at risk first; then up to
+  // TODAY_NEW words not met yet, from the first lesson in the course (menu
+  // order: the path comes first) that still has some. Studied as flashcards
+  // on the Review page, so every answer goes into the engine.
+  var today=document.getElementById('m-today'),TODAY_NEW=8,TODAY_DUE=30;
+  function nextLesson(eng){
+   var L=(NAVJ&&NAVJ.l)||[],i,st;
+   for(i=0;i<L.length;i++){
+    st=Prog.lesson(L[i][0]);
+    if(st&&st.total&&st.met<st.total)return L[i][0];
+   }
+   return '';
+  }
+  function paintToday(){
+   if(!today)return;
+   var eng=Learn.engine();
+   if(!eng||!Prog.ready()){today.hidden=true;return;}
+   var due=Math.min(TODAY_DUE,Prog.due()),nf=nextLesson(eng),L=nf?lessonOf(nf):null,
+       st=nf?Prog.lesson(nf):null,nn=st?Math.min(TODAY_NEW,st.total-st.met):0;
+   if(!due&&!nn){today.hidden=true;return;}
+   today.hidden=false;
+   today.querySelector('.ctt').textContent=(due?due+' to review':'')+(due&&nn?' + ':'')+(nn?nn+' new':'');
+   var la=nn&&!(L&&L.title)?nav.querySelector('a.item[href$="/'+nf+'/"] .lb'):null,
+       nm=(L&&L.title)||(la&&la.textContent)||nf.replace(/^\d+-/,'').replace(/-/g,' ');
+   today.querySelector('.cs').textContent=nn?'New from: '+nm.charAt(0).toUpperCase()+nm.slice(1):'Reviews only';
+  }
+  if(today)today.addEventListener('click',function(e){
+   e.preventDefault();
+   var eng=Learn.engine();if(!eng)return;
+   var list=reviewList(eng).slice(0,TODAY_DUE),seen={},nf=nextLesson(eng);
+   list.forEach(function(x){seen[x.id]=1;});
+   var go=function(){
+    if(!list.length){location.href=base()+'/problems/#review';return;}
+    try{sessionStorage.setItem('wb.section',JSON.stringify({id:'today',name:'Today\u2019s session',mode:'card',list:list}));}
+    catch(x){}
+    location.href=base()+'/problems/#section';
+   };
+   if(!nf){go();return;}
+   today.querySelector('.cs').textContent='Getting the new words\u2026';
+   cardsOf(nf).then(function(cs){
+    var n=0;
+    cs.forEach(function(x){
+     if(n>=TODAY_NEW||!x.id||seen[x.id])return;
+     var s1=eng.stats([x.id]);if(s1&&s1.met)return;
+     seen[x.id]=1;list.push(x);n++;
+    });
+    go();
+   });
+  });
 
   // ---- My lessons (it began as "My sections")
   //
