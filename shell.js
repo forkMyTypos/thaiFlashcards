@@ -1525,10 +1525,25 @@
 
  // ‹ the sentence › under a word. Every sentence is in the markup; this
  // shows one of them and moves between them, wrapping at the ends.
+ // Only the first sentence is live in the page; the others wait in a
+ // <template class="smore"> (course.py, _sentence_slider) so a lesson does not
+ // build ~700 hidden sentences before its first card shows. Brought in on the
+ // first ‹ ›; sentsOf reads them without bringing them in (the quiz).
+ function sentsIn(box){
+  var t=box.querySelectorAll('template.smore');
+  for(var i=0;i<t.length;i++)t[i].replaceWith(t[i].content);
+ }
+ window.wbSentsOf=function(scope){
+  var out=[].slice.call(scope.querySelectorAll('.sents .sent')),
+      t=scope.querySelectorAll('.sents template.smore');
+  for(var i=0;i<t.length;i++)out=out.concat([].slice.call(t[i].content.querySelectorAll('.sent')));
+  return out;
+ };
  document.addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('.sents [data-sdir]'):null;
   if(!b)return;
-  var box=b.closest('.sents'),all=box.querySelectorAll('.sent'),i=0,n=all.length;
+  var box=b.closest('.sents');sentsIn(box);
+  var all=box.querySelectorAll('.sent'),i=0,n=all.length;
   if(n<2)return;
   for(var k=0;k<n;k++)if(all[k].classList.contains('on')){i=k;break;}
   all[i].classList.remove('on');
@@ -2826,7 +2841,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    var tk=[].map.call(card.querySelectorAll('.th .tw'),qtxt).filter(Boolean);
    if(tk.length)d.sents.push({toks:tk,text:d.word,tr:d.mean,snd:d.snd,rom:d.rom});
   }
-  card.querySelectorAll('.sents .sent').forEach(function(s){
+  window.wbSentsOf(card).forEach(function(s){
    var st=s.querySelector('.stext:not([hidden])');if(!st)return;
    var sx=st.querySelector('.sx');if(!sx)return;
    var toks=[].map.call(sx.querySelectorAll('.tw'),qtxt).filter(Boolean);
@@ -5805,4 +5820,30 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
  var k='wb.gbox.'+location.pathname;
  try{if(localStorage.getItem(k)==='0')g.removeAttribute('open');}catch(e){}
  g.addEventListener('toggle',function(){try{localStorage.setItem(k,g.open?'1':'0');}catch(e){}});
+})();
+
+// New here? A first-time visitor lands on the front page straight into a
+// card, with nothing to say what it is or what to press. One line above the
+// card, once per browser: shown to someone with no history here, and never
+// again after it has been shown (or closed). Only in Read mode.
+(function(){
+ var b=document.body;
+ if(!b||b.dataset.root!=='.'||!document.getElementById('modes'))return;
+ var right=document.querySelector('.right');if(!right)return;
+ try{
+  if(localStorage.getItem('wb.hello'))return;
+  var rec=JSON.parse(localStorage.getItem('wb.recent')||'[]');
+  if(rec&&rec.length>1)return;                 // been around: not new
+  localStorage.setItem('wb.hello','1');
+ }catch(e){return;}
+ // the lesson's name is already in the bar above; this says what to press
+ var el=document.createElement('div');el.className='hello';el.setAttribute('role','note');
+ var p=document.createElement('p');
+ p.innerHTML='<b>New here?</b> Press <b>Say it</b> to hear the word, then <b>›</b> '
+  +'for the next one. Or <a href="lessons/">browse all lessons</a>.';
+ var x=document.createElement('button');x.type='button';x.className='hellox';
+ x.setAttribute('aria-label','Close');x.textContent='×';
+ x.addEventListener('click',function(){el.remove();});
+ el.appendChild(p);el.appendChild(x);
+ right.insertBefore(el,right.firstChild);
 })();

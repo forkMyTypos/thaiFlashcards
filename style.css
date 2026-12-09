@@ -80,9 +80,13 @@ article h1{font-size:1.75rem;color:var(--bright);line-height:1.25;margin-bottom:
   --text2:#d4d4e4;
   --text3:#b6b6cf;
   --muted:#9a9ab8;
-  --dim:#7a7a98;
-  --faint:#5a5a72;
+  /* dim and faint were 4.4:1 and 2.7:1 against the panels - under the 4.5:1
+     that small text needs. Raised so every label on the site passes. */
+  --dim:#8a8aa8;
+  --faint:#7e7e9a;
   --accent:#3b82f6;
+  /* a filled button with white text on it: #3b82f6 gave 3.7:1 */
+  --accentfill:#2563eb;
   --accent2:#60a5fa;
   --accent3:#9cc4ff;
   --accentq:#8aa9d8;
@@ -123,10 +127,11 @@ html.light-pre body,body.light{
   --text:#1a1d29;
   --text2:#333747;
   --text3:#454a5c;
-  --muted:#5a6072;
-  --dim:#6f7588;
-  --faint:#8c93a6;
+  --muted:#4b5162;
+  --dim:#5b6173;
+  --faint:#626879;
   --accent:#1d63d8;
+  --accentfill:#1d63d8;
   --accent2:#1554bd;
   --accent3:#123f8e;
   --accentq:#3a6cb5;
@@ -1368,7 +1373,7 @@ body.lean{display:block;min-height:100vh;overflow:auto;background:var(--s0);colo
 .lmain button{font:inherit;font-size:0.9rem;padding:8px 14px;border-radius:9px;cursor:pointer;
   background:var(--s2);color:var(--text);border:1px solid var(--edge)}
 .lmain button:hover{border-color:var(--accent)}
-.lmain .btn{display:inline-block;padding:9px 16px;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none;font-size:0.9rem}
+.lmain .btn{display:inline-block;padding:9px 16px;border-radius:9px;background:var(--accentfill);color:#fff;text-decoration:none;font-size:0.9rem}
 .lmain .study{margin:14px 0 0}
 .lmain .aid{color:var(--text3);line-height:1.6}
 .lmain .aid .hook{font-weight:600;color:var(--text)}
@@ -1412,7 +1417,7 @@ body.hide-tone .tw .tm{display:none}
 .menu .mtabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border:0;border-radius:8px;background:transparent;color:var(--text2);font:inherit;font-size:0.8125rem;font-weight:700;cursor:pointer;line-height:1.2}
 .menu .mtabs button small{font-size:0.6562rem;font-weight:500;color:var(--dim)}
 .menu .mtabs button:hover{color:var(--bright)}
-.menu .mtabs button.on{background:var(--accent);color:#fff}
+.menu .mtabs button.on{background:var(--accentfill);color:#fff}
 .menu .mtabs button.on small{color:rgba(255,255,255,.8)}
 .menu .mtabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .menu .mlist[hidden]{display:none}
@@ -1421,7 +1426,7 @@ body.hide-tone .tw .tm{display:none}
 .pswitch a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 6px;border-radius:9px;text-decoration:none;color:var(--text2);font-size:0.875rem;font-weight:700}
 .pswitch a small{font-size:0.6875rem;font-weight:500;color:var(--dim)}
 .pswitch a:hover{color:var(--bright)}
-.pswitch a.on{background:var(--accent);color:#fff}
+.pswitch a.on{background:var(--accentfill);color:#fff}
 .pswitch a.on small{color:rgba(255,255,255,.8)}
 .info .sents .sec-h{display:flex;align-items:baseline;gap:8px}
 .info .sents .vsl{margin-left:auto;font-size:0.7188rem;text-transform:none;letter-spacing:0;font-weight:600;color:var(--accent2);text-decoration:none}
@@ -1474,11 +1479,11 @@ body.hide-tone .tw .tm{display:none}
 /* The end of a lesson: what next */
 .lend{margin:18px 0 8px;padding:12px 14px;border:1px solid var(--accent);border-radius:12px;background:var(--accentbg);display:flex;flex-direction:column;gap:6px}
 .lend-msg{font-size:0.8125rem;color:var(--text2)}
-.lend-go{align-self:flex-start;padding:9px 16px;border-radius:9px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;font-size:0.9375rem}
+.lend-go{align-self:flex-start;padding:9px 16px;border-radius:9px;background:var(--accentfill);color:#fff;font-weight:700;text-decoration:none;font-size:0.9375rem}
 .lend-go:hover{filter:brightness(1.1)}
 .lend-tip{font-size:0.7188rem;color:var(--dim)}
-#next.tonext{background:var(--accent);color:#fff;border-color:var(--accent)}
-.qnextlesson{display:inline-block;margin-left:8px;padding:8px 14px;border-radius:9px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+#next.tonext{background:var(--accentfill);color:#fff;border-color:var(--accentfill)}
+.qnextlesson{display:inline-block;margin-left:8px;padding:8px 14px;border-radius:9px;background:var(--accentfill);color:#fff;font-weight:700;text-decoration:none}
 /* The lesson's introduction: readable text for the reader and the search engine. */
 /* Dan: "is our about lesson text in a good place for seo?" It was not: it was
    display:none, and a search engine discounts text nobody can see. Now it sits
@@ -1626,7 +1631,7 @@ body.sec-drag .menu .sec{border-style:dashed;border-color:var(--accent2)}
   background:var(--s3);color:var(--text2);font:inherit;font-size:0.75rem;font-weight:600;cursor:pointer}
 .menu .sec .cbtn:hover:not(:disabled),.menu .secname .cbtn:hover{border-color:var(--accent);color:var(--bright)}
 .menu .sec .cbtn:disabled{opacity:.45;cursor:default}
-.menu .sec .cbtn.primary,.menu .secname .cbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.menu .sec .cbtn.primary,.menu .secname .cbtn.primary{background:var(--accentfill);border-color:var(--accentfill);color:#fff}
 .menu .sec .cbtn.danger:hover{border-color:var(--bad);color:var(--bad)}
 .menu .sec .cbtn[hidden]{display:none}
 .menu .secmore{margin-left:auto}
@@ -1636,7 +1641,7 @@ body.sec-drag .menu .sec{border-style:dashed;border-color:var(--accent2)}
 .secname input:focus{outline:none}
 .sheet-body .secname .cbtn{padding:6px 11px}
 .menu .secflash{position:absolute;right:6px;top:-9px;padding:2px 8px;border-radius:999px;
-  background:var(--accent);color:#fff;font-size:0.625rem;font-weight:700;pointer-events:none;
+  background:var(--accentfill);color:#fff;font-size:0.625rem;font-weight:700;pointer-events:none;
   max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* dragging, the Explorer way: where it will land, a line; a folder that
    will take it, lit; dragging an item out of the folders takes it out */
@@ -1766,7 +1771,7 @@ body.sec-out .menu .mlist{outline:1px dashed color-mix(in srgb,var(--bad) 60%,tr
   color:var(--text2);font:inherit;font-size:0.8125rem;font-weight:600;cursor:pointer}
 .sheet-body .cbtn:hover:not(:disabled){border-color:var(--accent);color:var(--bright)}
 .sheet-body .cbtn:disabled{opacity:.45;cursor:default}
-.sheet-body .cbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.sheet-body .cbtn.primary{background:var(--accentfill);border-color:var(--accentfill);color:#fff}
 .sheet-body .bbtns,.sheet-body .cbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sheet-body .clessons{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:4px}
 .sheet-body .clessons a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;
@@ -1775,7 +1780,7 @@ body.sec-out .menu .mlist{outline:1px dashed color-mix(in srgb,var(--bad) 60%,tr
 .sheet-body .clessons .t{flex:1;min-width:0;font-size:0.8125rem;font-weight:600;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap}
 .sheet-body .clessons .m{font-size:0.6875rem;color:var(--dim)}
-.sheet-body .cgo{padding:9px 14px;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none;
+.sheet-body .cgo{padding:9px 14px;border-radius:9px;background:var(--accentfill);color:#fff;text-decoration:none;
   font-size:0.8125rem;font-weight:700}
 
 /* Dan: "We need the Romanization to be bigger, because new learners can't
@@ -1822,7 +1827,7 @@ body.mode-card .left .picedit,body.mode-quiz .left .picedit{display:none}
 /* ===================================================== quiz 2.0 */
 .qtools .qstyles{display:flex;gap:3px}
 .qtools .qlisten{font-size:0.8125rem;font-weight:700;color:var(--accent3)}
-.qtools .qtypebtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.qtools .qtypebtn.on{background:var(--accentfill);border-color:var(--accentfill);color:#fff}
 .qask{font-size:0.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);
   text-align:center;margin-bottom:6px}
 .qcard .qbig{font-size:2rem;font-weight:600}
@@ -1902,7 +1907,7 @@ body.mode-card .left .picedit,body.mode-quiz .left .picedit{display:none}
 .qrow .qm{color:var(--text2);font-size:0.8125rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qrow .qk{grid-column:2/-1;font-size:0.6875rem;color:var(--faint)}
 .qdbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.qdone .qadd{background:var(--accent);border:1px solid var(--accent);color:#fff;border-radius:8px;padding:7px 14px;
+.qdone .qadd{background:var(--accentfill);border:1px solid var(--accentfill);color:#fff;border-radius:8px;padding:7px 14px;
   font:inherit;font-size:0.8125rem;font-weight:700;cursor:pointer}
 .qdone .qadd:disabled{opacity:.7;cursor:default}
 .qtools .qstyles .nbtn,.qtools .qtypebtn{background:var(--s3);border:1px solid var(--edge);color:var(--text2);
@@ -1929,7 +1934,7 @@ body.mode-card .info .probbtn,body.mode-quiz .info .probbtn{display:none}
   font-size:0.8125rem;color:var(--text)}
 #bknag .bt{flex:1 1 260px}
 #bknag button{border-radius:8px;padding:6px 12px;font:inherit;font-size:0.8125rem;font-weight:600;cursor:pointer}
-#bknag .bs{background:var(--accent);border:1px solid var(--accent);color:#fff}
+#bknag .bs{background:var(--accentfill);border:1px solid var(--accentfill);color:#fff}
 #bknag .bl{background:none;border:1px solid var(--edge);color:var(--text2)}
 .sheet-body .bkrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sheet-body .bkhow{font-size:0.8125rem;color:var(--text2);display:flex;gap:6px;align-items:center}
@@ -2023,7 +2028,7 @@ body.game-needquiz.mode-quiz .slider .md[data-mode="quiz"]{animation:none}
 .qtools .qautobtn{background:var(--s3);border:1px solid var(--edge);color:var(--text2);
   border-radius:7px;padding:4px 10px;font-size:0.6875rem;cursor:pointer;font-family:inherit;line-height:1.2}
 .qtools .qautobtn:hover{border-color:var(--accent);color:var(--bright)}
-.qtools .qautobtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.qtools .qautobtn.on{background:var(--accentfill);border-color:var(--accentfill);color:#fff}
 /* game mode, Learn: ⏩ auto-move bar along the bottom of the course */
 .wbauto{position:fixed;right:14px;bottom:10px;z-index:55;display:flex;align-items:center;gap:8px;
  padding:7px 14px;border-radius:999px;background:var(--s2);border:1px solid #3b82f6;color:var(--text);font-size:13.5px;
@@ -2090,7 +2095,7 @@ html.light-pre body,body.light{--mo-line:#55606f;--mo-roof:#7d8797;--mo-tooth:#f
 .mouthchips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .mouthchips .mchip{background:var(--s2,transparent);border:1px solid var(--edge);color:var(--text2);
   border-radius:7px;padding:2px 9px;font-size:.9375rem;cursor:pointer;min-width:30px}
-.mouthchips .mchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mouthchips .mchip.on{background:var(--accentfill);border-color:var(--accentfill);color:#fff}
 .mouthchips .msep{color:var(--dim);padding:0 2px}
 .mouthfig{grid-row:2/4}
 .mouthtxt .mname{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
@@ -2300,3 +2305,183 @@ html.light-pre body,body.light{--mo-line:#55606f;--mo-roof:#7d8797;--mo-tooth:#f
 .pbyl .pl{grid-template-columns:1fr auto auto}
 /* the lesson's introduction is not under every word (step 7) */
 body.reviewing .aboutlesson{display:none}
+
+/* ===================================================== design pass, Dec 2026
+   From looking at the live site at 1440, 1280, 820, 390 and 375 wide.
+   Added at the end so each rule wins over the one it corrects, without
+   rewriting what works. */
+
+/* Keyboard focus, everywhere. Zero specificity, so any control that already
+   draws its own focus keeps it. */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--accent2);outline-offset:2px}
+.gbadge:focus-visible,.gw:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+
+/* --------------------------------------------------- the study-mode icons
+   Line icons in the text colour (course.py, _MODE_ICONS), replacing emoji. */
+.slider .md .mi{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;
+  stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.slider .md[data-mode="info"]::after{content:"Read"}
+.slider .md[data-mode="card"]::after{content:"Cards"}
+.slider .md[data-mode="quiz"]::after{content:"Quiz"}
+.slider .md[data-mode="listen"]::after{content:"Listen"}
+.slider .md.gmode::after{content:"Game"}
+
+/* On a desk: one segmented control instead of five loose tiles, so it reads
+   as "how am I studying this" - one choice of several. With room to spare
+   (1400+) the names show beside the icons; below that the icons stand alone
+   and the title on each still says what it is. */
+@media(min-width:901px){
+  .slider .modes{gap:2px;padding:2px;background:var(--s2);
+    border:1px solid var(--edge);border-radius:10px}
+  .slider .md,.slider .md.gmode{display:inline-flex;align-items:center;
+    justify-content:center;gap:6px;width:auto;min-width:34px;height:30px;
+    padding:0 8px;margin:0;border:1px solid transparent;background:none;
+    border-radius:8px;color:var(--muted);font-size:0.8125rem;font-weight:600}
+  .slider .md:hover{background:var(--s3);border-color:transparent;color:var(--bright)}
+  .slider .md[aria-pressed="true"]{background:var(--accentbg);border-color:var(--accent);
+    color:var(--accent3)}
+  .slider .md.gmode{margin-left:6px}
+  .slider .md.gmode[aria-pressed="true"]{border-color:#ff9f5a;
+    background:rgba(255,159,90,.16);color:var(--bright)}
+  .slider .md::after{display:none}
+  /* the lesson's name matters more than the scrubber's length: the name
+     takes what it needs first, the scrubber grows into what is left (up to
+     160px), and only a name too long for the bar is cut short */
+  .slider .name{flex:0 1 auto;min-width:0;margin-right:auto}
+  .slider .scrub{flex:1 1 0;max-width:160px;min-width:60px}
+}
+@media(min-width:1400px){
+  .slider .md::after{display:inline}
+  .slider .md,.slider .md.gmode{padding:0 11px 0 9px}
+}
+@media(max-width:1599px){.slider .hint{display:none}}
+@media(max-width:900px){
+  .slider .md .mi{width:22px;height:22px}
+}
+
+/* ------------------------------------------------- the reading pane's sounds
+   A narrow pane (a phone, or the desk's right column, which is under 560px
+   most of the time) showed "☐ Auto ☐ 🔁 [2] ×" and a lone ⚐ - a puzzle.
+   Now the sound buttons and the problem flag share the first line, flag far
+   right (Dan's placement), and the two settings get their full words on a
+   line of their own underneath. */
+@container wcard (max-width: 560px){
+  .info .ropts .lg{display:inline}
+  .info .ropts .sh{display:none}
+  .info .plays .ropts{order:3;flex:1 1 100%;margin:2px 0 0;gap:18px}
+  .info .plays .probbtn{order:2}
+  .info .plays .probbtn .pt{display:inline}
+}
+.info .plays .probbtn{margin-top:0;padding:7px 12px;font-size:0.8125rem;
+  border-radius:8px}
+.info .ropts input[type=checkbox]{width:16px;height:16px}
+
+/* ---------------------------------------------------------- the phone */
+@media(max-width:900px){
+  /* The picture is the memory hook, but the word is what is being learned:
+     on a 375x667 phone the meaning and "Say it" sat below the fold. A share
+     of the screen's height rather than its width keeps both in view. */
+  .left img{max-height:40vh;max-height:40svh}
+  .left .nopic{width:min(360px,100%,53svh)}
+  .left .nopic.drawn,.left .nopic.ascii{width:min(360px,100%,40svh)}
+  .left .nopic.mine{width:min(360px,100%,40svh);height:auto;aspect-ratio:1/1;font-size:5.5rem}
+  /* "Change picture" hung half off the picture's right edge. Inside its
+     corner instead, on a dark glass pill that reads on any picture. */
+  /* the picture is centred and as wide as min(pane less padding, 40svh), so
+     its right edge is that far in from the pane's: put the pill 8px inside */
+  .left .picedit{top:24px;right:24px;
+    right:calc((100vw - min(100vw - 32px, 40svh)) / 2 + 8px);
+    padding:4px 11px;opacity:1;
+    background:rgba(10,10,17,.68);border-color:rgba(255,255,255,.16);color:#fff;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+}
+
+/* All lessons, on a phone: thirty category chips wrapped into two screens
+   of buttons before the first lesson. One sideways-scrolling row each. */
+@media(max-width:700px){
+  .catalogue .chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;padding:2px 24px 4px 0;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .catalogue .chips::-webkit-scrollbar{display:none}
+  .catalogue .chip{flex:none;white-space:nowrap;padding:8px 13px}
+}
+/* the lesson rows on a phone: the 72px bar squeezed "Introducing yourself"
+   onto two lines. The percentage alone says it; the title gets the room. */
+@media(max-width:540px){
+  .lpb.lpbig{margin:0 0 0 8px}
+  .lpb.lpbig .lpt{display:none}
+  .lesson-link .go{display:none}
+  .catalogue .lesson-link{gap:12px}
+}
+/* Daylight's tone colours: high (3.5:1) and rising (3.6:1) were too pale on
+   the light panels to read as text. Same hues, a step darker. */
+html.light-pre body,body.light{--tone-falling:#b33429;--tone-high:#8a6200;--tone-rising:#177a41}
+body.light .gicon.g-neutral{color:#7a52d6}
+
+/* ------------------------------------------------ the quiz's settings
+   On a desk they sat flush against the pane's right edge (the "5" of Wrong
+   answers was cut by the scrollbar) in a ragged stack of different heights.
+   Same corner, Dan's placement, but inset like everything else in the pane
+   and one height for every control. When the pane is too narrow for the
+   corner to clear the question, they become one row above it, as on a phone. */
+@media(min-width:821px){
+  .quiz{container-type:inline-size;container-name:qz;flex-wrap:wrap;
+    align-content:safe center}
+  .qtools{top:16px;right:20px;gap:6px}
+  .qtools .qstyles .nbtn,.qtools .qtypebtn,.qtools .qautobtn,.qshow{
+    height:26px;display:inline-flex;align-items:center;padding:0 10px}
+  .qwrongs .nbtn{width:26px;height:26px}
+  @container qz (max-width: 1000px){
+    .qtools{position:static;flex:0 0 100%;margin:0 auto 18px;
+      flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;
+      gap:8px 10px}
+  }
+}
+
+/* ------------------------------------------- plain pages: privacy, 404 */
+.plain .prose{max-width:680px}
+.plain .prose h1{font-size:1.625rem;line-height:1.25;color:var(--bright);margin:0 0 8px}
+.plain .prose .lead{font-size:1rem;color:var(--text2);margin-bottom:22px}
+.plain .prose h2{font-size:0.8125rem;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--dim);font-weight:700;margin:30px 0 10px}
+.plain .prose p{font-size:0.9375rem;color:var(--text2);line-height:1.65;margin:0 0 12px}
+.plain .prose ul{margin:0 0 12px 1.1em;color:var(--text2);font-size:0.9375rem;line-height:1.65}
+.plain .prose li{margin-bottom:8px}
+.plain .prose b{color:var(--text)}
+.nfsearch{display:flex;gap:8px;margin:0 0 24px}
+.nfsearch .cfind{flex:1;min-width:0;padding:11px 14px;border-radius:10px;
+  border:1px solid var(--edge);background:var(--s2);color:var(--text);
+  font-size:0.9375rem;font-family:inherit}
+.nfsearch .cfind:focus{outline:none;border-color:var(--accent)}
+.nfsearch .nfgo{flex:none;padding:0 18px;border-radius:10px;border:1px solid var(--accentfill);
+  background:var(--accentfill);color:#fff;font:inherit;font-size:0.9375rem;font-weight:700;cursor:pointer}
+.plain .prose .nflinks{list-style:none;margin:0;display:flex;flex-direction:column;gap:8px}
+.nflinks a{display:flex;flex-direction:column;gap:2px;padding:13px 16px;border-radius:11px;
+  background:var(--s3);border:1px solid var(--edge);color:var(--text);text-decoration:none;
+  font-weight:700;font-size:0.9375rem;transition:border-color .12s}
+.nflinks a:hover{border-color:var(--accent)}
+.nflinks a span{font-weight:400;font-size:0.8125rem;color:var(--dim)}
+a.mm{text-decoration:none}
+
+/* "New here?" - one line for a first-time visitor on the front page (shell.js) */
+.hello{display:flex;align-items:flex-start;gap:10px;margin:0 0 18px;padding:11px 12px 11px 14px;
+  border:1px solid var(--frontedge);border-radius:10px;background:var(--accentbg);
+  color:var(--text2);font-size:0.875rem;line-height:1.5}
+.hello p{flex:1;margin:0}
+.hello b{color:var(--bright)}
+.hello a{color:var(--accent2);white-space:nowrap}
+.hellox{flex:none;background:none;border:0;color:var(--muted);font-size:1.25rem;line-height:1;
+  width:32px;height:32px;margin:-6px -6px -6px 0;border-radius:8px;cursor:pointer}
+.hellox:hover{color:var(--bright);background:var(--s3)}
+body:not(.mode-info) .hello{display:none}
+
+/* Phone bar: ‹ › and ☰ were 34px and 32x30 - under the 44px a thumb needs
+   (Apple and WCAG 2.5.5). The bar is 48px tall, so 44 still fits inside it. */
+@media(max-width:900px){
+  .slider .pager{gap:0}
+  .slider .pager button{width:44px;height:44px}
+  .slider .pager .count{min-width:44px}
+  .rail .burger{width:44px;height:44px}
+}
