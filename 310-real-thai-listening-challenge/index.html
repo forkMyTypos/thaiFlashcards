@@ -4,24 +4,24 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Real Thai Listening Challenge: 10 words with audio</title>
-<meta name="description" content="Combine speed, shortcuts, particles, reactions, context, and implied meaning to understand natural spoken Thai. 10 Thai words with audio."/>
+<meta name="description" content="Words for talking about your own listening: keep up, catch the gist, get used to it. 10 Thai words with audio. Free flashcards and a quiz."/>
 <link rel="canonical" href="https://thai.inaflash.cards/310-real-thai-listening-challenge/"/>
 <meta property="og:type" content="article"/>
 <meta property="og:title" content="Real Thai Listening Challenge: 10 words with audio"/>
-<meta property="og:description" content="Combine speed, shortcuts, particles, reactions, context, and implied meaning to understand natural spoken Thai. 10 Thai words with audio."/>
+<meta property="og:description" content="Words for talking about your own listening: keep up, catch the gist, get used to it. 10 Thai words with audio. Free flashcards and a quiz."/>
 <meta property="og:url" content="https://thai.inaflash.cards/310-real-thai-listening-challenge/"/>
 <meta property="og:site_name" content="Learn Thai with Flashcards"/>
 <meta property="og:image" content="https://thai.inaflash.cards/og.png"/>
 <meta name="twitter:image" content="https://thai.inaflash.cards/og.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Real Thai Listening Challenge: 10 words with audio"/>
-<meta name="twitter:description" content="Combine speed, shortcuts, particles, reactions, context, and implied meaning to understand natural spoken Thai. 10 Thai words with audio."/>
+<meta name="twitter:description" content="Words for talking about your own listening: keep up, catch the gist, get used to it. 10 Thai words with audio. Free flashcards and a quiz."/>
 <meta name="theme-color" content="#0d0d14"/>
 <link rel="icon" href="/favicon.ico" sizes="48x48"/>
 <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="manifest" href="/site.webmanifest"/>
-<link rel="stylesheet" href="../style.css?v=1f410b2e"/>
+<link rel="stylesheet" href="../style.css?v=2cabc362"/>
 <script>try{if(localStorage.getItem("wb.theme")==="light")document.documentElement.classList.add("light-pre");var f=[0.85,0.925,1,1.1,1.25,1.4,1.6][parseInt(localStorage.getItem("wb.fs"),10)];if(f)document.documentElement.style.setProperty("--fs",f);}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.0.11/dexie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.__noDexie=1"></script>
 </head>
@@ -60,6 +60,7 @@
   </div>
   <div class="find"><input id="find" type="search" placeholder="Search lessons or words" aria-label="Search lessons and words" autocomplete="off"/></div>
   <nav id="nav">
+    <a class="mcont mtoday" id="m-today" href="#" hidden><span class="ck">Today’s session</span><span class="ct"><span class="ctt"></span></span><span class="cs"></span></a>
     <a class="mcont" id="m-cont" href="#" hidden><span class="ck">Continue where you left off</span><span class="ct"><span class="ctt"></span><span class="ctn"></span></span><span class="cs"></span><span class="cbar" aria-hidden="true"><i></i></span></a>
     <div class="mtiles">
     <a class="item big tile" id="m-all" href="https://thai.inaflash.cards/lessons/" data-title="all lessons"><span class="lb">All lessons</span><span class="n" data-fill="all"></span></a>
@@ -246,10 +247,24 @@
       </div>
       <div class="catbox" hidden></div>
     </div>
+    <div class="catwrap" data-cat="c-thai-food-more-dishes" data-name="Thai Food — more dishes">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the lessons in Thai Food — more dishes">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/c-thai-food-more-dishes/" data-title="thai food — more dishes"><span class="lb">Thai Food — more dishes</span><span class="n" data-fill="cat:c-thai-food-more-dishes"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
     </div>
-    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="24" data-more="13">Show all 24 categories (13 more)</button>
+    </div>
+    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="25" data-more="14">Show all 25 categories (14 more)</button>
     </div>
     <div class="mlist" data-list="s" hidden>
+    <div class="catwrap" data-cat="s:c-crash-course" data-name="Crash Course">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Crash Course">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/sentences/c-crash-course/" data-title="crash course"><span class="lb">Crash Course</span><span class="n" data-fill="scat:c-crash-course"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
+    </div>
     <div class="catwrap" data-cat="s:c-support-words" data-name="Support Words">
       <div class="catline">
         <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Support Words">+</button>
@@ -278,8 +293,9 @@
     <a class="item also" id="m-prob" href="https://thai.inaflash.cards/problems/" data-title="problem words"><span class="lb">Problem words<span class="sub">the ones you are working on</span></span><span class="n" data-fill="prob"></span></a>
     <a class="item also" href="https://thai.inaflash.cards/start/" data-title="start here"><span class="lb">Start here<span class="sub">how the course works</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/words/" data-title="all words"><span class="lb">All words<span class="sub">every word, A–Z</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">3652 to read through</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">54 pairs that differ only by tone</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">4447 to read through</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/conversations/" data-title="dialogues"><span class="lb">Dialogues<span class="sub">18 short conversations, two voices</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">74 pairs that differ only by tone</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/alphabet/" data-title="the alphabet"><span class="lb">The alphabet<span class="sub">44 letters, the vowels and the tone marks</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-video-lessons/" data-title="video lessons"><span class="lb">Video lessons</span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-top-words/" data-title="top words"><span class="lb">Top Words</span></a>
@@ -319,13 +335,14 @@
   <div class="grip" id="gripb" role="separator" tabindex="0" aria-orientation="vertical" title="Drag to resize · double-click to reset"></div>
   <div class="right info">
     <div class="showbar"><button class="showbtn" id="info-show" title="Choose what to show">&#9881; Show</button></div>
-    <p class="seo">Combine speed, shortcuts, particles, reactions, context, and implied meaning to understand natural spoken Thai. 10 Thai words with audio.</p>
+    <p class="seo">Words for talking about your own listening: keep up, catch the gist, get used to it. 10 Thai words with audio. Free flashcards and a quiz.</p>
 <article class="card" data-img="" data-alt="keep up with what is being said — ฟังทัน" data-wid="TH_005114" data-ch="👂" data-vis="1">
   <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for ฟังทัน"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><text x="500.0" y="425.0" font-size="236.2" text-anchor="middle" dominant-baseline="central" font-family='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla","EmojiOne Color",sans-serif'>👤+👂</text></svg></div>
   <div class="throw"><div class="th tc t-mid" lang="th">ฟังทัน</div></div>
   <div class="rom"><span class="rt t-mid">fang</span>-<span class="rt t-mid">than</span></div><div class="tone" title="tone: mid-mid"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: mid-mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone — syllable 1 of 2</title></use><use href="#tc-mid" x="126" class="tc t-mid"><title>mid tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-mid">mid</span>-<span class="tc t-mid">mid</span></span></div><div class="mouthbox" data-mouth="f a ng|th a n"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">keep up with what is being said</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005114.mp3" aria-label="Play ฟังทัน">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005114_slow.mp3" aria-label="Play ฟังทัน slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="partn"><div class="k sec-h">Goes with</div><div class="prow"><span class="pk">Phrases</span><span><a href="https://thai.inaflash.cards/word/05115-can-you-keep-up/"><span lang="th">ฟังทันไหม</span> <span class="prm">fang-than-mǎi</span> <span class="pmn">can you keep up?</span></a></span></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05114-keep-up-with-what-is-being-said/">Word page for ฟังทัน →</a></div>
 </article>
 <article class="card" data-img="" data-alt="can you keep up? — ฟังทันไหม" data-wid="TH_005115" data-ch="❓" data-vis="1">
@@ -339,7 +356,7 @@
 <article class="card" data-img="" data-alt="catch the words — จับคำได้" data-wid="TH_005116" data-ch="👂" data-vis="1">
   <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for จับคำได้"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><text x="500.0" y="425.0" font-size="236.2" text-anchor="middle" dominant-baseline="central" font-family='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla","EmojiOne Color",sans-serif'>👂+💬</text></svg></div>
   <div class="throw"><div class="th" lang="th">จับคำได้</div></div>
-  <div class="rom"><span class="rt t-low">jàp</span>-<span class="rt t-mid">kham</span>-<span class="rt t-falling">dâai</span></div><div class="tone" title="tone: low-mid-falling"><svg class="tmark" viewBox="0 0 352 60" role="img" aria-label="tone: low-mid-falling" preserveAspectRatio="xMinYMid meet"><use href="#tc-low" x="0" class="tc t-low"><title>low tone — syllable 1 of 3</title></use><use href="#tc-mid" x="126" class="tc t-mid"><title>mid tone — syllable 2 of 3</title></use><use href="#tc-falling" x="252" class="tc t-falling"><title>falling tone — syllable 3 of 3</title></use></svg><span class="tname"><span class="tc t-low">low</span>-<span class="tc t-mid">mid</span>-<span class="tc t-falling">falling</span></span></div><div class="mouthbox" data-mouth="j a p_|kh a m|d aa y"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
+  <div class="rom"><span class="rt t-low">jàp</span>-<span class="rt t-mid">kham</span>-<span class="rt t-falling">dâi</span></div><div class="tone" title="tone: low-mid-falling"><svg class="tmark" viewBox="0 0 352 60" role="img" aria-label="tone: low-mid-falling" preserveAspectRatio="xMinYMid meet"><use href="#tc-low" x="0" class="tc t-low"><title>low tone — syllable 1 of 3</title></use><use href="#tc-mid" x="126" class="tc t-mid"><title>mid tone — syllable 2 of 3</title></use><use href="#tc-falling" x="252" class="tc t-falling"><title>falling tone — syllable 3 of 3</title></use></svg><span class="tname"><span class="tc t-low">low</span>-<span class="tc t-mid">mid</span>-<span class="tc t-falling">falling</span></span></div><div class="mouthbox" data-mouth="j a p_|kh a m|d a y"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">catch the words</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005116.mp3" aria-label="Play จับคำได้">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005116_slow.mp3" aria-label="Play จับคำได้ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05116-catch-the-words/">Word page for จับคำได้ →</a></div>
@@ -347,7 +364,7 @@
 <article class="card" data-img="" data-alt="understand the gist — จับใจความได้" data-wid="TH_005117" data-ch="💡" data-vis="1">
   <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for จับใจความได้"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><text x="500.0" y="425.0" font-size="236.2" text-anchor="middle" dominant-baseline="central" font-family='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla","EmojiOne Color",sans-serif'>👂+💡</text></svg></div>
   <div class="throw"><div class="th" lang="th">จับใจความได้</div></div>
-  <div class="rom"><span class="rt t-low">jàp</span>-<span class="rt t-mid">jai</span>-<span class="rt t-mid">khwaam</span>-<span class="rt t-falling">dâai</span></div><div class="tone" title="tone: low-mid-mid-falling"><svg class="tmark" viewBox="0 0 478 60" role="img" aria-label="tone: low-mid-mid-falling" preserveAspectRatio="xMinYMid meet"><use href="#tc-low" x="0" class="tc t-low"><title>low tone — syllable 1 of 4</title></use><use href="#tc-mid" x="126" class="tc t-mid"><title>mid tone — syllable 2 of 4</title></use><use href="#tc-mid" x="252" class="tc t-mid"><title>mid tone — syllable 3 of 4</title></use><use href="#tc-falling" x="378" class="tc t-falling"><title>falling tone — syllable 4 of 4</title></use></svg><span class="tname"><span class="tc t-low">low</span>-<span class="tc t-mid">mid</span>-<span class="tc t-mid">mid</span>-<span class="tc t-falling">falling</span></span></div><div class="mouthbox" data-mouth="j a p_|j a y|kh w aa m|d aa y"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
+  <div class="rom"><span class="rt t-low">jàp</span>-<span class="rt t-mid">jai</span>-<span class="rt t-mid">khwaam</span>-<span class="rt t-falling">dâi</span></div><div class="tone" title="tone: low-mid-mid-falling"><svg class="tmark" viewBox="0 0 478 60" role="img" aria-label="tone: low-mid-mid-falling" preserveAspectRatio="xMinYMid meet"><use href="#tc-low" x="0" class="tc t-low"><title>low tone — syllable 1 of 4</title></use><use href="#tc-mid" x="126" class="tc t-mid"><title>mid tone — syllable 2 of 4</title></use><use href="#tc-mid" x="252" class="tc t-mid"><title>mid tone — syllable 3 of 4</title></use><use href="#tc-falling" x="378" class="tc t-falling"><title>falling tone — syllable 4 of 4</title></use></svg><span class="tname"><span class="tc t-low">low</span>-<span class="tc t-mid">mid</span>-<span class="tc t-mid">mid</span>-<span class="tc t-falling">falling</span></span></div><div class="mouthbox" data-mouth="j a p_|j a y|kh w aa m|d a y"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">understand the gist</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005117.mp3" aria-label="Play จับใจความได้">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005117_slow.mp3" aria-label="Play จับใจความได้ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05117-understand-the-gist/">Word page for จับใจความได้ →</a></div>
@@ -401,9 +418,9 @@
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05123-understand-from-context/">Word page for เข้าใจจากบริบท →</a></div>
 </article>
     <details class="aboutlesson" id="about-lesson"><summary><span class="ai" aria-hidden="true">ⓘ</span> About this lesson</summary><h2>Real Thai Listening Challenge: 10 words with audio</h2><p>This lesson teaches 10 Thai words for real thai listening challenge in the Thai Listening part of the course, starting with ฟังทัน (keep up with what is being said), ฟังทันไหม (can you keep up?), จับคำได้ (catch the words), จับใจความได้ (understand the gist). Each word is shown in Thai script with tone colours, romanization and its English meaning, and you can hear it spoken at normal and slow speed.</p><p>Go through the cards at your own pace, then take the quiz to check what stuck.</p></details>
-    <dl class="vocab seo"><h2>Vocabulary (10 words)</h2><div><dt lang="th">ฟังทัน <span class="rom">fang-than</span></dt><dd>keep up with what is being said</dd></div><div><dt lang="th">ฟังทันไหม <span class="rom">fang-than-mǎi</span></dt><dd>can you keep up?</dd></div><div><dt lang="th">จับคำได้ <span class="rom">jàp-kham-dâai</span></dt><dd>catch the words</dd></div><div><dt lang="th">จับใจความได้ <span class="rom">jàp-jai-khwaam-dâai</span></dt><dd>understand the gist</dd></div><div><dt lang="th">ฟังออกแล้ว <span class="rom">fang-ɔ̀ɔk-lɛ́ɛo</span></dt><dd>I can understand it now</dd></div><div><dt lang="th">เริ่มชิน <span class="rom">rə̂əm-chin</span></dt><dd>start to get used to it</dd></div><div><dt lang="th">คุ้นหู <span class="rom">khún-hǔu</span></dt><dd>familiar to the ear</dd></div><div><dt lang="th">ฟังเป็นธรรมชาติ <span class="rom">fang-bpen-tham-má-châat</span></dt><dd>understand natural speech</dd></div><div><dt lang="th">ไม่ต้องแปลทุกคำ <span class="rom">mâi-dtɔ̂ng-bplɛɛ-thúk-kham</span></dt><dd>don&#x27;t need to translate every word</dd></div><div><dt lang="th">เข้าใจจากบริบท <span class="rom">khâo-jai-jàak-bɔɔ-rí-bòt</span></dt><dd>understand from context</dd></div></dl>
+    <dl class="vocab seo"><h2>Vocabulary (10 words)</h2><div><dt lang="th">ฟังทัน <span class="rom">fang-than</span></dt><dd>keep up with what is being said</dd></div><div><dt lang="th">ฟังทันไหม <span class="rom">fang-than-mǎi</span></dt><dd>can you keep up?</dd></div><div><dt lang="th">จับคำได้ <span class="rom">jàp-kham-dâi</span></dt><dd>catch the words</dd></div><div><dt lang="th">จับใจความได้ <span class="rom">jàp-jai-khwaam-dâi</span></dt><dd>understand the gist</dd></div><div><dt lang="th">ฟังออกแล้ว <span class="rom">fang-ɔ̀ɔk-lɛ́ɛo</span></dt><dd>I can understand it now</dd></div><div><dt lang="th">เริ่มชิน <span class="rom">rə̂əm-chin</span></dt><dd>start to get used to it</dd></div><div><dt lang="th">คุ้นหู <span class="rom">khún-hǔu</span></dt><dd>familiar to the ear</dd></div><div><dt lang="th">ฟังเป็นธรรมชาติ <span class="rom">fang-bpen-tham-má-châat</span></dt><dd>understand natural speech</dd></div><div><dt lang="th">ไม่ต้องแปลทุกคำ <span class="rom">mâi-dtɔ̂ng-bplɛɛ-thúk-kham</span></dt><dd>don&#x27;t need to translate every word</dd></div><div><dt lang="th">เข้าใจจากบริบท <span class="rom">khâo-jai-jàak-bɔɔ-rí-bòt</span></dt><dd>understand from context</dd></div></dl>
   </div>
 </div>
-<script src="../shell.js?v=217f5e2e"></script>
+<script src="../shell.js?v=11bcdc3d"></script>
 <script src="../mouth.js?v=b53939cf" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Thai Vocabulary: Real Thai Listening Challenge","description":"Combine speed, shortcuts, particles, reactions, context, and implied meaning to understand natural spoken Thai. 10 Thai words with audio.","url":"https://thai.inaflash.cards/310-real-thai-listening-challenge/","inLanguage":"th","educationalLevel":"advanced","teaches":["keep up with what is being said","can you keep up?","catch the words","understand the gist","I can understand it now","start to get used to it","familiar to the ear","understand natural speech","don't need to translate every word","understand from context"],"isPartOf":{"@type":"Course","name":"Learn Thai with Flashcards","url":"https://thai.inaflash.cards/"},"provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn Thai with Flashcards","item":"https://thai.inaflash.cards/"},{"@type":"ListItem","position":2,"name":"Real Thai Listening Challenge","item":"https://thai.inaflash.cards/310-real-thai-listening-challenge/"}]}</script></body></html>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Thai Vocabulary: Real Thai Listening Challenge","description":"Words for talking about your own listening: keep up, catch the gist, get used to it. 10 Thai words with audio. Free flashcards and a quiz.","url":"https://thai.inaflash.cards/310-real-thai-listening-challenge/","inLanguage":"th","educationalLevel":"intermediate","teaches":["keep up with what is being said","can you keep up?","catch the words","understand the gist","I can understand it now","start to get used to it","familiar to the ear","understand natural speech","don't need to translate every word","understand from context"],"isPartOf":{"@type":"Course","name":"Learn Thai with Flashcards","url":"https://thai.inaflash.cards/"},"provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn Thai with Flashcards","item":"https://thai.inaflash.cards/"},{"@type":"ListItem","position":2,"name":"Real Thai Listening Challenge","item":"https://thai.inaflash.cards/310-real-thai-listening-challenge/"}]}</script></body></html>

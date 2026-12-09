@@ -21,7 +21,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="manifest" href="/site.webmanifest"/>
-<link rel="stylesheet" href="../style.css?v=1f410b2e"/>
+<link rel="stylesheet" href="../style.css?v=2cabc362"/>
 <script>try{if(localStorage.getItem("wb.theme")==="light")document.documentElement.classList.add("light-pre");var f=[0.85,0.925,1,1.1,1.25,1.4,1.6][parseInt(localStorage.getItem("wb.fs"),10)];if(f)document.documentElement.style.setProperty("--fs",f);}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.0.11/dexie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.__noDexie=1"></script>
 </head>
@@ -60,6 +60,7 @@
   </div>
   <div class="find"><input id="find" type="search" placeholder="Search lessons or words" aria-label="Search lessons and words" autocomplete="off"/></div>
   <nav id="nav">
+    <a class="mcont mtoday" id="m-today" href="#" hidden><span class="ck">Today’s session</span><span class="ct"><span class="ctt"></span></span><span class="cs"></span></a>
     <a class="mcont" id="m-cont" href="#" hidden><span class="ck">Continue where you left off</span><span class="ct"><span class="ctt"></span><span class="ctn"></span></span><span class="cs"></span><span class="cbar" aria-hidden="true"><i></i></span></a>
     <div class="mtiles">
     <a class="item big tile" id="m-all" href="https://thai.inaflash.cards/lessons/" data-title="all lessons"><span class="lb">All lessons</span><span class="n" data-fill="all"></span></a>
@@ -246,10 +247,24 @@
       </div>
       <div class="catbox" hidden></div>
     </div>
+    <div class="catwrap" data-cat="c-thai-food-more-dishes" data-name="Thai Food — more dishes">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the lessons in Thai Food — more dishes">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/c-thai-food-more-dishes/" data-title="thai food — more dishes"><span class="lb">Thai Food — more dishes</span><span class="n" data-fill="cat:c-thai-food-more-dishes"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
     </div>
-    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="24" data-more="13">Show all 24 categories (13 more)</button>
+    </div>
+    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="25" data-more="14">Show all 25 categories (14 more)</button>
     </div>
     <div class="mlist" data-list="s" hidden>
+    <div class="catwrap" data-cat="s:c-crash-course" data-name="Crash Course">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Crash Course">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/sentences/c-crash-course/" data-title="crash course"><span class="lb">Crash Course</span><span class="n" data-fill="scat:c-crash-course"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
+    </div>
     <div class="catwrap" data-cat="s:c-support-words" data-name="Support Words">
       <div class="catline">
         <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Support Words">+</button>
@@ -278,8 +293,9 @@
     <a class="item also" id="m-prob" href="https://thai.inaflash.cards/problems/" data-title="problem words"><span class="lb">Problem words<span class="sub">the ones you are working on</span></span><span class="n" data-fill="prob"></span></a>
     <a class="item also" href="https://thai.inaflash.cards/start/" data-title="start here"><span class="lb">Start here<span class="sub">how the course works</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/words/" data-title="all words"><span class="lb">All words<span class="sub">every word, A–Z</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">3652 to read through</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">54 pairs that differ only by tone</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">4447 to read through</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/conversations/" data-title="dialogues"><span class="lb">Dialogues<span class="sub">18 short conversations, two voices</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">74 pairs that differ only by tone</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/alphabet/" data-title="the alphabet"><span class="lb">The alphabet<span class="sub">44 letters, the vowels and the tone marks</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-video-lessons/" data-title="video lessons"><span class="lb">Video lessons</span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-top-words/" data-title="top words"><span class="lb">Top Words</span></a>
@@ -326,6 +342,7 @@
   <div class="rom"><span class="rt t-low">sà</span>-<span class="rt t-mid">bpɔɔi</span></div><div class="tone" title="tone: low-mid"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: low-mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-low" x="0" class="tc t-low"><title>low tone — syllable 1 of 2</title></use><use href="#tc-mid" x="126" class="tc t-mid"><title>mid tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-low">low</span>-<span class="tc t-mid">mid</span></span></div><div class="mouthbox" data-mouth="s a|bp ɔɔ y"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">spoiler / spoil</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005168.mp3" aria-label="Play สปอยล์">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005168_slow.mp3" aria-label="Play สปอยล์ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="partn"><div class="k sec-h">Goes with</div><div class="prow"><span class="pk">Phrases</span><span><a href="https://thai.inaflash.cards/word/05170-don-t-spoil-it/"><span lang="th">อย่าสปอยล์</span> <span class="prm">yàa-sà-bpɔɔi</span> <span class="pmn">don&#x27;t spoil it</span></a> · <a href="https://thai.inaflash.cards/word/05169-can-i-spoil-it/"><span lang="th">สปอยล์ได้ไหม</span> <span class="prm">sà-bpɔɔi-dâai-mǎi</span> <span class="pmn">can I spoil it?</span></a></span></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05168-spoiler/">Word page for สปอยล์ →</a></div>
 </article>
 <article class="card" data-img="" data-alt="can I spoil it? — สปอยล์ได้ไหม" data-wid="TH_005169" data-ch="🤫" data-vis="1">
@@ -342,6 +359,7 @@
   <div class="rom"><span class="rt t-low">yàa</span>-<span class="rt t-low">sà</span>-<span class="rt t-mid">bpɔɔi</span></div><div class="tone" title="tone: low-low-mid"><svg class="tmark" viewBox="0 0 352 60" role="img" aria-label="tone: low-low-mid" preserveAspectRatio="xMinYMid meet"><use href="#tc-low" x="0" class="tc t-low"><title>low tone — syllable 1 of 3</title></use><use href="#tc-low" x="126" class="tc t-low"><title>low tone — syllable 2 of 3</title></use><use href="#tc-mid" x="252" class="tc t-mid"><title>mid tone — syllable 3 of 3</title></use></svg><span class="tname"><span class="tc t-low">low</span>-<span class="tc t-low">low</span>-<span class="tc t-mid">mid</span></span></div><div class="mouthbox" data-mouth="y aa|s a|bp ɔɔ y"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">don&#x27;t spoil it</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005170.mp3" aria-label="Play อย่าสปอยล์">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005170_slow.mp3" aria-label="Play อย่าสปอยล์ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="partn"><div class="k sec-h">Goes with</div><div class="prow"><span class="pk">Phrases</span><span><a href="https://thai.inaflash.cards/word/05253-don-t-spoil-it/"><span lang="th">อย่าสปอยล์นะ</span> <span class="prm">yàa-sà-bpɔɔi-ná</span> <span class="pmn">don&#x27;t spoil it</span></a></span></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05170-don-t-spoil-it/">Word page for อย่าสปอยล์ →</a></div>
 </article>
 <article class="card" data-img="" data-alt="already know the ending — รู้ตอนจบแล้ว" data-wid="TH_005171" data-ch="💡" data-vis="1">
@@ -358,6 +376,7 @@
   <div class="rom"><span class="rt t-mid">yang</span>-<span class="rt t-falling">mâi</span>-<span class="rt t-high">rúu</span></div><div class="tone" title="tone: mid-falling-high"><svg class="tmark" viewBox="0 0 352 60" role="img" aria-label="tone: mid-falling-high" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone — syllable 1 of 3</title></use><use href="#tc-falling" x="126" class="tc t-falling"><title>falling tone — syllable 2 of 3</title></use><use href="#tc-high" x="252" class="tc t-high"><title>high tone — syllable 3 of 3</title></use></svg><span class="tname"><span class="tc t-mid">mid</span>-<span class="tc t-falling">falling</span>-<span class="tc t-high">high</span></span></div><div class="mouthbox" data-mouth="y a ng|m a y|r uu"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">don&#x27;t know yet</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005172.mp3" aria-label="Play ยังไม่รู้">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005172_slow.mp3" aria-label="Play ยังไม่รู้ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="partn"><div class="k sec-h">Goes with</div><div class="prow"><span class="pk">Phrases</span><span><a href="https://thai.inaflash.cards/word/06206-don-t-schedule-it-yet/"><span lang="th">อย่าเพิ่งนัดเลย ยังไม่รู้วันว่าง</span> <span class="prm">yàa phə̂ng nát ləəi yang mâi rúu wan wâang</span> <span class="pmn">don&#x27;t schedule it yet</span></a></span></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05172-don-t-know-yet/">Word page for ยังไม่รู้ →</a></div>
 </article>
 <article class="card" data-img="" data-alt="the answer has been revealed — เฉลยแล้ว" data-wid="TH_005173" data-ch="💡" data-vis="1">
@@ -371,7 +390,7 @@
 <article class="card" data-img="" data-alt="can guess it — เดาได้" data-wid="TH_005174" data-ch="💡" data-vis="1">
   <div class="vis" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="altvis" role="img" aria-label="visual cue for เดาได้"><rect width="1000" height="1000" rx="35" fill="var(--vis-bg,#fbfcfd)"/><text x="500.0" y="425.0" font-size="236.2" text-anchor="middle" dominant-baseline="central" font-family='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla","EmojiOne Color",sans-serif'>👤+💡</text></svg></div>
   <div class="throw"><div class="th" lang="th">เดาได้</div></div>
-  <div class="rom"><span class="rt t-mid">dao</span>-<span class="rt t-falling">dâai</span></div><div class="tone" title="tone: mid-falling"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: mid-falling" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone — syllable 1 of 2</title></use><use href="#tc-falling" x="126" class="tc t-falling"><title>falling tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-mid">mid</span>-<span class="tc t-falling">falling</span></span></div><div class="mouthbox" data-mouth="d a w|d aa y"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
+  <div class="rom"><span class="rt t-mid">dao</span>-<span class="rt t-falling">dâi</span></div><div class="tone" title="tone: mid-falling"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: mid-falling" preserveAspectRatio="xMinYMid meet"><use href="#tc-mid" x="0" class="tc t-mid"><title>mid tone — syllable 1 of 2</title></use><use href="#tc-falling" x="126" class="tc t-falling"><title>falling tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-mid">mid</span>-<span class="tc t-falling">falling</span></span></div><div class="mouthbox" data-mouth="d a w|d a y"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">can guess it</div>
   <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005174.mp3" aria-label="Play เดาได้">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_005174_slow.mp3" aria-label="Play เดาได้ slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05174-can-guess-it/">Word page for เดาได้ →</a></div>
@@ -401,9 +420,9 @@
   <div class="wpl"><a href="https://thai.inaflash.cards/word/05177-don-t-tell-anyone/">Word page for ห้ามบอก →</a></div>
 </article>
     <details class="aboutlesson" id="about-lesson"><summary><span class="ai" aria-hidden="true">ⓘ</span> About this lesson</summary><h2>Spoilers &amp; Secrets in Thai: 10 words with audio</h2><p>This lesson teaches 10 Thai words for spoilers &amp; secrets in the Thai TV &amp; Entertainment part of the course, starting with สปอยล์ (spoiler / spoil), สปอยล์ได้ไหม (can I spoil it?), อย่าสปอยล์ (don&#x27;t spoil it), รู้ตอนจบแล้ว (already know the ending). Each word is shown in Thai script with tone colours, romanization and its English meaning, and you can hear it spoken at normal and slow speed.</p><p>Go through the cards at your own pace, then take the quiz to check what stuck.</p></details>
-    <dl class="vocab seo"><h2>Vocabulary (10 words)</h2><div><dt lang="th">สปอยล์ <span class="rom">sà-bpɔɔi</span></dt><dd>spoiler / spoil</dd></div><div><dt lang="th">สปอยล์ได้ไหม <span class="rom">sà-bpɔɔi-dâai-mǎi</span></dt><dd>can I spoil it?</dd></div><div><dt lang="th">อย่าสปอยล์ <span class="rom">yàa-sà-bpɔɔi</span></dt><dd>don&#x27;t spoil it</dd></div><div><dt lang="th">รู้ตอนจบแล้ว <span class="rom">rúu-dtɔɔn-jòp-lɛ́ɛo</span></dt><dd>already know the ending</dd></div><div><dt lang="th">ยังไม่รู้ <span class="rom">yang-mâi-rúu</span></dt><dd>don&#x27;t know yet</dd></div><div><dt lang="th">เฉลยแล้ว <span class="rom">chà-lə̌əi-lɛ́ɛo</span></dt><dd>the answer has been revealed</dd></div><div><dt lang="th">เดาได้ <span class="rom">dao-dâai</span></dt><dd>can guess it</dd></div><div><dt lang="th">เดาไม่ถูก <span class="rom">dao-mâi-thùuk</span></dt><dd>guessed wrong</dd></div><div><dt lang="th">ไม่คิดว่าจะเป็นแบบนี้ <span class="rom">mâi-khít-wâa-jà-bpen-bɛ̀ɛp-níi</span></dt><dd>I didn&#x27;t think it would be like this</dd></div><div><dt lang="th">ห้ามบอก <span class="rom">hâam-bɔ̀ɔk</span></dt><dd>don&#x27;t tell anyone</dd></div></dl>
+    <dl class="vocab seo"><h2>Vocabulary (10 words)</h2><div><dt lang="th">สปอยล์ <span class="rom">sà-bpɔɔi</span></dt><dd>spoiler / spoil</dd></div><div><dt lang="th">สปอยล์ได้ไหม <span class="rom">sà-bpɔɔi-dâai-mǎi</span></dt><dd>can I spoil it?</dd></div><div><dt lang="th">อย่าสปอยล์ <span class="rom">yàa-sà-bpɔɔi</span></dt><dd>don&#x27;t spoil it</dd></div><div><dt lang="th">รู้ตอนจบแล้ว <span class="rom">rúu-dtɔɔn-jòp-lɛ́ɛo</span></dt><dd>already know the ending</dd></div><div><dt lang="th">ยังไม่รู้ <span class="rom">yang-mâi-rúu</span></dt><dd>don&#x27;t know yet</dd></div><div><dt lang="th">เฉลยแล้ว <span class="rom">chà-lə̌əi-lɛ́ɛo</span></dt><dd>the answer has been revealed</dd></div><div><dt lang="th">เดาได้ <span class="rom">dao-dâi</span></dt><dd>can guess it</dd></div><div><dt lang="th">เดาไม่ถูก <span class="rom">dao-mâi-thùuk</span></dt><dd>guessed wrong</dd></div><div><dt lang="th">ไม่คิดว่าจะเป็นแบบนี้ <span class="rom">mâi-khít-wâa-jà-bpen-bɛ̀ɛp-níi</span></dt><dd>I didn&#x27;t think it would be like this</dd></div><div><dt lang="th">ห้ามบอก <span class="rom">hâam-bɔ̀ɔk</span></dt><dd>don&#x27;t tell anyone</dd></div></dl>
   </div>
 </div>
-<script src="../shell.js?v=217f5e2e"></script>
+<script src="../shell.js?v=11bcdc3d"></script>
 <script src="../mouth.js?v=b53939cf" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Thai Vocabulary: Spoilers \u0026 Secrets","description":"Talk about spoilers, surprises, and whether someone has revealed too much. 10 Thai words with audio, including สปอยล์ (spoiler / spoil).","url":"https://thai.inaflash.cards/318-spoilers-secrets/","inLanguage":"th","educationalLevel":"intermediate","teaches":["spoiler / spoil","can I spoil it?","don't spoil it","already know the ending","don't know yet","the answer has been revealed","can guess it","guessed wrong","I didn't think it would be like this","don't tell anyone"],"isPartOf":{"@type":"Course","name":"Learn Thai with Flashcards","url":"https://thai.inaflash.cards/"},"provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn Thai with Flashcards","item":"https://thai.inaflash.cards/"},{"@type":"ListItem","position":2,"name":"Spoilers \u0026 Secrets","item":"https://thai.inaflash.cards/318-spoilers-secrets/"}]}</script></body></html>

@@ -21,7 +21,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="manifest" href="/site.webmanifest"/>
-<link rel="stylesheet" href="../style.css?v=1f410b2e"/>
+<link rel="stylesheet" href="../style.css?v=2cabc362"/>
 <script>try{if(localStorage.getItem("wb.theme")==="light")document.documentElement.classList.add("light-pre");var f=[0.85,0.925,1,1.1,1.25,1.4,1.6][parseInt(localStorage.getItem("wb.fs"),10)];if(f)document.documentElement.style.setProperty("--fs",f);}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.0.11/dexie.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="window.__noDexie=1"></script>
 </head>
@@ -60,6 +60,7 @@
   </div>
   <div class="find"><input id="find" type="search" placeholder="Search lessons or words" aria-label="Search lessons and words" autocomplete="off"/></div>
   <nav id="nav">
+    <a class="mcont mtoday" id="m-today" href="#" hidden><span class="ck">Today’s session</span><span class="ct"><span class="ctt"></span></span><span class="cs"></span></a>
     <a class="mcont" id="m-cont" href="#" hidden><span class="ck">Continue where you left off</span><span class="ct"><span class="ctt"></span><span class="ctn"></span></span><span class="cs"></span><span class="cbar" aria-hidden="true"><i></i></span></a>
     <div class="mtiles">
     <a class="item big tile" id="m-all" href="https://thai.inaflash.cards/lessons/" data-title="all lessons"><span class="lb">All lessons</span><span class="n" data-fill="all"></span></a>
@@ -246,10 +247,24 @@
       </div>
       <div class="catbox" hidden></div>
     </div>
+    <div class="catwrap" data-cat="c-thai-food-more-dishes" data-name="Thai Food — more dishes">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the lessons in Thai Food — more dishes">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/c-thai-food-more-dishes/" data-title="thai food — more dishes"><span class="lb">Thai Food — more dishes</span><span class="n" data-fill="cat:c-thai-food-more-dishes"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
     </div>
-    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="24" data-more="13">Show all 24 categories (13 more)</button>
+    </div>
+    <button type="button" class="catallbtn" id="cat-more" data-grp aria-expanded="false" aria-controls="catmore" data-all="25" data-more="14">Show all 25 categories (14 more)</button>
     </div>
     <div class="mlist" data-list="s" hidden>
+    <div class="catwrap" data-cat="s:c-crash-course" data-name="Crash Course">
+      <div class="catline">
+        <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Crash Course">+</button>
+  <a class="item cat" href="https://thai.inaflash.cards/sentences/c-crash-course/" data-title="crash course"><span class="lb">Crash Course</span><span class="n" data-fill="scat:c-crash-course"></span></a>
+      </div>
+      <div class="catbox" hidden></div>
+    </div>
     <div class="catwrap" data-cat="s:c-support-words" data-name="Support Words">
       <div class="catline">
         <button type="button" class="catx" aria-expanded="false" title="Show the sentence lessons in Support Words">+</button>
@@ -278,8 +293,9 @@
     <a class="item also" id="m-prob" href="https://thai.inaflash.cards/problems/" data-title="problem words"><span class="lb">Problem words<span class="sub">the ones you are working on</span></span><span class="n" data-fill="prob"></span></a>
     <a class="item also" href="https://thai.inaflash.cards/start/" data-title="start here"><span class="lb">Start here<span class="sub">how the course works</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/words/" data-title="all words"><span class="lb">All words<span class="sub">every word, A–Z</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">3652 to read through</span></span></a>
-    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">54 pairs that differ only by tone</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/sentences/" data-title="sentences"><span class="lb">Sentences<span class="sub">4447 to read through</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/conversations/" data-title="dialogues"><span class="lb">Dialogues<span class="sub">18 short conversations, two voices</span></span></a>
+    <a class="item also" href="https://thai.inaflash.cards/tones/" data-title="tones"><span class="lb">Tones<span class="sub">74 pairs that differ only by tone</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/alphabet/" data-title="the alphabet"><span class="lb">The alphabet<span class="sub">44 letters, the vowels and the tone marks</span></span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-video-lessons/" data-title="video lessons"><span class="lb">Video lessons</span></a>
     <a class="item also" href="https://thai.inaflash.cards/c-top-words/" data-title="top words"><span class="lb">Top Words</span></a>
@@ -373,7 +389,8 @@
   <div class="throw"><div class="th" lang="th">เปลี่ยนแผน</div></div>
   <div class="rom"><span class="rt t-low">bplìan</span>-<span class="rt t-rising">phɛ̌ɛn</span></div><div class="tone" title="tone: low-rising"><svg class="tmark" viewBox="0 0 226 60" role="img" aria-label="tone: low-rising" preserveAspectRatio="xMinYMid meet"><use href="#tc-low" x="0" class="tc t-low"><title>low tone — syllable 1 of 2</title></use><use href="#tc-rising" x="126" class="tc t-rising"><title>rising tone — syllable 2 of 2</title></use></svg><span class="tname"><span class="tc t-low">low</span>-<span class="tc t-rising">rising</span></span></div><div class="mouthbox" data-mouth="bp l ia n|ph ɛɛ n"><button type="button" class="mouthbtn" aria-expanded="false">👄 Mouth &amp; tongue</button></div>
   <div class="en">change the plan</div>
-  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_002335.mp3" aria-label="Play เปลี่ยนแผน">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_002335_slow.mp3" aria-label="Play เปลี่ยนแผน slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div>
+  <div class="plays"><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_002335.mp3" aria-label="Play เปลี่ยนแผน">🔊 Say it</button><button data-play="https://pub-1a03a552b5064c9990dda34518ab71aa.r2.dev/th/audio/TH_002335_slow.mp3" aria-label="Play เปลี่ยนแผน slowly">🐢 Slowly</button></div><div class="aid empty"><div class="k">Remember it by<button type="button" class="aidedit" title="Write your own way to remember it">✎ <span>Add yours</span></button></div><div class="aidtx"></div></div><div class="ex"><div class="k sec-h">In a sentence</div><ul><li><div class="sx" lang="th">ฝนตก เปลี่ยนแผนดีกว่า</div><div class="sr"><span class="rt t-rising">fǒn</span> <span class="rt t-low">dtòk</span> <span class="rt t-low">bplìan</span> <span class="rt t-rising">phɛ̌ɛn</span> <span class="rt t-mid">dii</span> <span class="rt t-low">gwàa</span></div><div class="st">It&#x27;s raining, let&#x27;s change the plan.</div></li></ul></div>
+  <div class="partn"><div class="k sec-h">Goes with</div><div class="prow"><span class="pk">Phrases</span><span><a href="https://thai.inaflash.cards/word/04006-change-the-plan-immediately/"><span lang="th">เปลี่ยนแผนทันที</span> <span class="prm">bplìan phɛ̌ɛn than-thii</span> <span class="pmn">change the plan immediately</span></a> · <a href="https://thai.inaflash.cards/word/06163-let-us-know-if-anyone-changes-plans/"><span lang="th">ถ้าใครเปลี่ยนแผนก็บอกนะ</span> <span class="prm">thâa khrai bplìan phɛ̌ɛn gɔ̂ bɔ̀ɔk ná</span> <span class="pmn">let us know if anyone changes plans</span></a></span></div></div>
   <div class="wpl"><a href="https://thai.inaflash.cards/word/02335-change-the-plan/">Word page for เปลี่ยนแผน →</a></div>
 </article>
 <article class="card" data-img="" data-alt="let&#x27;s do it another day — เอาไว้วันหลัง" data-wid="TH_004813" data-ch="📅" data-vis="1">
@@ -404,6 +421,6 @@
     <dl class="vocab seo"><h2>Vocabulary (10 words)</h2><div><dt lang="th">วันนี้ไม่ไหว <span class="rom">wan-níi mâi-wǎi</span></dt><dd>I can&#x27;t today</dd></div><div><dt lang="th">ติดธุระ <span class="rom">dtìt thú-rá</span></dt><dd>have an errand / prior commitment</dd></div><div><dt lang="th">มีธุระ <span class="rom">mii thú-rá</span></dt><dd>have something to take care of</dd></div><div><dt lang="th">ติดงาน <span class="rom">dtìt-ngaan</span></dt><dd>tied up with work</dd></div><div><dt lang="th">ขอเลื่อนได้ไหม <span class="rom">khɔ̌ɔ lʉ̂an dâi mái</span></dt><dd>can we postpone it?</dd></div><div><dt lang="th">เลื่อนไปก่อน <span class="rom">lʉ̂an-bpai-gɔ̀ɔn</span></dt><dd>postpone it for now</dd></div><div><dt lang="th">เปลี่ยนแผน <span class="rom">bplìan-phɛ̌ɛn</span></dt><dd>change the plan</dd></div><div><dt lang="th">เอาไว้วันหลัง <span class="rom">ao-wái-wan-lǎng</span></dt><dd>let&#x27;s do it another day</dd></div><div><dt lang="th">โทษทีนะ <span class="rom">thôot-thii-ná</span></dt><dd>sorry about that</dd></div><div><dt lang="th">ไว้เจอกันใหม่ <span class="rom">wái-jəə-gan-mài</span></dt><dd>see you another time</dd></div></dl>
   </div>
 </div>
-<script src="../shell.js?v=217f5e2e"></script>
+<script src="../shell.js?v=11bcdc3d"></script>
 <script src="../mouth.js?v=b53939cf" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Thai Vocabulary: Cancelling \u0026 Changing Plans","description":"Cancel, postpone, reschedule, and explain changes to friends. 10 Thai words with audio, including วันนี้ไม่ไหว (I can't today). Free flashcards and a quiz.","url":"https://thai.inaflash.cards/245-cancelling-changing-plans/","inLanguage":"th","educationalLevel":"elementary","teaches":["I can't today","have an errand / prior commitment","have something to take care of","tied up with work","can we postpone it?","postpone it for now","change the plan","let's do it another day","sorry about that","see you another time"],"isPartOf":{"@type":"Course","name":"Learn Thai with Flashcards","url":"https://thai.inaflash.cards/"},"provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn Thai with Flashcards","item":"https://thai.inaflash.cards/"},{"@type":"ListItem","position":2,"name":"Cancelling \u0026 Changing Plans","item":"https://thai.inaflash.cards/245-cancelling-changing-plans/"}]}</script></body></html>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Thai Vocabulary: Cancelling \u0026 Changing Plans","description":"Cancel, postpone, reschedule, and explain changes to friends. 10 Thai words with audio, including วันนี้ไม่ไหว (I can't today). Free flashcards and a quiz.","url":"https://thai.inaflash.cards/245-cancelling-changing-plans/","inLanguage":"th","educationalLevel":"intermediate","teaches":["I can't today","have an errand / prior commitment","have something to take care of","tied up with work","can we postpone it?","postpone it for now","change the plan","let's do it another day","sorry about that","see you another time"],"isPartOf":{"@type":"Course","name":"Learn Thai with Flashcards","url":"https://thai.inaflash.cards/"},"provider":{"@type":"Organization","name":"inaflash.cards","url":"https://inaflash.cards"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Learn Thai with Flashcards","item":"https://thai.inaflash.cards/"},{"@type":"ListItem","position":2,"name":"Cancelling \u0026 Changing Plans","item":"https://thai.inaflash.cards/245-cancelling-changing-plans/"}]}</script></body></html>
