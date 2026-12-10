@@ -2870,7 +2870,9 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   if(d.snd&&d.mean)k.push('say');
   // a lesson made from a video: the word as it was said in it (audit, 9 Dec
   // 2026, "real listening"), when this card knows its moment
-  if(document.body.dataset.yt&&card.dataset.at&&!d.isS&&cards.length>2)k.push('clip');
+  // or a moment someone found in another video and accepted (the Clip
+  // Finder, WordBase): the card names that video itself, in data-v
+  if((document.body.dataset.yt||card.dataset.v)&&card.dataset.at&&!d.isS&&cards.length>2)k.push('clip');
   return k;
  }
  var KWEIGHT={meaning:3,thai:2,listen:2,rom:1,tone:1,gap:2,order:1,say:1,clip:2};
@@ -3031,11 +3033,25 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    s.typeThai=gw;s.after=sg;
   }else if(kind==='clip'){
    var cAt=parseInt(card.dataset.at,10),cEnd=parseInt(card.dataset.end||'0',10)||(cAt+1800);
+   // A clip from the lesson's own video plays in its pane; one from any
+   // other video plays right here, in a small player of its own, cut to the
+   // moment by YouTube's start and end (whole seconds, so a second either
+   // side is what the padding is anyway).
+   var cV=card.dataset.v||'',cOwn=!cV||cV===document.body.dataset.yt;
    s.face=function(el){
     el.innerHTML='<div class="qear" aria-hidden="true">\uD83C\uDFAC</div>'
      +'<div class="qplays"><button type="button" class="qplay qclip">\u25B6 Play the clip</button></div>'
+     +(cOwn?'':'<div class="qclipbox"></div>')
      +'<div class="qclipnote">The real video, a second either side of the word.</div>';
-    var go=function(){if(window.wbClip)window.wbClip(cAt,cEnd);};
+    var go=cOwn?function(){if(window.wbClip)window.wbClip(cAt,cEnd);}:function(){
+     var box=el.querySelector('.qclipbox');if(!box)return;
+     var f=document.createElement('iframe');
+     f.className='qclipframe';f.setAttribute('allow','autoplay; encrypted-media');
+     f.setAttribute('title','The clip');
+     f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(cV)
+      +'?start='+Math.max(0,Math.floor((cAt-1000)/1000))+'&end='+Math.ceil((cEnd+1000)/1000)
+      +'&autoplay=1&rel=0&playsinline=1&modestbranding=1&_='+Date.now();
+     box.innerHTML='';box.appendChild(f);};
     el.querySelector('.qclip').onclick=go;
     setTimeout(go,200);
    };

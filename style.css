@@ -2582,3 +2582,8 @@ body:not(.mode-info) .hello{display:none}
 /* Today's session (audit plan item 5) */
 .menu .mcont.mtoday{border-color:var(--accent,#4d8dff)}
 .menu .mcont.mtoday .ck{color:var(--accent,#4d8dff)}
+
+/* "Hear it in the real clip" from a video other than the lesson's own: a small
+   player inside the question (the Clip Finder, WordBase) */
+.qclipbox { display: flex; justify-content: center; margin: 8px 0; }
+.qclipframe { width: min(420px, 100%); aspect-ratio: 16/9; border: 0; border-radius: 10px; background: #000; }
