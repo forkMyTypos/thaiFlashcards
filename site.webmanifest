@@ -1,6 +1,6 @@
 {
- "name": "Learn Thai with Flashcards",
- "short_name": "Learn Thai with Flashcar",
+ "name": "Thai.inaflash",
+ "short_name": "Thai.inaflash",
  "start_url": "/",
  "display": "standalone",
  "background_color": "#10131f",
