@@ -730,6 +730,23 @@
  // ---- a card made from a saved word, for pages that are not its lesson:
  // the Problem words page, and the problem words mixed into other quizzes
  function probCard(x){
+  // The lesson's own card, when the list brought it (see fullCards): every
+  // detail the lesson shows — tone, Remember it by, main use, sentences,
+  // Mouth & tongue — not the short version below.
+  if(x.html){
+   var tp=document.createElement('template');tp.innerHTML=x.html;
+   var full=tp.content.querySelector('article.card');
+   if(full){
+    full=document.importNode(full,true);
+    full.classList.add('pw');
+    if(x.lesson)full.dataset.lesson=x.lesson;
+    if(x.lesson){var ff=document.createElement('div');ff.className='pfrom';
+     ff.appendChild(document.createTextNode('From '));
+     var fl=document.createElement('a');fl.href=(document.body.dataset.root||'..')+'/'+x.lesson+'/';
+     fl.textContent=(x.title||x.lesson).replace(/ in Thai:.*$/,'');ff.appendChild(fl);full.appendChild(ff);}
+    return full;
+   }
+  }
   var a=document.createElement('article');
   a.className='card pw';
   a.dataset.wid=x.id||'';a.dataset.img=x.img||'';a.dataset.alt=(x.mean||'')+' — '+(x.word||'');
@@ -753,6 +770,89 @@
  }
  function readProblems(){try{var v=JSON.parse(localStorage.getItem('wb.problems')||'[]');
   return Object.prototype.toString.call(v)==='[object Array]'?v:[];}catch(e){return [];}}
+ // ---- the whole card, not a summary of it
+ //
+ // Dan: "When i click on my session, I seem to lose all the details in read
+ // mode." Today's session, Review and a section's Study all open the Problem
+ // words page with a list of words, and probCard used to rebuild each card
+ // from that list: the word, its romanization, the meaning and the sounds.
+ // Everything else the lesson shows was left behind. So before going there,
+ // each word's own card is copied from its lesson page and travels with it
+ // (x.html). One copy of the card markup — the lesson's — rather than a
+ // second renderer here that would fall behind every time the card grows.
+ //
+ // A lesson that cannot be fetched (offline, slow) just leaves its words on
+ // the short card, and `wait` caps how long anyone stands at the menu.
+ var SENTS_KEPT=10;
+ function fullCards(list,wait){
+  var by={},order=[];
+  list.forEach(function(x){if(!x||x.html||!x.lesson)return;
+   if(!by[x.lesson]){by[x.lesson]=[];order.push(x.lesson);}by[x.lesson].push(x);});
+  if(!order.length)return Promise.resolve(list);
+  function one(lesson){
+   var url;try{url=new URL((base()||'.')+'/'+lesson+'/',location.href).href;}catch(e){return Promise.resolve();}
+   return fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){
+    var d=new DOMParser().parseFromString(h,'text/html'),byId={},byWord={};
+    [].forEach.call(d.querySelectorAll('article.card'),function(a){
+     var id=a.getAttribute('data-wid')||'',alt=a.getAttribute('data-alt')||'',cut=alt.lastIndexOf(' \u2014 ');
+     if(id&&!byId[id])byId[id]=a;
+     if(cut>=0){var w=alt.slice(cut+3).trim();if(w&&!byWord[w])byWord[w]=a;}
+    });
+    by[lesson].forEach(function(x){
+     var a=(x.id&&byId[x.id])||byWord[x.word];if(!a)return;
+     var c=a.cloneNode(true);
+     // its moment in the lesson's video means nothing on a page with no video
+     ['data-at','data-end','data-v'].forEach(function(k){c.removeAttribute(k);});
+     c.removeAttribute('hidden');
+     // A word's sentence slider carries every sentence it is in — 30 or 40
+     // for a common word, most of a card's 60KB. A study list holds dozens
+     // of cards in sessionStorage, so it keeps the first SENTS_KEPT.
+     [].forEach.call(c.querySelectorAll('.sents'),function(bx){
+      var live=bx.querySelectorAll('.sent').length,kept=live;
+      [].forEach.call(bx.querySelectorAll('template.smore'),function(t){
+       [].forEach.call(t.content.querySelectorAll('.sent'),function(st){
+        if(kept>=SENTS_KEPT)st.remove();else kept++;});
+       if(!t.content.querySelector('.sent'))t.remove();
+      });
+      bx.setAttribute('data-n',String(kept));
+      var sc=bx.querySelector('.scount');if(sc)sc.textContent='1 / '+kept;
+      if(kept<2)[].forEach.call(bx.querySelectorAll('[data-sdir]'),function(b){b.hidden=true;});
+     });
+     // addresses the lesson page wrote relative to itself
+     var fix=function(el){['href','src','data-play','data-img','poster'].forEach(function(k){
+      var v=el.getAttribute&&el.getAttribute(k);
+      if(!v||/^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#)/i.test(v))return;
+      try{el.setAttribute(k,new URL(v,url).href);}catch(e){}
+     });};
+     fix(c);[].forEach.call(c.querySelectorAll('*'),fix);
+     [].forEach.call(c.querySelectorAll('template'),function(t){
+      [].forEach.call(t.content.querySelectorAll('*'),fix);});
+     x.html=c.outerHTML;
+    });
+   }).catch(function(){});
+  }
+  var work=new Promise(function(fin){
+   var at=0,done=0;
+   function next(){
+    if(at>=order.length)return;
+    one(order[at++]).then(function(){done++;if(done>=order.length)fin();else next();});
+   }
+   for(var k=0;k<4;k++)next();
+  });
+  return Promise.race([work,new Promise(function(r){setTimeout(r,wait||8000);})])
+   .then(function(){return list;});
+ }
+ // Store a study list; if the full cards make it too big for this browser,
+ // drop them from the end of the list until it fits (those words keep the
+ // short card). Returns false only when even the bare list will not fit.
+ function stashList(key,obj,list){
+  for(;;){
+   try{sessionStorage.setItem(key,JSON.stringify(obj));return true;}catch(e){}
+   var withHtml=list.filter(function(x){return x&&x.html;});
+   if(!withHtml.length)return false;
+   withHtml.slice(Math.floor(withHtml.length/2)).forEach(function(x){delete x.html;});
+  }
+ }
  // ---- Review · N due: the words whose review day has come, from every lesson
  // studied, as one quiz. The Problem words page does the work: it is already a
  // lesson whose cards are made from a list, and its quiz modes are the site's
@@ -776,9 +876,19 @@
   // the list is made here, from this page's engine, so the review page can
   // draw it at once; without one it makes its own and reloads
   var eng=Learn.engine();
-  try{if(eng)sessionStorage.setItem('wb.review',JSON.stringify(reviewList(eng)));
-   else sessionStorage.removeItem('wb.review');}catch(x){}
-  if(REVIEW){e.preventDefault();location.reload();}
+  if(!eng){try{sessionStorage.removeItem('wb.review');}catch(x){}
+   if(REVIEW){e.preventDefault();location.reload();}return;}
+  var list=reviewList(eng);
+  try{sessionStorage.setItem('wb.review',JSON.stringify(list));}catch(x){}
+  // a new tab or window gets the short cards rather than a click that waits
+  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey){if(REVIEW)e.preventDefault();return;}
+  e.preventDefault();
+  if(a.dataset.busy)return;a.dataset.busy='1';a.setAttribute('aria-busy','true');
+  fullCards(list,6000).then(function(){
+   stashList('wb.review',list,list);
+   delete a.dataset.busy;a.removeAttribute('aria-busy');
+   if(REVIEW)location.reload();else location.href=a.href;
+  });
  });
  // Dan: "The problem list is a list you can add problems words to, you can
  // then study through these words." The page is built like a lesson, so it
@@ -816,8 +926,10 @@
      // (later: the engine is set up further down this script)
      setTimeout(function(){Learn.ready.then(function(eng){
       if(!eng)return;
-      try{sessionStorage.setItem('wb.review',JSON.stringify(reviewList(eng)));}catch(x){return;}
-      location.reload();
+      var rl=reviewList(eng);
+      fullCards(rl,6000).then(function(){
+       if(stashList('wb.review',rl,rl))location.reload();
+      });
      });},0);
      list=[];
     }else list=snap;
@@ -4512,13 +4624,16 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   if(today)today.addEventListener('click',function(e){
    e.preventDefault();
    var eng=Learn.engine();if(!eng)return;
+   if(today.dataset.busy)return;today.dataset.busy='1';
    var list=reviewList(eng).slice(0,TODAY_DUE),seen={},nf=nextLesson(eng);
    list.forEach(function(x){seen[x.id]=1;});
    var go=function(){
     if(!list.length){location.href=base()+'/problems/#review';return;}
-    try{sessionStorage.setItem('wb.section',JSON.stringify({id:'today',name:'Today\u2019s session',mode:'card',list:list}));}
-    catch(x){}
-    location.href=base()+'/problems/#section';
+    today.querySelector('.cs').textContent='Getting the cards\u2026';
+    fullCards(list).then(function(){
+     stashList('wb.section',{id:'today',name:'Today\u2019s session',mode:'card',list:list},list);
+     location.href=base()+'/problems/#section';
+    });
    };
    if(!nf){go();return;}
    today.querySelector('.cs').textContent='Getting the new words\u2026';
@@ -5205,9 +5320,12 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
        busy=false;
        if(!list.length){stat.textContent='No words could be read from those lessons. Are you online?';count();return;}
        for(var i=list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=list[i];list[i]=list[j];list[j]=t;}
-       try{sessionStorage.setItem('wb.section',JSON.stringify({id:s.id,name:s.name,mode:mode,list:list}));}
-       catch(e){stat.textContent='That is too many words to study at once in this browser — tick fewer.';count();return;}
-       location.href=base()+'/problems/#section';
+       stat.textContent='Getting the cards…';
+       fullCards(list,15000).then(function(){
+        if(!stashList('wb.section',{id:s.id,name:s.name,mode:mode,list:list},list)){
+         stat.textContent='That is too many words to study at once in this browser — tick fewer.';count();return;}
+        location.href=base()+'/problems/#section';
+       });
       });
     }
     var go1=btn(row,'🃏 Flashcards',function(){go('card');},'cbtn primary');
