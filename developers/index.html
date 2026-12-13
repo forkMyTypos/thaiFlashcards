@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Thai.inaflash — for developers and AI agents</title>
+<meta name="description" content="The public JSON files of the inaflash language courses: what they are and how to read them."/>
+<link rel="service-desc" href="https://thai.inaflash.cards/openapi.json" type="application/vnd.oai.openapi+json"/>
+<style>body{font:16px/1.55 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1d2230}code,pre{font:14px ui-monospace,monospace}pre{background:#f3f4f7;padding:.8rem;overflow:auto}a{color:#2456c9}</style>
+</head>
+<body>
+<main>
+<h1>Thai.inaflash: for developers and AI agents</h1>
+<p>Everything here is a static file: public, read-only, no key and no account. Every file allows cross-origin requests, so a web page can fetch it too. There is nothing to sign up for and nothing that writes.</p>
+<ul>
+<li>OpenAPI description: <a href="https://thai.inaflash.cards/openapi.json"><code>https://thai.inaflash.cards/openapi.json</code></a></li>
+<li>API catalog: <a href="https://thai.inaflash.cards/.well-known/api-catalog"><code>https://thai.inaflash.cards/.well-known/api-catalog</code></a></li>
+<li>Agent skills: <a href="https://thai.inaflash.cards/.well-known/agent-skills/index.json"><code>https://thai.inaflash.cards/.well-known/agent-skills/index.json</code></a></li>
+<li>Access: <a href="https://thai.inaflash.cards/auth.md"><code>https://thai.inaflash.cards/auth.md</code></a></li>
+<li>Any page as markdown: request it with <code>Accept: text/markdown</code>, or fetch the <code>index.md</code> beside its <code>index.html</code>.</li>
+</ul>
+<h2>Thai: <a href="https://thai.inaflash.cards/">thai.inaflash.cards</a></h2>
+<ul>
+<li><code>GET https://thai.inaflash.cards/search.json</code> — every lesson: folder, title, number, category, and its words for matching</li>
+<li><code>GET https://thai.inaflash.cards/&lt;lesson&gt;/words.json</code> — one lesson&#x27;s words, with recordings, pictures and sentences</li>
+<li><code>GET https://thai.inaflash.cards/data/th/cards.json</code> — the whole word list (several MB)</li>
+<li><code>GET https://thai.inaflash.cards/data/th/manifest.json</code> — what the word list is</li>
+<li><code>GET https://thai.inaflash.cards/data/th/lessons.json</code> — lessons as word and sentence ids</li>
+<li><code>GET https://thai.inaflash.cards/sitemap.xml</code> — every page</li>
+</ul>
+<h2>Example</h2>
+<pre>curl -s https://thai.inaflash.cards/search.json
+curl -s https://thai.inaflash.cards/&lt;folder from search.json&gt;/words.json
+curl -s -H 'Accept: text/markdown' https://thai.inaflash.cards/</pre>
+</main>
+</body>
+</html>

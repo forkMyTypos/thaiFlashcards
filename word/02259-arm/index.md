@@ -1,0 +1,37 @@
+> แขน (khɛ̌ɛn) is Thai for “arm”. Pronunciation, tone and audio, with 1 example sentence. Taught in the lesson “Emergencies”.
+
+Source: https://thai.inaflash.cards/word/02259-arm/
+
+# แขน
+
+khɛ̌ɛn
+
+rising tone
+
+arm
+
+[Study it as flashcards](https://thai.inaflash.cards/477-emergencies/)
+
+## In a sentence
+
+- แขนผมเจ็บ
+
+  khɛ̌ɛn phǒm jèp
+
+  My arm hurts.
+
+## Learn it in
+
+- [Emergencies](https://thai.inaflash.cards/477-emergencies/)
+- [Body](https://thai.inaflash.cards/25-body/)
+
+## Words from the same lesson
+
+- [ฉุกเฉิน chùk-chə̌ən emergency](https://thai.inaflash.cards/word/00674-emergency/)
+- [อุบัติเหตุ ù-bàt-tì-hèet accident](https://thai.inaflash.cards/word/04911-accident/)
+- [รถพยาบาล rót-phá-yaa-baan ambulance](https://thai.inaflash.cards/word/06308-ambulance/)
+- [ดับเพลิง dàp-phləəng fire brigade](https://thai.inaflash.cards/word/06309-fire-brigade/)
+- [ไฟไหม้ fai-mâi fire](https://thai.inaflash.cards/word/04912-fire/)
+- [เลือด lʉ̂at blood](https://thai.inaflash.cards/word/06310-blood/)
+- [หายใจ hǎai-jai breathe](https://thai.inaflash.cards/word/06311-breathe/)
+- [หมดสติ mòt-sà-dtì unconscious](https://thai.inaflash.cards/word/06312-unconscious/)

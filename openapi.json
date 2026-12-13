@@ -1,0 +1,458 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Thai.inaflash",
+  "version": "1",
+  "description": "Static, public, read-only JSON files published with each inaflash language course. No key, no account, no rate limit beyond the host's own; every file allows cross-origin requests. Pages can also be read as markdown: send `Accept: text/markdown`."
+ },
+ "servers": [
+  {
+   "url": "https://thai.inaflash.cards",
+   "description": "Thai course"
+  }
+ ],
+ "paths": {
+  "/search.json": {
+   "get": {
+    "operationId": "listLessons",
+    "summary": "Every lesson, with the words it teaches",
+    "description": "The site's whole course in one file: each lesson's folder, title, number and category, and its words as one lower-case string (script, romanization, meaning) for matching. `sentences` lists the sentence lessons.",
+    "responses": {
+     "200": {
+      "description": "The lesson index.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "lessons": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "folder": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "n": {
+              "type": "integer",
+              "description": "Lesson number."
+             },
+             "cat": {
+              "type": "string",
+              "description": "Category folder."
+             },
+             "w": {
+              "type": "integer",
+              "description": "Word count."
+             },
+             "words": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "sentences": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found."
+     }
+    }
+   }
+  },
+  "/{lesson}/words.json": {
+   "get": {
+    "operationId": "getLessonWords",
+    "summary": "One lesson's words",
+    "description": "Every word in the lesson with its romanization, meaning, tone, recordings, picture and example sentences. The lesson's page is at /{lesson}/.",
+    "parameters": [
+     {
+      "name": "lesson",
+      "in": "path",
+      "required": true,
+      "description": "A lesson's folder, as `folder` in search.json (e.g. 03-lesson-1-i-like-i-want).",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The lesson's words.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "format": {
+           "const": "wb-words"
+          },
+          "version": {
+           "type": "integer"
+          },
+          "lesson": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "language": {
+           "type": "string"
+          },
+          "words": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string",
+              "description": "Stable word id, e.g. TH_000841."
+             },
+             "th": {
+              "type": "string",
+              "description": "The word in the language's own script. The key is `th` on every language's site."
+             },
+             "rom": {
+              "type": "string",
+              "description": "Romanization."
+             },
+             "en": {
+              "type": "string",
+              "description": "English meaning(s)."
+             },
+             "pos": {
+              "type": "string",
+              "description": "Part of speech."
+             },
+             "tone": {
+              "type": "string",
+              "description": "Tone pattern (Thai only)."
+             },
+             "audio": {
+              "type": "string",
+              "description": "MP3 of the word."
+             },
+             "slow": {
+              "type": "string",
+              "description": "MP3 of the word said slowly."
+             },
+             "img": {
+              "type": "string",
+              "description": "Picture of the word."
+             },
+             "ch": {
+              "type": "string",
+              "description": "Emoji."
+             },
+             "hook": {
+              "type": "string",
+              "description": "Sound-alike memory hook."
+             },
+             "sents": {
+              "type": "array",
+              "description": "Up to four example sentences.",
+              "items": {
+               "type": "object",
+               "properties": {
+                "th": {
+                 "type": "string"
+                },
+                "rom": {
+                 "type": "string"
+                },
+                "en": {
+                 "type": "string"
+                },
+                "audio": {
+                 "type": "string"
+                }
+               }
+              }
+             }
+            },
+            "required": [
+             "id",
+             "th"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found."
+     }
+    }
+   }
+  },
+  "/data/{code}/cards.json": {
+   "get": {
+    "operationId": "listCards",
+    "summary": "Every word in the language's word list",
+    "description": "The full word list behind the flashcard app (several MB): one object per word, with meanings, romanization, IPA, tone, sentences, pictures and recordings. Fetch once and search locally.",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "description": "Language code: th on thai.inaflash.cards.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "th"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "All words.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string",
+            "description": "Stable word id, e.g. TH_000001."
+           },
+           "seq": {
+            "type": "integer"
+           },
+           "rank": {
+            "type": [
+             "integer",
+             "null"
+            ],
+            "description": "Frequency rank."
+           },
+           "word": {
+            "type": "string",
+            "description": "The word in the language's own script."
+           },
+           "romanization": {
+            "type": "string"
+           },
+           "ipa": {
+            "type": "string"
+           },
+           "part_of_speech": {
+            "type": "string"
+           },
+           "meanings": {
+            "type": "string",
+            "description": "English meanings, comma separated."
+           },
+           "tone": {
+            "type": "string"
+           },
+           "level": {
+            "type": "string"
+           },
+           "emoji": {
+            "type": "string"
+           },
+           "examples": {
+            "type": "string"
+           },
+           "example_translation": {
+            "type": "string"
+           },
+           "sentences": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "id": {
+               "type": "string"
+              },
+              "text": {
+               "type": "string"
+              },
+              "romanization": {
+               "type": "string"
+              },
+              "translation": {
+               "type": "string"
+              }
+             }
+            }
+           },
+           "lessons": {
+            "type": "array",
+            "description": "Ids of the lessons the word is in."
+           },
+           "images": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "audio": {
+            "type": "object",
+            "description": "Recordings by kind (word, slow, ...)."
+           }
+          },
+          "required": [
+           "id",
+           "word"
+          ]
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found."
+     }
+    }
+   }
+  },
+  "/data/{code}/manifest.json": {
+   "get": {
+    "operationId": "getManifest",
+    "summary": "What the word list is",
+    "description": "Language, word count, when it was generated, the fields each card has and the base address of media.",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "description": "Language code: th on thai.inaflash.cards.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "th"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The manifest.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "language": {
+           "type": "string"
+          },
+          "language_name": {
+           "type": "string"
+          },
+          "count": {
+           "type": "integer"
+          },
+          "generated_at": {
+           "type": "string"
+          },
+          "media_base": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "fields": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found."
+     }
+    }
+   }
+  },
+  "/data/{code}/lessons.json": {
+   "get": {
+    "operationId": "listLessonWordIds",
+    "summary": "Lessons as lists of word and sentence ids",
+    "description": "Each lesson's title, level and description, with the ids of its words and sentences, to join against cards.json.",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "description": "Language code: th on thai.inaflash.cards.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "th"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Lessons.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "title": {
+            "type": "string"
+           },
+           "level": {
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "words": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "sentences": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found."
+     }
+    }
+   }
+  }
+ },
+ "externalDocs": {
+  "url": "https://thai.inaflash.cards/developers/",
+  "description": "The same, for people"
+ }
+}

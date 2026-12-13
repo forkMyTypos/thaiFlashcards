@@ -1,0 +1,25 @@
+{
+ "linkset": [
+  {
+   "anchor": "https://thai.inaflash.cards/",
+   "service-desc": [
+    {
+     "href": "https://thai.inaflash.cards/openapi.json",
+     "type": "application/vnd.oai.openapi+json"
+    }
+   ],
+   "service-doc": [
+    {
+     "href": "https://thai.inaflash.cards/developers/",
+     "type": "text/html"
+    }
+   ],
+   "describedby": [
+    {
+     "href": "https://thai.inaflash.cards/sitemap.xml",
+     "type": "application/xml"
+    }
+   ]
+  }
+ ]
+}
