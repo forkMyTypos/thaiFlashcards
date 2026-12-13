@@ -1,0 +1,30 @@
+> ฉันแนะนำว่า (chǎn nɛ́-nam wâa) is Thai for “I suggest that”. Pronunciation, tone and audio, with male and female forms.
+
+Source: https://thai.inaflash.cards/word/03502-i-suggest-that/
+
+# ฉันแนะนำว่า
+
+chǎn nɛ́-nam wâa
+
+rising-high-mid-falling tone
+
+I suggest that
+
+female Said by women, and by men informally men say [**ผมแนะนำว่า**](https://thai.inaflash.cards/word/03501-i-suggest-that/) phǒm nɛ́-nam wâa
+
+[Study it as flashcards](https://thai.inaflash.cards/119-suggestions-advice/)
+
+## Learn it in
+
+- [Suggestions & Advice](https://thai.inaflash.cards/119-suggestions-advice/)
+
+## Words from the same lesson
+
+- [ลองไหม lɔɔng mái want to try?](https://thai.inaflash.cards/word/03488-want-to-try/)
+- [ลองดูไหม lɔɔng duu mái want to give it a try?](https://thai.inaflash.cards/word/03489-want-to-give-it-a-try/)
+- [ลองอันนี้ lɔɔng an-níi try this one](https://thai.inaflash.cards/word/03490-try-this-one/)
+- [น่าจะดี nâa-jà dii should be good](https://thai.inaflash.cards/word/03491-should-be-good/)
+- [น่าจะได้ nâa-jà dâi should work](https://thai.inaflash.cards/word/03492-should-work/)
+- [น่าจะดีกว่า nâa-jà dii gwàa should be better](https://thai.inaflash.cards/word/03493-should-be-better/)
+- [ควร khuan should](https://thai.inaflash.cards/word/00825-should/)
+- [ไม่ควร mâi khuan shouldn't](https://thai.inaflash.cards/word/03494-shouldn-t/)

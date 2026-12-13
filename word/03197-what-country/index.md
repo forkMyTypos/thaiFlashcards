@@ -1,0 +1,36 @@
+> ประเทศอะไร (bprà-thêet à-rai) is Thai for “what country?”. Pronunciation, tone and audio, with 1 example sentence. Taught in the lesson “Where Are You From?”.
+
+Source: https://thai.inaflash.cards/word/03197-what-country/
+
+# ประเทศอะไร
+
+bprà-thêet à-rai
+
+low-falling-low-mid tone
+
+what country?
+
+[Study it as flashcards](https://thai.inaflash.cards/100-where-are-you-from/)
+
+## In a sentence
+
+- คุณมาจากประเทศอะไรครับ
+
+  khun maa-jàak bprà-thêet à-rai khráp
+
+  Which country are you from?
+
+## Learn it in
+
+- [Where Are You From?](https://thai.inaflash.cards/100-where-are-you-from/)
+
+## Words from the same lesson
+
+- [มาจากไหน maa-jàak nǎi where are you from?](https://thai.inaflash.cards/word/03186-where-are-you-from/)
+- [มาจากประเทศไทย maa-jàak bprà-thêet-thai I'm from Thailand](https://thai.inaflash.cards/word/03192-i-m-from-thailand/)
+- [มาจากกรุงเทพฯ maa-jàak grung-thêep I'm from Bangkok](https://thai.inaflash.cards/word/03193-i-m-from-bangkok/)
+- [อยู่กรุงเทพฯ yùu grung-thêep I live in Bangkok](https://thai.inaflash.cards/word/03194-i-live-in-bangkok/)
+- [อยู่ที่ไหน yùu thîi nǎi where do you live](https://thai.inaflash.cards/word/03188-where-do-you-live/)
+- [บ้านอยู่ที่ไหน bâan yùu thîi nǎi where is your home?](https://thai.inaflash.cards/word/03195-where-is-your-home/)
+- [บ้านอยู่... bâan yùu... my home is...](https://thai.inaflash.cards/word/03196-my-home-is/)
+- [คนไทย khon-thai Thai person](https://thai.inaflash.cards/word/03198-thai-person/)

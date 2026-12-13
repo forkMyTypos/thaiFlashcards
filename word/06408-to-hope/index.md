@@ -1,0 +1,42 @@
+> หวัง (wǎng) is Thai for “to hope”. Pronunciation, tone and audio, with 1 example sentence. Taught in the lesson “Spoken Thai: Saying how it is”.
+
+Source: https://thai.inaflash.cards/word/06408-to-hope/
+
+# หวัง
+
+wǎng
+
+rising tone
+
+verb
+
+to hope
+
+[Study it as flashcards](https://thai.inaflash.cards/490-spoken-thai-2-saying-how-it-is/)
+
+## Goes with
+
+Phrases [ผิดหวัง phìt-wǎng disappointed](https://thai.inaflash.cards/word/01252-disappointed/)
+
+## In a sentence
+
+- หวังว่าคุณจะชอบนะ
+
+  wǎng wâa khun jà chɔ̂ɔp ná
+
+  I hope you like it.
+
+## Learn it in
+
+- [Spoken Thai 2 — Saying how it is](https://thai.inaflash.cards/490-spoken-thai-2-saying-how-it-is/)
+
+## Words from the same lesson
+
+- [อย่าง yàang like](https://thai.inaflash.cards/word/00130-like/)
+- [เหมือน mʉ̌an like](https://thai.inaflash.cards/word/01603-like/)
+- [แย่ yɛ̂ɛ bad](https://thai.inaflash.cards/word/02025-bad/)
+- [ยาก yâak difficult](https://thai.inaflash.cards/word/06365-difficult/)
+- [ง่าย ngâai easy](https://thai.inaflash.cards/word/06379-easy/)
+- [ปกติ bpòk-gà-dtì normal](https://thai.inaflash.cards/word/01784-normal/)
+- [แปลก bplɛ̀ɛk strange](https://thai.inaflash.cards/word/06418-strange/)
+- [ยุ่ง yûng busy](https://thai.inaflash.cards/word/01758-busy/)
