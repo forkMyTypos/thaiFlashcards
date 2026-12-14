@@ -792,7 +792,12 @@
   function one(lesson){
    var url;try{url=new URL((base()||'.')+'/'+lesson+'/',location.href).href;}catch(e){return Promise.resolve();}
    return fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){
-    var d=new DOMParser().parseFromString(h,'text/html'),byId={},byWord={};
+    var d=new DOMParser().parseFromString(h,'text/html');
+    // the card's other sentences are in the lesson's sents.json; bring them
+    // in before the copy so they travel with it (or not, offline)
+    return window.wbSmore.fill(d,url).catch(function(){}).then(function(){return d;});
+   }).then(function(d){
+    var byId={},byWord={};
     [].forEach.call(d.querySelectorAll('article.card'),function(a){
      var id=a.getAttribute('data-wid')||'',alt=a.getAttribute('data-alt')||'',cut=alt.lastIndexOf(' \u2014 ');
      if(id&&!byId[id])byId[id]=a;
@@ -819,7 +824,7 @@
       if(kept<2)[].forEach.call(bx.querySelectorAll('[data-sdir]'),function(b){b.hidden=true;});
      });
      // addresses the lesson page wrote relative to itself
-     var fix=function(el){['href','src','data-play','data-img','poster'].forEach(function(k){
+     var fix=function(el){['href','src','data-play','data-img','poster','data-src'].forEach(function(k){
       var v=el.getAttribute&&el.getAttribute(k);
       if(!v||/^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#)/i.test(v))return;
       try{el.setAttribute(k,new URL(v,url).href);}catch(e){}
@@ -1641,6 +1646,34 @@
  // <template class="smore"> (course.py, _sentence_slider) so a lesson does not
  // build ~700 hidden sentences before its first card shows. Brought in on the
  // first ‹ ›; sentsOf reads them without bringing them in (the quiz).
+ //
+ // On a word lesson the template is empty and says where its sentences are:
+ // data-src (the lesson's sents.json) and data-k (this card's entry in it).
+ // wbSmore.fill(scope) fetches each file once and puts the sentences into
+ // the templates, so everything below works on them as before; offline or on
+ // a missing file the card simply keeps its first sentence.
+ window.wbSmore=(function(){
+  var got={};
+  function load(url){
+   if(!got[url])got[url]=fetch(url).then(function(r){return r.ok?r.json():{};})
+    .catch(function(){delete got[url];return {};});
+   return got[url];
+  }
+  function fill(scope,base){
+   var ts=[].slice.call(scope.querySelectorAll('template.smore[data-src]'));
+   if(!ts.length)return Promise.resolve();
+   return Promise.all(ts.map(function(t){
+    var u;try{u=new URL(t.getAttribute('data-src'),base||location.href).href;}catch(e){return null;}
+    return load(u).then(function(j){
+     if(!t.hasAttribute('data-src'))return;
+     var h=j&&j[t.getAttribute('data-k')];
+     if(typeof h!=='string')return;
+     t.innerHTML=h;t.removeAttribute('data-src');t.removeAttribute('data-k');
+    });
+   }));
+  }
+  return {fill:fill,load:load};
+ })();
  function sentsIn(box){
   var t=box.querySelectorAll('template.smore');
   for(var i=0;i<t.length;i++)t[i].replaceWith(t[i].content);
@@ -1654,7 +1687,22 @@
  document.addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('.sents [data-sdir]'):null;
   if(!b)return;
-  var box=b.closest('.sents');sentsIn(box);
+  var box=b.closest('.sents');
+  if(box.querySelector('template.smore[data-src]')){
+   if(box.dataset.loading)return;
+   box.dataset.loading='1';
+   window.wbSmore.fill(box).then(function(){delete box.dataset.loading;sentStep(box,b);});
+   return;
+  }
+  sentStep(box,b);
+ });
+ // start fetching as the finger or mouse goes down, not when the click lands
+ document.addEventListener('pointerdown',function(e){
+  var b=e.target.closest?e.target.closest('.sents [data-sdir]'):null;
+  if(b)window.wbSmore.fill(b.closest('.sents'));
+ },true);
+ function sentStep(box,b){
+  sentsIn(box);
   var all=box.querySelectorAll('.sent'),i=0,n=all.length;
   if(n<2)return;
   for(var k=0;k<n;k++)if(all[k].classList.contains('on')){i=k;break;}
@@ -1662,7 +1710,7 @@
   i=(i+(+b.dataset.sdir)+n)%n;
   all[i].classList.add('on');
   var c=box.querySelector('.scount');if(c)c.textContent=(i+1)+' / '+n;
- });
+ }
 
  // "about" beside the lesson's title: what the lesson is for, in a pop-up. The
  // text is in the page all the time (#about-lesson, not shown); this only
@@ -3636,6 +3684,11 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   }
   if(mode==='card')buildCard();
   if(mode==='quiz')buildQuiz();
+  // the gap and word-order questions are made from a card's sentences, and on
+  // a word lesson all but the first are in sents.json until something asks
+  if(mode==='quiz'&&window.wbSmore&&document.querySelector('template.smore[data-src]'))
+   window.wbSmore.fill(document).then(function(){
+    [].forEach.call(document.querySelectorAll('article.card'),function(c){delete c._qd;});});
   paintEnd();
   draw();
   try{localStorage.setItem('wb.mode',mode==='quiz'&&qstyle==='listen'?'listen':mode);}catch(e){}
