@@ -2587,3 +2587,11 @@ body:not(.mode-info) .hello{display:none}
    player inside the question (the Clip Finder, WordBase) */
 .qclipbox { display: flex; justify-content: center; margin: 8px 0; }
 .qclipframe { width: min(420px, 100%); aspect-ratio: 16/9; border: 0; border-radius: 10px; background: #000; }
+
+/* My language (shell.js): the picker in the menu, and the mark on text the
+   browser translated by itself */
+.mm-lang label{display:flex;align-items:center;gap:8px;width:100%}
+.mm-lang select{margin-left:auto;max-width:55%;font:inherit;font-size:0.8125rem;background:var(--bg2,transparent);color:inherit;border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.mm-lang .mm-note{font-size:0.75rem;color:var(--text2);margin:6px 0 0 30px}
+.lt-auto{font-style:italic}
+.lt-auto::after{content:" \00b7 auto";font-size:0.7em;font-style:normal;color:var(--text2)}

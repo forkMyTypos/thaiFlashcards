@@ -6158,3 +6158,132 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
  el.appendChild(p);el.appendChild(x);
  right.insertBefore(el,right.firstChild);
 })();
+
+// My language (14 Dec 2026). English is the master copy of every course; a
+// learner who reads another language better can have the meanings and the
+// sentence translations in it. WordBase publishes meanings-<lang>.json for
+// each language whose text has been checked, and lists them in nav.json
+// ("lt"); a site with none lists none, and nothing here shows. Desktop Chrome
+// also has a built-in translator: languages not done yet can use it, and say
+// "automatic translation", since nobody has read it. It is never published,
+// so search engines never see it.
+(function(){
+ var b=document.body;if(!b)return;
+ var root=b.dataset.root||'';
+ var KEY='wb.mylang',AUTO=['th','ja','ko','zh','es','it','fr','de','pt','vi','id','ru'];
+ var NAMES={th:'ไทย',ja:'日本語',ko:'한국어',zh:'中文',es:'Español',it:'Italiano',fr:'Français',
+  de:'Deutsch',pt:'Português',vi:'Tiếng Việt',id:'Bahasa Indonesia',ru:'Русский'};
+ var LANG='en',DATA=null,STORED={},tr=null,trLang='',busy=false,pend=false;
+ function norm(t){return String(t||'').replace(/\s+/g,' ').trim();}
+ function hasTr(){return typeof self!=='undefined'&&'Translator' in self;}
+ function load(l){
+  if(!STORED[l])return Promise.resolve(null);
+  return fetch(root+'/meanings-'+l+'.json').then(function(r){if(!r.ok)throw 0;return r.json();})
+   .catch(function(){return null;});
+ }
+ function translator(l){
+  if(!hasTr())return Promise.resolve(null);
+  if(tr&&trLang===l)return Promise.resolve(tr);
+  try{
+   return self.Translator.create({sourceLanguage:'en',targetLanguage:l})
+    .then(function(t){tr=t;trLang=l;return t;}).catch(function(){return null;});
+  }catch(e){return Promise.resolve(null);}
+ }
+ // every place a meaning or a translation is printed, with the key it is
+ // published under: [element, 'w'|'s', key, card or null]
+ function targets(scope){
+  var out=[];
+  (scope.querySelectorAll?scope:document).querySelectorAll('article.card').forEach(function(c){
+   var en=c.querySelector(':scope > .en');if(!en)return;
+   var s=c.querySelector(':scope > .th.st');
+   if(s)out.push([en,'s',norm(s.textContent),c]);
+   else out.push([en,'w',c.dataset.wid||'',c]);
+  });
+  (scope.querySelectorAll?scope:document).querySelectorAll('.sx').forEach(function(x){
+   var n=x.nextElementSibling;
+   while(n&&!n.classList.contains('st')&&!n.classList.contains('sx'))n=n.nextElementSibling;
+   if(n&&n.classList.contains('st'))out.push([n,'s',norm(x.textContent),null]);
+  });
+  return out;
+ }
+ function put(el,text,auto,card){
+  if(el.dataset.ltEn!==undefined&&el.textContent===text)return;   // no change, no mutation
+  if(el.dataset.ltEn===undefined)el.dataset.ltEn=el.textContent;
+  el.textContent=text;el.classList.toggle('lt-auto',!!auto);
+  if(auto)el.title='automatic translation';else el.removeAttribute('title');
+  el.setAttribute('lang',LANG);
+  var also=card&&card.querySelector(':scope > .also');
+  if(also)also.hidden=true;           // the gloss carries every sense
+ }
+ function back(el,card){
+  if(el.dataset.ltEn===undefined)return;
+  el.textContent=el.dataset.ltEn;delete el.dataset.ltEn;
+  el.classList.remove('lt-auto');el.removeAttribute('title');el.removeAttribute('lang');
+  var also=card&&card.querySelector(':scope > .also');if(also)also.hidden=false;
+ }
+ function apply(scope){
+  var list=targets(scope||document);
+  if(LANG==='en'){list.forEach(function(t){back(t[0],t[3]);});return Promise.resolve();}
+  var miss=[];
+  list.forEach(function(t){
+   var v=DATA&&(t[1]==='w'?DATA.w[t[2]]:DATA.s[t[2]]);
+   if(v)put(t[0],v,false,t[3]);
+   else if(t[0].dataset.ltDone!==LANG)miss.push(t);
+  });
+  if(!miss.length)return Promise.resolve();
+  return translator(LANG).then(function(T){
+   if(!T)return;
+   return miss.reduce(function(p,t){return p.then(function(){
+    var src=t[0].dataset.ltEn!==undefined?t[0].dataset.ltEn:t[0].textContent;
+    if(!norm(src))return;
+    return T.translate(src).then(function(out){if(LANG===trLang){put(t[0],out,true,t[3]);t[0].dataset.ltDone=LANG;}})
+     .catch(function(){});
+   });},Promise.resolve());
+  });
+ }
+ function setLang(l){
+  LANG=l||'en';
+  try{localStorage.setItem(KEY,LANG);}catch(e){}
+  document.querySelectorAll('[data-lt-done]').forEach(function(e){delete e.dataset.ltDone;});
+  b.dataset.mylang=LANG;
+  var note=document.getElementById('mm-lang-note');
+  if(note)note.hidden=!(LANG!=='en'&&!STORED[LANG]);
+  if(LANG==='en'){DATA=null;return apply(document);}
+  return load(LANG).then(function(d){DATA=d||{w:{},s:{}};return apply(document);});
+ }
+ function picker(langs){
+  var mm=document.getElementById('mainmenu');if(!mm)return;
+  var row=document.createElement('div');row.className='mm-row mm-lang';row.id='mm-lang';
+  var lab=document.createElement('label');
+  var i=document.createElement('span');i.className='i';i.textContent='🌐';
+  var t=document.createElement('span');t.className='t';t.textContent='My language';
+  var sel=document.createElement('select');sel.id='mylang';sel.setAttribute('aria-label','My language');
+  function opt(v,txt){var o=document.createElement('option');o.value=v;o.textContent=txt;sel.appendChild(o);}
+  opt('en','English');
+  langs.forEach(function(l){opt(l.code,l.native||NAMES[l.code]||l.code);});
+  if(hasTr())AUTO.forEach(function(c){if(!STORED[c])opt(c,(NAMES[c]||c)+' — automatic');});
+  lab.appendChild(i);lab.appendChild(t);lab.appendChild(sel);row.appendChild(lab);
+  var note=document.createElement('div');note.id='mm-lang-note';note.className='mm-note';
+  note.textContent='Automatic translation: made in your browser, not checked by anyone yet.';
+  note.hidden=true;row.appendChild(note);
+  var head=mm.querySelector('.mm-head');
+  mm.insertBefore(row,head?head.nextSibling:mm.firstChild);
+  var saved='en';try{saved=localStorage.getItem(KEY)||'en';}catch(e){}
+  if(!sel.querySelector('option[value="'+saved+'"]'))saved='en';
+  sel.value=saved;
+  sel.addEventListener('change',function(){setLang(sel.value);});
+  if(saved!=='en')setLang(saved);
+  // cards drawn later (the next sentences, a quiz, a study session)
+  if(typeof MutationObserver!=='undefined')new MutationObserver(function(){
+   if(LANG==='en')return;
+   if(busy){pend=true;return;}
+   busy=true;requestAnimationFrame(function(){apply(document).then(function(){
+    busy=false;if(pend){pend=false;apply(document);}});});
+  }).observe(b,{childList:true,subtree:true});
+ }
+ fetch(root+'/nav.json').then(function(r){return r.ok?r.json():null;}).then(function(j){
+  var langs=(j&&j.lt)||[];
+  langs.forEach(function(l){STORED[l.code]=1;});
+  if(langs.length)picker(langs);
+ }).catch(function(){});
+})();
