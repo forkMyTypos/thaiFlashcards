@@ -6160,7 +6160,7 @@ Phrases [ใส่ถุง sài thǔng put it in a bag](https://thai.inaflash.c
 
 About this lesson
 
-## 100 Most Common Thai Words in 30 minutes (Pronunciation and Example Sentence)
+## 100 Most Common Thai Words in 30 minutes: 152 words
 
 This lesson teaches 152 Thai words for 100 most common thai words in 30 minutes (pronunciation and example sentence) in the Video lessons part of the course, starting with สด (fresh), ดี (good), ทุกคน (everyone), คน (person). Each word is shown in Thai script with tone colours, romanization and its English meaning, and you can hear it spoken at normal and slow speed.
 
