@@ -24,8 +24,6 @@ Greetings and politeness
 
 Free Thai vocabulary course: 483 lessons and 4,905 words with Thai script, romanization, English and audio. Flashcards and quiz, no sign-up.
 
-[💬 Hear these words in a dialogue: Saying hello →](https://thai.inaflash.cards/conversations/saying-hello/)
-
 สวัสดี
 
 sà-wàt-dii
@@ -725,6 +723,8 @@ Goes with
 Phrases [แล้วเจอกัน lɛ́ɛo-jəə-gan see you then](https://thai.inaflash.cards/word/02334-see-you-then/) · [ไว้เจอกัน wái jəə-gan see you later](https://thai.inaflash.cards/word/03270-see-you-later/) · [เจอกันพรุ่งนี้ jəə-gan phrûng-níi see you tomorrow](https://thai.inaflash.cards/word/03325-see-you-tomorrow/)
 
 [Word page for เจอกัน →](https://thai.inaflash.cards/word/02329-see-each-other/)
+
+[💬 Hear these words in a dialogue: Saying hello →](https://thai.inaflash.cards/conversations/saying-hello/)
 
 ## Learn Thai with Flashcards
 
