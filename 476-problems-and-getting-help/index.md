@@ -26,8 +26,6 @@ Problems and getting help
 
 Describe common problems and ask someone to help you. 20 Thai words with audio, including ปัญหา (problem), ช่วยด้วย (help!), หาย (to disappear).
 
-[💬 Hear these words in a dialogue: At the pharmacy →](https://thai.inaflash.cards/conversations/at-the-pharmacy/)
-
 ปัญหา
 
 bpan-hǎa
@@ -660,6 +658,8 @@ In a sentence
   Do you have insurance?
 
 [Word page for ประกัน →](https://thai.inaflash.cards/word/01420-insurance/)
+
+[💬 Hear these words in a dialogue: At the pharmacy →](https://thai.inaflash.cards/conversations/at-the-pharmacy/)
 
 About this lesson
 

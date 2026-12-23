@@ -26,8 +26,6 @@ At the beach
 
 Talk about beach activities, equipment, weather, and basic water safety. 20 Thai words with audio, including ชายหาด (beach), ทราย (sand), ทะเล (sea).
 
-[💬 Hear these words in a dialogue: Can we swim today? →](https://thai.inaflash.cards/conversations/can-we-swim-today/)
-
 ชายหาด
 
 chaai-hàat
@@ -544,6 +542,8 @@ In a sentence
   Lying on the beach sunbathing.
 
 [Word page for อาบแดด →](https://thai.inaflash.cards/word/06345-sunbathe/)
+
+[💬 Hear these words in a dialogue: Can we swim today? →](https://thai.inaflash.cards/conversations/can-we-swim-today/)
 
 About this lesson
 

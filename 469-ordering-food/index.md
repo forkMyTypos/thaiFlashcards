@@ -26,8 +26,6 @@ Ordering food
 
 Order meals, describe your preferences, and ask for common changes to a dish. 20 Thai words with audio, including เมนู (menu), สั่ง (to order), กิน (eat).
 
-[💬 Hear these words in a dialogue: Not too spicy →](https://thai.inaflash.cards/conversations/not-too-spicy/)
-
 เมนู
 
 mee-nuu
@@ -677,6 +675,8 @@ To eat here or to take away?
 1 / 2
 
 [Word page for ห่อกลับ →](https://thai.inaflash.cards/word/03093-wrap-to-take-home/)
+
+[💬 Hear these words in a dialogue: Not too spicy →](https://thai.inaflash.cards/conversations/not-too-spicy/)
 
 About this lesson
 

@@ -26,8 +26,6 @@ Transport and travel problems
 
 Explain travel delays, ticket problems, and mistakes when getting from place to place. 20 Thai words with audio, including ช้า (slow), สาย (line).
 
-[💬 Hear these words in a dialogue: The flight is late →](https://thai.inaflash.cards/conversations/the-flight-is-late/)
-
 ช้า
 
 cháa
@@ -576,6 +574,8 @@ In a sentence
   Can I get a refund?
 
 [Word page for คืนเงิน →](https://thai.inaflash.cards/word/06353-refund/)
+
+[💬 Hear these words in a dialogue: The flight is late →](https://thai.inaflash.cards/conversations/the-flight-is-late/)
 
 About this lesson
 

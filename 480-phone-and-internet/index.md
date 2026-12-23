@@ -26,8 +26,6 @@ Phone and internet
 
 Stay connected using your phone, access Wi-Fi, and communicate online while travelling. 20 Thai words with audio, including โทรศัพท์ (telephone).
 
-[💬 Hear these words in a dialogue: The Wi-Fi password →](https://thai.inaflash.cards/conversations/the-wi-fi-password/)
-
 โทรศัพท์
 
 thoo-rá-sàp
@@ -578,6 +576,8 @@ In a sentence
   The internet is really slow today.
 
 [Word page for อินเทอร์เน็ตช้า →](https://thai.inaflash.cards/word/06332-slow-internet/)
+
+[💬 Hear these words in a dialogue: The Wi-Fi password →](https://thai.inaflash.cards/conversations/the-wi-fi-password/)
 
 About this lesson
 

@@ -26,8 +26,6 @@ Understanding everyday Thai
 
 Recognise common conversational responses and expressions you will hear in daily interactions. 20 Thai words with audio, including ได้เลย (sure).
 
-[💬 Hear these words in a dialogue: Say that again? →](https://thai.inaflash.cards/conversations/say-that-again/)
-
 ได้เลย
 
 dâi-ləəi
@@ -627,6 +625,8 @@ Goes with
 Phrases [พูดอีกครั้งได้ไหม phûut ìik khráng dâi mái can you say it again?](https://thai.inaflash.cards/word/03360-can-you-say-it-again/)
 
 [Word page for พูดอีกครั้ง →](https://thai.inaflash.cards/word/06320-say-it-again/)
+
+[💬 Hear these words in a dialogue: Say that again? →](https://thai.inaflash.cards/conversations/say-that-again/)
 
 About this lesson
 

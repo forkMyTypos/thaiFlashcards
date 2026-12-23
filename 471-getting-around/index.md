@@ -26,8 +26,6 @@ Getting around
 
 Use common transport words and communicate with drivers and transport staff. 20 Thai words with audio, including รถ (car), แท็กซี่ (taxi), รถเมล์ (bus).
 
-[💬 Hear these words in a dialogue: A taxi to the airport →](https://thai.inaflash.cards/conversations/a-taxi-to-the-airport/)
-
 รถ
 
 rót
@@ -715,6 +713,8 @@ In a sentence
   The price of fuel went up, so fares went up too.
 
 [Word page for ค่าโดยสาร →](https://thai.inaflash.cards/word/06299-fare/)
+
+[💬 Hear these words in a dialogue: A taxi to the airport →](https://thai.inaflash.cards/conversations/a-taxi-to-the-airport/)
 
 About this lesson
 

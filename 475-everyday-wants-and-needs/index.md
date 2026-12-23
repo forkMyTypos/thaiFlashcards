@@ -26,8 +26,6 @@ Everyday wants and needs
 
 Explain what you want, need, like, and would prefer in everyday situations. 20 Thai words with audio, including อยาก (to want to), ต้องการ (to want).
 
-[💬 Hear these words in a dialogue: Are you hungry? →](https://thai.inaflash.cards/conversations/are-you-hungry/)
-
 อยาก
 
 yàak
@@ -881,6 +879,8 @@ Goes with
 Phrases [อีกครั้ง ìik-khráng again](https://thai.inaflash.cards/word/01630-again/) · [อีกแล้ว ìik lɛ́ɛo again / yet again](https://thai.inaflash.cards/word/05951-again/) · [อีกหน่อย ìik nòi a little later / more](https://thai.inaflash.cards/word/04135-a-little-later/)
 
 [Word page for อีก →](https://thai.inaflash.cards/word/00092-again/)
+
+[💬 Hear these words in a dialogue: Are you hungry? →](https://thai.inaflash.cards/conversations/are-you-hungry/)
 
 About this lesson
 

@@ -26,8 +26,6 @@ Emergencies
 
 Communicate urgent needs and recognise essential emergency services and locations. 20 Thai words with audio, including ฉุกเฉิน (emergency).
 
-[💬 Hear these words in a dialogue: Calling for help →](https://thai.inaflash.cards/conversations/calling-for-help/)
-
 ฉุกเฉิน
 
 chùk-chə̌ən
@@ -497,6 +495,8 @@ In a sentence
   Doctor, it hurts here.
 
 [Word page for เจ็บตรงนี้ →](https://thai.inaflash.cards/word/06317-it-hurts-here/)
+
+[💬 Hear these words in a dialogue: Calling for help →](https://thai.inaflash.cards/conversations/calling-for-help/)
 
 About this lesson
 

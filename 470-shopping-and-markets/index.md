@@ -26,8 +26,6 @@ Shopping and markets
 
 Shop at markets, ask about prices, and understand basic buying and selling. 20 Thai words with audio, including ร้าน (shop), ตลาด (market), ซื้อ (to buy).
 
-[💬 Hear these words in a dialogue: Can you lower the price? →](https://thai.inaflash.cards/conversations/can-you-lower-the-price/)
-
 ร้าน
 
 ráan
@@ -808,6 +806,8 @@ Goes with
 Phrases [ทั้งหมด tháng-mòt all](https://thai.inaflash.cards/word/00276-all/) · [หมดแล้ว mòt lɛ́ɛo it's sold out](https://thai.inaflash.cards/word/05822-it-s-sold-out/) · [หมดเวลา mòt-wee-laa full time / time is up](https://thai.inaflash.cards/word/05423-full-time/)
 
 [Word page for หมด →](https://thai.inaflash.cards/word/01060-all-gone/)
+
+[💬 Hear these words in a dialogue: Can you lower the price? →](https://thai.inaflash.cards/conversations/can-you-lower-the-price/)
 
 About this lesson
 

@@ -26,8 +26,6 @@ Hotels and accommodation
 
 Check into accommodation, ask about facilities, and handle common hotel requests. 20 Thai words with audio, including โรงแรม (hotel), ห้อง (room).
 
-[💬 Hear these words in a dialogue: Checking in →](https://thai.inaflash.cards/conversations/checking-in/)
-
 โรงแรม
 
 roong-rɛɛm
@@ -605,6 +603,8 @@ In a sentence
   What time is check-out?
 
 [Word page for เช็กเอาต์ →](https://thai.inaflash.cards/word/05542-check-out/)
+
+[💬 Hear these words in a dialogue: Checking in →](https://thai.inaflash.cards/conversations/checking-in/)
 
 About this lesson
 

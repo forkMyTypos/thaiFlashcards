@@ -26,8 +26,6 @@ Finding your way
 
 Ask for directions and recognise common places and directions around town. 20 Thai words with audio, including ถนน (road), ซอย (alley), ทาง (way).
 
-[💬 Hear these words in a dialogue: Where's the toilet? →](https://thai.inaflash.cards/conversations/where-s-the-toilet/)
-
 ถนน
 
 thà-nǒn
@@ -686,6 +684,8 @@ mâi glai khâ. yùu khâang-khâang ráan sà-dùak-sʉ́ʉ khâ
 Not far. It's next to the convenience store.
 
 [Word page for ร้านสะดวกซื้อ →](https://thai.inaflash.cards/word/05820-convenience-store/)
+
+[💬 Hear these words in a dialogue: Where's the toilet? →](https://thai.inaflash.cards/conversations/where-s-the-toilet/)
 
 About this lesson
 

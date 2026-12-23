@@ -26,8 +26,6 @@ Food and drink essentials
 
 Recognise common foods and drinks when eating out in Thailand. 20 Thai words with audio, including อาหาร (food), ข้าว (rice), ก๋วยเตี๋ยว (noodles).
 
-[💬 Hear these words in a dialogue: At the café →](https://thai.inaflash.cards/conversations/at-the-cafe/)
-
 อาหาร
 
 aa-hǎan
@@ -763,6 +761,8 @@ Count itขนมสองชิ้น kà-nǒm sɔ̌ɔng chín two of them · w
 Phrases [ขนมจีบ khà-nǒm-jiip steamed dumplings](https://thai.inaflash.cards/word/02613-steamed-dumplings/) · [ขนมมัน khà-nǒm-man cassava steamed cake](https://thai.inaflash.cards/word/02660-cassava-steamed-cake/) · [ขนมต้ม khà-nǒm-dtôm coconut-filled rice dumplings](https://thai.inaflash.cards/word/02664-coconut-filled-rice-dumplings/)
 
 [Word page for ขนม →](https://thai.inaflash.cards/word/01016-snack/)
+
+[💬 Hear these words in a dialogue: At the café →](https://thai.inaflash.cards/conversations/at-the-cafe/)
 
 About this lesson
 

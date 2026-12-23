@@ -26,8 +26,6 @@ Introducing yourself
 
 Say who you are, where you come from, and communicate a little about your language skills. 20 Thai words with audio, including อายุ (age), คน (person).
 
-[💬 Hear these words in a dialogue: Where are you from? →](https://thai.inaflash.cards/conversations/where-are-you-from/)
-
 อายุ
 
 aa-yú
@@ -719,6 +717,8 @@ Goes with
 Phrases [เพื่อนเก่า phʉ̂an-gào old friend](https://thai.inaflash.cards/word/04796-old-friend/) · [เพลงเก่า phleeng-gào old song](https://thai.inaflash.cards/word/05258-old-song/)
 
 [Word page for เก่า →](https://thai.inaflash.cards/word/06292-old/)
+
+[💬 Hear these words in a dialogue: Where are you from? →](https://thai.inaflash.cards/conversations/where-are-you-from/)
 
 About this lesson
 

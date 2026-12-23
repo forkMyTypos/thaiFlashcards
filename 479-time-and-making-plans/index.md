@@ -26,8 +26,6 @@ Time and making plans
 
 Ask about times, arrange to meet, and discuss simple travel plans. 20 Thai words with audio, including วัน (day), สัปดาห์ (week), เดือน (month).
 
-[💬 Hear these words in a dialogue: Are you free tonight? →](https://thai.inaflash.cards/conversations/are-you-free-tonight/)
-
 วัน
 
 wan
@@ -738,6 +736,8 @@ Goes with
 Phrases [สิบห้านาที sìp-hâa naa-thii fifteen minutes](https://thai.inaflash.cards/word/05923-fifteen-minutes/) · [อีกกี่นาทีถึงครับ ìik gìi naa-thii thʉ̌ng khráp how many minutes until you arrive?](https://thai.inaflash.cards/word/05778-how-many-minutes-until-you-arrive-ma/)
 
 [Word page for นาที →](https://thai.inaflash.cards/word/01629-minute/)
+
+[💬 Hear these words in a dialogue: Are you free tonight? →](https://thai.inaflash.cards/conversations/are-you-free-tonight/)
 
 About this lesson
 

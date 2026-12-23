@@ -26,8 +26,6 @@ Numbers and counting
 
 Count, understand prices, and recognise the numbers used when shopping and travelling. 20 Thai words with audio, including ศูนย์ (zero), หนึ่ง (one).
 
-[💬 Hear these words in a dialogue: How much are the mangoes? →](https://thai.inaflash.cards/conversations/how-much-are-the-mangoes/)
-
 ศูนย์
 
 sǔun
@@ -759,6 +757,8 @@ Goes with
 Phrases [พันนึง phan nʉng one thousand](https://thai.inaflash.cards/word/05926-one-thousand/) · [พันพรือ phan-phrʉʉ how / how is it?](https://thai.inaflash.cards/word/05029-how/)
 
 [Word page for พัน →](https://thai.inaflash.cards/word/01221-thousand/)
+
+[💬 Hear these words in a dialogue: How much are the mangoes? →](https://thai.inaflash.cards/conversations/how-much-are-the-mangoes/)
 
 About this lesson
 

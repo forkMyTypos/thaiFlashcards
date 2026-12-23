@@ -26,8 +26,6 @@ Asking questions
 
 Ask simple questions and understand the basic words used in replies. 20 Thai words with audio, including อะไร (what?), ใคร (who?), เมื่อไหร่ (when).
 
-[💬 Hear these words in a dialogue: What's this? →](https://thai.inaflash.cards/conversations/what-s-this/)
-
 อะไร
 
 à-rai
@@ -718,6 +716,8 @@ In a sentence
   Do you understand when I speak slowly like this?
 
 [Word page for เข้าใจไหม →](https://thai.inaflash.cards/word/03206-do-you-understand/)
+
+[💬 Hear these words in a dialogue: What's this? →](https://thai.inaflash.cards/conversations/what-s-this/)
 
 About this lesson
 
