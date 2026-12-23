@@ -26,8 +26,6 @@ Next
 
 150 Thai example sentences for feelings, each with romanization, tones and an English translation: รู้สึกเหนื่อยหลังจากไปโรงเรียนค่ะ…
 
-[Built from the words of Feelings →](https://thai.inaflash.cards/21-feelings/)
-
 รู้สึกเหนื่อยหลังจากไปโรงเรียนค่ะ
 
 rúu-sʉ̀k nʉ̀ai lǎng-jàak bpai roong-rian khâ
@@ -1227,6 +1225,8 @@ dèk phìt-wǎng phrɔ́ phɔ̂ɔ mâi maa khráp
 The child is disappointed because Dad didn't come.
 
 male
+
+[Built from the words of Feelings →](https://thai.inaflash.cards/21-feelings/)
 
 About this lesson
 

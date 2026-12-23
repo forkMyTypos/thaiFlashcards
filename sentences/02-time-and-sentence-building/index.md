@@ -26,8 +26,6 @@ Time and sentence building
 
 60 Thai example sentences for time and sentence building, each with romanization, tones and an English translation: ดื่มน้ำแล้วกินข้าวครับ…
 
-[Built from the words of Time and sentence building →](https://thai.inaflash.cards/02-time-and-sentence-building/)
-
 ดื่มน้ำแล้วกินข้าวครับ
 
 dʉ̀ʉm náam lɛ́ɛo gin khâao khráp
@@ -507,6 +505,8 @@ bplaa níi sòt thîi-sùt khráp
 This fish is the freshest.
 
 male
+
+[Built from the words of Time and sentence building →](https://thai.inaflash.cards/02-time-and-sentence-building/)
 
 About this lesson
 

@@ -26,8 +26,6 @@ Lesson 11 — Around the house
 
 30 Thai example sentences for around the house, each with romanization, tones and an English translation: จะได้ประตู; ต้องได้ประตู; อาจจะได้ประตู.
 
-[Built from the words of Lesson 11 — Around the house →](https://thai.inaflash.cards/15-lesson-11-around-the-house/)
-
 จะได้ประตู
 
 jà dâi bprà-dtuu
@@ -207,6 +205,8 @@ Got a machine already.
 dâi khrʉ̂ang níi lɛ́ɛo
 
 Got this machine already.
+
+[Built from the words of Lesson 11 — Around the house →](https://thai.inaflash.cards/15-lesson-11-around-the-house/)
 
 About this lesson
 

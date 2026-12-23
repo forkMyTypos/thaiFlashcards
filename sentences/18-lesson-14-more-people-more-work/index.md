@@ -26,8 +26,6 @@ Lesson 14 — More people, more work
 
 30 Thai example sentences for more people, more work, each with romanization, tones and an English translation: รองเท้าคู่นี้ของแม่ครับ…
 
-[Built from the words of Lesson 14 — More people, more work →](https://thai.inaflash.cards/18-lesson-14-more-people-more-work/)
-
 รองเท้าคู่นี้ของแม่ครับ
 
 rong-tháo khûu níi khǒng mɛ̂ɛ khráp
@@ -267,6 +265,8 @@ khǒo nám-man nʉ̀ng khùat khráp
 One bottle of oil, please.
 
 male
+
+[Built from the words of Lesson 14 — More people, more work →](https://thai.inaflash.cards/18-lesson-14-more-people-more-work/)
 
 About this lesson
 

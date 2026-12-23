@@ -26,8 +26,6 @@ Lesson 2 — Asking for things
 
 70 Thai example sentences for asking for things, each with romanization, tones and an English translation: ขอจาน; ขอเงิน; ขออันนี้.
 
-[Built from the words of Lesson 2 — Asking for things →](https://thai.inaflash.cards/04-lesson-2-asking-for-things/)
-
 ขอจาน
 
 khɔ̌ɔ jaan
@@ -471,6 +469,8 @@ This shop is cheap.
 an níi thùuk
 
 This one is cheap.
+
+[Built from the words of Lesson 2 — Asking for things →](https://thai.inaflash.cards/04-lesson-2-asking-for-things/)
 
 About this lesson
 

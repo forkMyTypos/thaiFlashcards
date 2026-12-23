@@ -26,8 +26,6 @@ Review — Lesson 1 — I like, I want to Lesson 4 — Where things are
 
 252 Thai example sentences for lessons 1–4 review, each with romanization, tones and an English translation: ฉันมีสามบาทค่ะ; เขามีสามใบครับ; ขอสามแก้วค่ะ.
 
-[Built from the words of Review — Lesson 1 — I like, I want to Lesson 4 — Where things are →](https://thai.inaflash.cards/458-review-lesson-1-i-like-i-want-to-lesson-4-where-things-are/)
-
 ฉันมีสามบาทค่ะ
 
 chǎn mii sǎam bàat khâ
@@ -1797,6 +1795,8 @@ There is one thousand money
 mii ngəən phan
 
 There is a thousand in money
+
+[Built from the words of Review — Lesson 1 — I like, I want to Lesson 4 — Where things are →](https://thai.inaflash.cards/458-review-lesson-1-i-like-i-want-to-lesson-4-where-things-are/)
 
 About this lesson
 

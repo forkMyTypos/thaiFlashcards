@@ -26,8 +26,6 @@ Lesson 8 — Thinking and feeling
 
 44 Thai example sentences for thinking and feeling, each with romanization, tones and an English translation: รู้หรือครับ; รู้แล้วครับ; รู้อะไรครับ.
 
-[Built from the words of Lesson 8 — Thinking and feeling →](https://thai.inaflash.cards/12-lesson-8-thinking-and-feeling/)
-
 รู้หรือครับ
 
 rúu rʉʉ khráp
@@ -379,6 +377,8 @@ lɔɔng rʉʉ khráp
 Are you trying it?
 
 male
+
+[Built from the words of Lesson 8 — Thinking and feeling →](https://thai.inaflash.cards/12-lesson-8-thinking-and-feeling/)
 
 About this lesson
 

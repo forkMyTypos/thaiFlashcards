@@ -26,8 +26,6 @@ Days & Months
 
 300 Thai example sentences for days & months, each with romanization, tones and an English translation: วันจันทร์ครับ; วันจันทร์นี้ครับ…
 
-[Built from the words of Days & Months →](https://thai.inaflash.cards/09-days-months/)
-
 วันจันทร์ครับ
 
 wan-jan khráp
@@ -2427,6 +2425,8 @@ bplaai-dʉan níi dâi khráp
 The end of this month works.
 
 male
+
+[Built from the words of Days & Months →](https://thai.inaflash.cards/09-days-months/)
 
 About this lesson
 

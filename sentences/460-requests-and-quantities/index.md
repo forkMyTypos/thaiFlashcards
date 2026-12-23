@@ -26,8 +26,6 @@ Requests and quantities
 
 55 Thai example sentences for requests and quantities, each with romanization, tones and an English translation: ขอน้ำได้ไหมครับ; ผมได้กาแฟแล้วครับ…
 
-[Built from the words of Requests and quantities →](https://thai.inaflash.cards/460-requests-and-quantities/)
-
 ขอน้ำได้ไหมครับ
 
 khɔ̌ɔ náam dâi mái khráp
@@ -467,6 +465,8 @@ thâa gin khâao khɔ̌ɔ náam khráp
 If I'm eating rice, I'd like water.
 
 male
+
+[Built from the words of Requests and quantities →](https://thai.inaflash.cards/460-requests-and-quantities/)
 
 About this lesson
 

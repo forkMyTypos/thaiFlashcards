@@ -26,8 +26,6 @@ Lesson 15 — Amounts and change
 
 79 Thai example sentences for amounts and change, each with romanization, tones and an English translation: เขามีเงินสองล้านบาทครับ…
 
-[Built from the words of Lesson 15 — Amounts and change →](https://thai.inaflash.cards/19-lesson-15-amounts-and-change/)
-
 เขามีเงินสองล้านบาทครับ
 
 khǎo mii ngəən sǒng láan bàat khráp
@@ -659,6 +657,8 @@ lʉ̌a ìik sǒng khon khráp
 Two people are left.
 
 male
+
+[Built from the words of Lesson 15 — Amounts and change →](https://thai.inaflash.cards/19-lesson-15-amounts-and-change/)
 
 About this lesson
 

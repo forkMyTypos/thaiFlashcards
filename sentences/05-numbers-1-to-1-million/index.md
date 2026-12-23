@@ -26,8 +26,6 @@ Numbers 1 to 1 million
 
 118 Thai example sentences for numbers 1 to 1 million, each with romanization, tones and an English translation: หนึ่งล้านบาท; หนึ่งพันบาทค่ะ…
 
-[Built from the words of Numbers 1 to 1 million →](https://thai.inaflash.cards/05-numbers-1-to-1-million/)
-
 หนึ่งล้านบาท
 
 nʉ̀ng láan bàat
@@ -823,6 +821,8 @@ láan bàat khráp
 One million baht.
 
 male
+
+[Built from the words of Numbers 1 to 1 million →](https://thai.inaflash.cards/05-numbers-1-to-1-million/)
 
 About this lesson
 

@@ -26,8 +26,6 @@ Lesson 10 — Fruit and vegetables
 
 40 Thai example sentences for fruit and vegetables, each with romanization, tones and an English translation: มะเขือเทศนี้ครับ; มะเขือเทศกับส้มครับ…
 
-[Built from the words of Lesson 10 — Fruit and vegetables →](https://thai.inaflash.cards/14-lesson-10-fruit-and-vegetables/)
-
 มะเขือเทศนี้ครับ
 
 má-khʉ̌a-thêet níi khráp
@@ -347,6 +345,8 @@ sàp-bpà-rót níi khráp
 This pineapple, please.
 
 male
+
+[Built from the words of Lesson 10 — Fruit and vegetables →](https://thai.inaflash.cards/14-lesson-10-fruit-and-vegetables/)
 
 About this lesson
 

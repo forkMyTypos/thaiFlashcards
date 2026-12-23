@@ -26,8 +26,6 @@ Everyday sentence building
 
 70 Thai example sentences for everyday sentence building, each with romanization, tones and an English translation: ผมอยู่ในร้านครับ; น้ำอยู่บนโต๊ะครับ…
 
-[Built from the words of Everyday sentence building →](https://thai.inaflash.cards/462-everyday-sentence-building/)
-
 ผมอยู่ในร้านครับ
 
 phǒm yùu nai ráan khráp
@@ -587,6 +585,8 @@ bplaa lɛ́ phàk à-rɔ̀i khâ
 Fish and vegetables are delicious.
 
 female
+
+[Built from the words of Everyday sentence building →](https://thai.inaflash.cards/462-everyday-sentence-building/)
 
 About this lesson
 

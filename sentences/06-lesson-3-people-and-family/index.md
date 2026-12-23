@@ -26,8 +26,6 @@ Lesson 3 — People and family
 
 76 Thai example sentences for people and family, each with romanization, tones and an English translation: เขาเป็นเพื่อนครับ; เขาชื่อน้อง; เขากับแม่.
 
-[Built from the words of Lesson 3 — People and family →](https://thai.inaflash.cards/06-lesson-3-people-and-family/)
-
 เขาเป็นเพื่อนครับ
 
 khǎo bpen phʉ̂an khráp
@@ -539,6 +537,8 @@ male
 chʉ̂ʉ lɛ́ khɔ̌ɔng
 
 Names and things.
+
+[Built from the words of Lesson 3 — People and family →](https://thai.inaflash.cards/06-lesson-3-people-and-family/)
 
 About this lesson
 

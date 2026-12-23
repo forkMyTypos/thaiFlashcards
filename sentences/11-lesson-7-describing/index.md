@@ -26,8 +26,6 @@ Lesson 7 — Describing
 
 74 Thai example sentences for describing, each with romanization, tones and an English translation: ดีครับ; ดีที่สุดครับ; ดีจริงครับ.
 
-[Built from the words of Lesson 7 — Describing →](https://thai.inaflash.cards/11-lesson-7-describing/)
-
 ดีครับ
 
 dii khráp
@@ -619,6 +617,8 @@ thǔng phɔɔ khráp
 The bag is enough.
 
 male
+
+[Built from the words of Lesson 7 — Describing →](https://thai.inaflash.cards/11-lesson-7-describing/)
 
 About this lesson
 

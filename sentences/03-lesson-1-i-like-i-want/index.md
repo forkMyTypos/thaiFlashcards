@@ -26,8 +26,6 @@ Lesson 1 — I like, I want
 
 149 Thai example sentences for i like, i want, each with romanization, tones and an English translation: ฉันชอบกินข้าวมาก; ฉันไม่กินพริก; ฉันดื่มชาทุกเช้า.
 
-[Built from the words of Lesson 1 — I like, I want →](https://thai.inaflash.cards/03-lesson-1-i-like-i-want/)
-
 ฉันชอบกินข้าวมาก
 
 chǎn chɔ̂ɔp gin khâao mâak
@@ -1199,6 +1197,8 @@ female
 aa-hǎan yang rɔ́ɔn yùu rá-wang ná
 
 The food is still hot, be careful.
+
+[Built from the words of Lesson 1 — I like, I want →](https://thai.inaflash.cards/03-lesson-1-i-like-i-want/)
 
 About this lesson
 

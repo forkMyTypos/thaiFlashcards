@@ -26,8 +26,6 @@ Questions and connections
 
 90 Thai example sentences for questions and connections, each with romanization, tones and an English translation: คุณอยากกินอะไรครับ; คุณชอบดื่มอะไรคะ…
 
-[Built from the words of Questions and connections →](https://thai.inaflash.cards/01-questions-and-connections/)
-
 คุณอยากกินอะไรครับ
 
 khun yàak gin à-rai khráp
@@ -747,6 +745,8 @@ phǒm mii ngəən nɔ́ɔi-gwàa khun khráp
 I have less money than you.
 
 male
+
+[Built from the words of Questions and connections →](https://thai.inaflash.cards/01-questions-and-connections/)
 
 About this lesson
 

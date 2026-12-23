@@ -26,8 +26,6 @@ Lesson 16 — Tying it off
 
 75 Thai example sentences for tying it off, each with romanization, tones and an English translation: เลือกอาหารได้ไหมครับ; แม่เลือกกาแฟค่ะ…
 
-[Built from the words of Lesson 16 — Tying it off →](https://thai.inaflash.cards/20-lesson-16-tying-it-off/)
-
 เลือกอาหารได้ไหมครับ
 
 lʉ̂ak aa-hǎan dâi mái khráp
@@ -627,6 +625,8 @@ nam ngəən bpai bâan mɛ̂ɛ khâ
 Take the money to Mother's house.
 
 female
+
+[Built from the words of Lesson 16 — Tying it off →](https://thai.inaflash.cards/20-lesson-16-tying-it-off/)
 
 About this lesson
 

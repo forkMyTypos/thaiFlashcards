@@ -26,8 +26,6 @@ Lesson 6 — When
 
 83 Thai example sentences for when, each with romanization, tones and an English translation: วันนี้เดือนอะไรครับ; วันนี้ปีอะไรครับ; วันนี้ไม่ได้ครับ.
 
-[Built from the words of Lesson 6 — When →](https://thai.inaflash.cards/10-lesson-6-when/)
-
 วันนี้เดือนอะไรครับ
 
 wan-níi dʉan-à-rai khráp
@@ -691,6 +689,8 @@ khəəi-dâi-dûai khráp
 I’ve gotten it before, too.
 
 male
+
+[Built from the words of Lesson 6 — When →](https://thai.inaflash.cards/10-lesson-6-when/)
 
 About this lesson
 

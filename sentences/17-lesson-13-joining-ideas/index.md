@@ -26,8 +26,6 @@ Lesson 13 — Joining ideas
 
 80 Thai example sentences for joining ideas, each with romanization, tones and an English translation: มีน้อยแต่ก็มีครับ; ขอแก้วแต่ได้ขวดครับ…
 
-[Built from the words of Lesson 13 — Joining ideas →](https://thai.inaflash.cards/17-lesson-13-joining-ideas/)
-
 มีน้อยแต่ก็มีครับ
 
 mii nɔ́ɔi dtɛ̀ɛ gɔ̂ mii khráp
@@ -667,6 +665,8 @@ male
 What is possible?
 
 male
+
+[Built from the words of Lesson 13 — Joining ideas →](https://thai.inaflash.cards/17-lesson-13-joining-ideas/)
 
 About this lesson
 

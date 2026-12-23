@@ -26,8 +26,6 @@ Lesson 4 — Where things are
 
 112 Thai example sentences for where things are, each with romanization, tones and an English translation: ไปบ้านครับ; ไปตลาดค่ะ; ไปโรงเรียนก่อนครับ.
 
-[Built from the words of Lesson 4 — Where things are →](https://thai.inaflash.cards/07-lesson-4-where-things-are/)
-
 ไปบ้านครับ
 
 bpai bâan khráp
@@ -845,6 +843,8 @@ glaang dtà-làat khráp
 In the middle of the market.
 
 male
+
+[Built from the words of Lesson 4 — Where things are →](https://thai.inaflash.cards/07-lesson-4-where-things-are/)
 
 About this lesson
 

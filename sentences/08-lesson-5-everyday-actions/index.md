@@ -26,8 +26,6 @@ Lesson 5 — Everyday actions
 
 115 Thai example sentences for everyday actions, each with romanization, tones and an English translation: ทำอะไรครับ; ทำได้แล้วครับ; ต้องทำก่อนครับ.
 
-[Built from the words of Lesson 5 — Everyday actions →](https://thai.inaflash.cards/08-lesson-5-everyday-actions/)
-
 ทำอะไรครับ
 
 tham à-rai khráp
@@ -947,6 +945,8 @@ chûai dâi khráp
 I can help.
 
 male
+
+[Built from the words of Lesson 5 — Everyday actions →](https://thai.inaflash.cards/08-lesson-5-everyday-actions/)
 
 About this lesson
 

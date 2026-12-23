@@ -26,8 +26,6 @@ Lesson 9 — More food
 
 80 Thai example sentences for more food, each with romanization, tones and an English translation: ขนมปังกับซุปครับ; ขนมปังนี้ครับ; ขนมปังพร้อมแล้วครับ.
 
-[Built from the words of Lesson 9 — More food →](https://thai.inaflash.cards/13-lesson-9-more-food/)
-
 ขนมปังกับซุปครับ
 
 kà-nǒm-pang gàp súp khráp
@@ -667,6 +665,8 @@ phrɔ́ɔm sàng khráp
 I'm ready to order.
 
 male
+
+[Built from the words of Lesson 9 — More food →](https://thai.inaflash.cards/13-lesson-9-more-food/)
 
 About this lesson
 

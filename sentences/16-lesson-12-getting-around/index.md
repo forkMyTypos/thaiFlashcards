@@ -26,8 +26,6 @@ Lesson 12 — Getting around
 
 68 Thai example sentences for getting around, each with romanization, tones and an English translation: รถจากสนามบิน; รถคันนี้; มีรถจากสนามบินครับ.
 
-[Built from the words of Lesson 12 — Getting around →](https://thai.inaflash.cards/16-lesson-12-getting-around/)
-
 รถจากสนามบิน
 
 rót jàak sà-nǎam-bin
@@ -559,6 +557,8 @@ thai khâ
 Thai.
 
 female
+
+[Built from the words of Lesson 12 — Getting around →](https://thai.inaflash.cards/16-lesson-12-getting-around/)
 
 About this lesson
 
