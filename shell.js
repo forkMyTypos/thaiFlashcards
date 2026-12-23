@@ -3603,6 +3603,13 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    if(!pl||c.querySelector('.ropts'))return;
    var btns=pl.querySelectorAll('[data-play]');
    if(!btns.length)return;
+   var last=btns[btns.length-1];
+   pl.insertBefore(roMake(),last.nextSibling);
+  });
+  roPaint();
+ }
+ // the two settings, for a card's own row and for the phone's "Read" menu
+ function roMake(){
    var w=document.createElement('span');w.className='ropts';
    // full words when the pane is wide; on a narrow one the CSS keeps the
    // short forms, so the row still fits on one line
@@ -3612,10 +3619,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
     +'<span class="lg">Play it</span><span class="sh">🔁</span> '
     +'<input type="number" class="ro-n" min="1" max="9" inputmode="numeric" aria-label="how many times"> '
     +'<span class="lg">times</span><span class="sh">×</span></label>';
-   var last=btns[btns.length-1];
-   pl.insertBefore(w,last.nextSibling);
-  });
-  roPaint();
+   return w;
  }
  function autoPlayCard(card){
   if(!RO.auto||!card||!document.body.classList.contains('mode-info'))return;
@@ -3681,6 +3685,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
     var bm=b[i].dataset.mode,on=mode==='quiz'?(bm===(qstyle==='listen'?'listen':'quiz')):bm===mode;
     b[i].setAttribute('aria-pressed',on?'true':'false');
    }
+   paintModeBtn();
   }
   if(mode==='card')buildCard();
   if(mode==='quiz')buildQuiz();
@@ -4075,11 +4080,75 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
   setLessons(document.body.classList.contains('no-lessons'));
  });
 
+ // ------------------------------------------------- the phone's one menu
+ //
+ // Dan: "We just need the important information. Menus can collapse to give
+ // us more space." On a phone the modes and their settings are put away
+ // behind one button at the end of the bar, which says the mode you are in:
+ // "Read ▾". Open (body.tools-open; style.css, "the phone, made roomy"), it
+ // shows the five modes and that mode's settings. The flashcards' and the
+ // quiz's are the rows they already had; reading gets one here, for what used
+ // to sit on the card: What to show, Change picture, Auto-play, Play it N times.
+ function paintModeBtn(){
+  var b=document.getElementById('modebtn'),m=document.getElementById('modes');
+  if(!b||!m)return;
+  var on=m.querySelector('[data-mode][aria-pressed="true"]')||m.querySelector('[data-mode]');
+  if(!on)return;
+  var ic=on.querySelector('.mi'),t=on.getAttribute('aria-label')||'';
+  b.innerHTML='';
+  if(ic)b.appendChild(ic.cloneNode(true));
+  var s=document.createElement('span');s.textContent=t;b.appendChild(s);
+  b.setAttribute('aria-label',t+' \u2014 change how you study, and its settings');
+ }
+ function toolsOpen(on){
+  if(on)readTools();
+  document.body.classList.toggle('tools-open',on);
+  var b=document.getElementById('modebtn');
+  if(b)b.setAttribute('aria-expanded',on?'true':'false');
+  if(!on)return;
+  var pe=document.getElementById('mo-pic');
+  if(pe)pe.hidden=!document.querySelector('.left .picedit');
+ }
+ // reading's own settings, made the first time the menu opens
+ function readTools(){
+  if(document.querySelector('.mopts'))return;
+  var o=document.createElement('div');o.className='mopts';
+  o.innerHTML='<button type="button" id="mo-show">\u2699 What to show</button>'
+   +'<button type="button" id="mo-pic">\u270e Change picture</button>';
+  if(document.querySelector('.card .ropts'))o.appendChild(roMake());
+  document.querySelector('.slider').appendChild(o);roPaint();
+  o.querySelector('#mo-show').addEventListener('click',function(){toolsOpen(false);infoPanel();});
+  o.querySelector('#mo-pic').addEventListener('click',function(){
+   var p=document.querySelector('.left .picedit');toolsOpen(false);if(p)p.click();
+  });
+ }
+ (function(){
+  var sl=document.querySelector('.slider'),md=document.getElementById('modes');
+  if(!sl||!md)return;
+  var b=document.createElement('button');
+  b.type='button';b.id='modebtn';b.className='modebtn';
+  b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','modes');
+  sl.appendChild(b);paintModeBtn();
+  b.addEventListener('click',function(){
+   toolsOpen(!document.body.classList.contains('tools-open'));b.blur();
+  });
+  // choosing a mode is the end of it; so is a tap on the card, or Escape.
+  // The settings stay open, because they are changed two at a time.
+  document.addEventListener('click',function(e){
+   if(!document.body.classList.contains('tools-open'))return;
+   var t=e.target;if(!t||!t.closest||!document.contains(t))return;
+   if(t.closest('.modes [data-mode]')||!t.closest('.slider,.mbar,.qtools,.fbar,.sides,.sheet'))toolsOpen(false);
+  });
+  document.addEventListener('keydown',function(e){
+   if(e.key==='Escape'&&document.body.classList.contains('tools-open'))toolsOpen(false);
+  });
+ })();
+
  // ------------------------------------------------- the phone's top bar
  //
  // Dan: "On mobile the menus are taking up way too much space." On a phone
- // the bar is one line now and the modes are tabs at the bottom (style.css,
- // "the phone, made roomy"). Two things the stylesheet cannot do:
+ // the bar is one line (style.css, "the phone, made roomy"). Two things the
+ // stylesheet cannot do:
  // - the strip that held the lessons' button is gone, so the lesson's title
  //   opens them - it is what a reader taps to ask "where am I, what else?";
  // - the bar steps out of the way while the reader goes down the page, and
@@ -4101,7 +4170,7 @@ var SIDES_DEFAULT={front:['word','rom','tone','sound'],back:['mean','image']};
    requestAnimationFrame(function(){
     tick=false;
     var y=window.scrollY||0,d=y-last;
-    if(!narrow()||y<80||body.classList.contains('mm-open')
+    if(!narrow()||y<80||body.classList.contains('mm-open')||body.classList.contains('tools-open')
        ||!body.classList.contains('no-lessons'))body.classList.remove('bar-off');
     else if(d>8)body.classList.add('bar-off');
     else if(d<-8)body.classList.remove('bar-off');
