@@ -26,8 +26,6 @@ Review sentences — Lesson 5 — Everyday actions to Lesson 8 — Thinking and 
 
 867 Thai example sentences for lessons 5–8 review, each with romanization, tones and an English translation: ทำอาหารที่บ้านครับ; ทำอะไรตอนเช้าคะ…
 
-[Built from the words of Review sentences — Lesson 5 — Everyday actions to Lesson 8 — Thinking and feeling →](https://thai.inaflash.cards/463-review-sentences-lesson-5-everyday-actions-to-lesson-8-thinking-and-feeling/)
-
 ทำอาหารที่บ้านครับ
 
 tham aa-hǎan thîi bâan khráp
@@ -6407,6 +6405,8 @@ long jàak dtiang khráp
 Get out of bed.
 
 male
+
+[Built from the words of Review sentences — Lesson 5 — Everyday actions to Lesson 8 — Thinking and feeling →](https://thai.inaflash.cards/463-review-sentences-lesson-5-everyday-actions-to-lesson-8-thinking-and-feeling/)
 
 About this lesson
 

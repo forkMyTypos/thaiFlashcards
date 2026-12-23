@@ -26,8 +26,6 @@ Food and drink essentials
 
 40 Thai example sentences for food and drink essentials, each with romanization, tones and an English translation: ขอข้าวหน่อยครับ…
 
-[Built from the words of Food and drink essentials →](https://thai.inaflash.cards/486-food-and-drink-essentials/)
-
 ขอข้าวหน่อยครับ
 
 khɔ̌ɔ khâao nɔ̀i khráp
@@ -347,6 +345,8 @@ aa-hǎan níi bpen khɔ̌ɔng dèk khráp
 This food is for the child.
 
 male
+
+[Built from the words of Food and drink essentials →](https://thai.inaflash.cards/486-food-and-drink-essentials/)
 
 About this lesson
 

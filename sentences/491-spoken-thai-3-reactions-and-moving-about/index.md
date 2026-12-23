@@ -26,8 +26,6 @@ Spoken Thai 3 — Reactions and moving about
 
 20 Thai example sentences for spoken thai: reactions and moving about, each with romanization, tones and an English translation: ไปกินข้าวกันเถอะ; กินซะ…
 
-[Built from the words of Spoken Thai 3 — Reactions and moving about →](https://thai.inaflash.cards/491-spoken-thai-3-reactions-and-moving-about/)
-
 ไปกินข้าวกันเถอะ
 
 bpai gin khâao gan thə̀
@@ -151,6 +149,8 @@ Put your things away neatly.
 waang grà-bpǎo wái dtrong-níi dâi
 
 You can put your bag here.
+
+[Built from the words of Spoken Thai 3 — Reactions and moving about →](https://thai.inaflash.cards/491-spoken-thai-3-reactions-and-moving-about/)
 
 About this lesson
 

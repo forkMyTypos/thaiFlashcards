@@ -26,8 +26,6 @@ Transport and personal items
 
 40 Thai example sentences for transport and personal items, each with romanization, tones and an English translation: รถอยู่หน้าบ้านครับ…
 
-[Built from the words of Transport and personal items →](https://thai.inaflash.cards/488-transport-and-personal-items/)
-
 รถอยู่หน้าบ้านครับ
 
 rót yùu nâa bâan khráp
@@ -347,6 +345,8 @@ sʉ̂a khɔ̌ɔng phʉ̂an yùu thîi ráan khâ
 My friend's shirt is at the shop.
 
 female
+
+[Built from the words of Transport and personal items →](https://thai.inaflash.cards/488-transport-and-personal-items/)
 
 About this lesson
 

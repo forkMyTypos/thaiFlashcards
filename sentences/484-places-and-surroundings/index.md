@@ -26,8 +26,6 @@ Places and surroundings
 
 40 Thai example sentences for places and surroundings, each with romanization, tones and an English translation: บ้านนี้มีห้องน้ำไหมครับ…
 
-[Built from the words of Places and surroundings →](https://thai.inaflash.cards/484-places-and-surroundings/)
-
 บ้านนี้มีห้องน้ำไหมครับ
 
 bâan níi mii hɔ̂ng-náam mǎi khráp
@@ -347,6 +345,8 @@ bpai bprà-thêet níi dâi mǎi khráp
 Can I go to this country?
 
 male
+
+[Built from the words of Places and surroundings →](https://thai.inaflash.cards/484-places-and-surroundings/)
 
 About this lesson
 

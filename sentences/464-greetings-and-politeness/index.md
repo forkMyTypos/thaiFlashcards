@@ -26,8 +26,6 @@ Greetings and politeness
 
 70 Thai example sentences for greetings and politeness, each with romanization, tones and an English translation: สวัสดีครับ; สวัสดีค่ะ คุณสบายดีไหมคะ…
 
-[Built from the words of Greetings and politeness →](https://thai.inaflash.cards/464-greetings-and-politeness/)
-
 สวัสดีครับ
 
 sà-wàt-dii khráp
@@ -587,6 +585,8 @@ khǎo chʉ̂ʉ à-rai khá
 What is his name?
 
 female
+
+[Built from the words of Greetings and politeness →](https://thai.inaflash.cards/464-greetings-and-politeness/)
 
 About this lesson
 

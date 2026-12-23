@@ -26,8 +26,6 @@ Spoken Thai 1 — People around you
 
 20 Thai example sentences for spoken thai: people around you, each with romanization, tones and an English translation: เธอเป็นเพื่อนสนิทของฉัน…
 
-[Built from the words of Spoken Thai 1 — People around you →](https://thai.inaflash.cards/489-spoken-thai-1-people-around-you/)
-
 เธอเป็นเพื่อนสนิทของฉัน
 
 thəə bpen phʉ̂an sà-nìt khɔ̌ɔng chǎn
@@ -165,6 +163,8 @@ Is everything OK?
 baang khon mâi chɔ̂ɔp aa-hǎan phèt
 
 Some people don't like spicy food.
+
+[Built from the words of Spoken Thai 1 — People around you →](https://thai.inaflash.cards/489-spoken-thai-1-people-around-you/)
 
 About this lesson
 

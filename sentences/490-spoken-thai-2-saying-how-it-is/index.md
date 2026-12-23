@@ -26,8 +26,6 @@ Spoken Thai 2 — Saying how it is
 
 20 Thai example sentences for spoken thai: saying how it is, each with romanization, tones and an English translation: ฉันอยากได้อย่างนี้…
 
-[Built from the words of Spoken Thai 2 — Saying how it is →](https://thai.inaflash.cards/490-spoken-thai-2-saying-how-it-is/)
-
 ฉันอยากได้อย่างนี้
 
 chǎn yàak dâi yàang níi
@@ -163,6 +161,8 @@ chǎn phá-yaa-yaam phûut thai thúk wan
 I try to speak Thai every day.
 
 female
+
+[Built from the words of Spoken Thai 2 — Saying how it is →](https://thai.inaflash.cards/490-spoken-thai-2-saying-how-it-is/)
 
 About this lesson
 

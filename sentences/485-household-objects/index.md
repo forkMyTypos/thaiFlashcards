@@ -26,8 +26,6 @@ Household objects
 
 36 Thai example sentences for household objects, each with romanization, tones and an English translation: ประตูห้องอยู่ที่ไหนครับ…
 
-[Built from the words of Household objects →](https://thai.inaflash.cards/485-household-objects/)
-
 ประตูห้องอยู่ที่ไหนครับ
 
 bprà-dtuu hɔ̂ng yùu thîi-nǎi khráp
@@ -315,6 +313,8 @@ khɔ̌ɔ ngəən nòi dâi mái khráp
 Could I have a little money?
 
 male
+
+[Built from the words of Household objects →](https://thai.inaflash.cards/485-household-objects/)
 
 About this lesson
 
